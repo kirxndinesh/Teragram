@@ -1,0 +1,50 @@
+# Secrets: never commit
+local.properties
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+signing/
+secrets/
+.env
+.env.*
+!.env.example
+
+# Telegram / app data that must never leave a device
+*.session
+tdlib-db/
+tdlib-files/
+td_db/
+
+# Gradle / Kotlin
+.gradle/
+build/
+**/build/
+.kotlin/
+kotlin-js-store/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Packaging output
+*.dmg
+*.msi
+*.apk
+*.aab
+out/
+dist/
+
+# Logs
+*.log
+crash-logs/
+
+# Claude local settings
+.claude/settings.local.json
