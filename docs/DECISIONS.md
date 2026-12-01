@@ -114,6 +114,16 @@ Each decision has a number, a status and its reasons.
 - `ui/spike/SpikeApp.kt` uses Material 3 defaults to prove sign-in and streaming before the design system exists. It is exempt from RULES.md §4's tokens rule.
 - It is deleted, not restyled, when the real screens are built from `/opendesigner`'s tokens.
 
+## D-018 · A separate web test client (TypeScript + mtcute)
+**Status:** Accepted (owner request, 2026-12-01)
+- **What:** `webapp/` is a browser client for testing: Telegram sign-in (QR, phone, code, 2FA), Saved Messages videos, and streaming. It uses Vite + TypeScript and **mtcute** (MIT), because TDLib's Kotlin binding can't run in a browser.
+- **How it streams:** a Service Worker (`public/sw.js`) answers the `<video>` element's Range requests by pulling chunks from the page's mtcute session. That mirrors `LoopbackServer`.
+- **Costs:**
+  - The logic is duplicated outside the Kotlin code. Keep it a thin test client, not a fourth product.
+  - Browsers play MP4/WebM (H.264, VP9, AV1) but often not MKV/HEVC.
+  - The session sits in the browser's IndexedDB.
+- **Rejected:** a Compose web (Wasm) build of the shared UI. It could only show demo data.
+
 ## D-015 · Licence for Teragram itself
 **Status:** Open
 - No LICENSE file until the owner decides.

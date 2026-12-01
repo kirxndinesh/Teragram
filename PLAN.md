@@ -37,6 +37,7 @@ Goal: prove the risky assumptions before building on them.
 - [ ] Streaming spike `TdFileStream` → `LoopbackServer` → mpv / ExoPlayer with `[seek-matrix]` timing logs (D-016): **verified offline against the fake, not yet against Telegram**
 - [x] `THIRD_PARTY_NOTICES.md` started
 - [x] Focused `security-audit` of the Phase 0 code (loopback server, session, build credentials, Android manifest): TG-P0-02 fixed, TG-P0-01 scheduled for Phase 1 (SECURITY.md)
+- [x] Web test client `webapp/` (D-018): mtcute sign-in, Saved Messages videos, Service Worker streaming. Type-checks and builds; the Service Worker's range/seek streaming was verified in Chromium against a local MP4. **Not yet run against Telegram**
 - [ ] **Owner:** add `TG_API_ID` / `TG_API_HASH` to `local.properties`; sign in with a test account on the desktop app
 - [ ] Sign-in verified live: QR (desktop), phone + code + 2FA (Android)
 - [ ] Seek matrix S1–S4 against real Telegram on desktop; recorded in docs/TESTING.md

@@ -48,3 +48,8 @@ crash-logs/
 
 # Claude local settings
 .claude/settings.local.json
+
+# Web app
+webapp/node_modules/
+webapp/dist/
+webapp/public/__test__/

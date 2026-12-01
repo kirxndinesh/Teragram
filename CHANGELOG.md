@@ -10,6 +10,7 @@ All notable changes to Teragram are recorded here. The format follows [Keep a Ch
   - TDLib session with QR, phone, code and 2FA sign-in (not yet run against Telegram).
   - Streaming from partially downloaded Telegram files through a loopback HTTP server into mpv (desktop) and ExoPlayer (Android); verified offline against a fake TDLib.
   - Plain spike UI listing Saved Messages videos.
+  - Web test client (`webapp/`, TypeScript + mtcute): Telegram sign-in, Saved Messages videos, Service Worker streaming with seeking.
   - 44 unit tests, including the offline seek matrix, and a native smoke test (TDLib + mpv on macOS arm64).
 
 ### Security

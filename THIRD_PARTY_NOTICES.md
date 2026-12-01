@@ -15,6 +15,14 @@ Teragram uses the open-source software below. RULES.md §1 requires every depend
 | ZXing core | 3.5.4 | Apache-2.0 | QR code for Telegram sign-in | github.com/zxing/zxing |
 | AppDirs | 1.4.0 | Apache-2.0 | Per-OS app data folder on desktop | github.com/harawata/appdirs |
 
+**Web test client (`webapp/`)**
+
+| Component | Version | Licence | Used for | Source |
+| --- | --- | --- | --- | --- |
+| mtcute (`@mtcute/web` and its packages) | 0.32.8 | MIT | Telegram client in the browser | github.com/mtcute/mtcute |
+| uqr | 0.1.3 | MIT | QR code for sign-in | github.com/unjs/uqr |
+| Vite, @vitejs/plugin-basic-ssl, TypeScript (build only) | 8.3.8 / 2.3.0 / 7.0.2 | MIT / MIT / Apache-2.0 | Dev server and bundling | vite.dev, typescriptlang.org |
+
 **Linux note:** mediamp's Linux runtime is built with mpv's `gpl` feature (GPL-2.0-or-later). If Teragram ships on Linux, that build needs a licence review first.
 
 **Not used:** Teragram contains no code from TMPlayer (GPL-3.0) or Teragram v1 / Telegram-Drive (D-002).

@@ -37,4 +37,12 @@ On this Mac, set `JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Con
 ./gradlew :app-android:assembleDebug                     # APK in app-android/build/outputs/apk/debug/
 ./gradlew :app-desktop:packageDmg                        # macOS installer (Windows: packageMsi)
 ```
+Web test client (`webapp/`, D-018), Node 26:
+```
+npm --prefix webapp install
+npm --prefix webapp run dev          # http://localhost:5173
+npm --prefix webapp run dev:lan      # HTTPS on your Wi-Fi, for phones (self-signed cert)
+npm --prefix webapp run build        # type-check + production build
+```
+
 Telegram API credentials: `TG_API_ID` and `TG_API_HASH` in `local.properties` (never committed). They're generated into `BuildCredentials` at build time.

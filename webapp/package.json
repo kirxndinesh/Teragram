@@ -1,0 +1,23 @@
+{
+  "name": "teragram-webapp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Teragram web test client: Telegram sign-in and video streaming in the browser (Phase 0 spike).",
+  "scripts": {
+    "dev": "vite",
+    "dev:lan": "vite --host --mode lan",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mtcute/web": "0.32.8",
+    "uqr": "0.1.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "2.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

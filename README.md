@@ -26,6 +26,8 @@ Teragram is a cloud drive that keeps your files in your own Telegram account. Yo
 ## Platforms
 macOS 13+ (Apple Silicon) · Windows 10/11 (x64) · Android 8.0+
 
+A browser **test client** in `webapp/` (TypeScript + mtcute) covers sign-in and video streaming for quick testing on any device. It isn't a product platform (D-018).
+
 ## Built with
 Kotlin Multiplatform · Compose Multiplatform · TDLib · Media3 ExoPlayer (Android) · libmpv (desktop) · SQLDelight · libsodium
 

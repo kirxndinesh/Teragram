@@ -44,6 +44,15 @@ Every phase in [PLAN.md](PLAN.md) ends with a full `security-audit` run over the
 | TG-P0-01 | 0 | **The Telegram session is unencrypted on disk (desktop).** `TelegramSession` passes an empty `databaseEncryptionKey` to TDLib. The TDLib database under the app data folder (macOS `~/Library/Application Support/Teragram/td-db`) therefore holds the account's auth key in the clear. Any process running as the same user can copy it and take over the Telegram account. This contradicts the "session in the OS keystore" control in the threat model above. Android app-private storage limits this to root/backup paths. | Medium | **Open, scheduled for Phase 1** (PLAN.md). Fix: generate a random 32-byte key on first run, store it in Keychain (macOS), DPAPI/Credential Manager (Windows) or Android Keystore-wrapped prefs, pass it as `databaseEncryptionKey`, and create the data folder with owner-only permissions. Until then: test accounts only (RULES.md §8). |
 | TG-P0-02 | 0 | **Any local process could exhaust the loopback server.** Connections were handled by an unbounded thread pool with a 120 s timeout before the token was checked. On Android, any installed app can reach 127.0.0.1, and holding many idle connections grew threads without limit. | Low | **Fixed 2026-12-01.** At most 8 concurrent connections (extra ones are closed), and a 5 s deadline for the request head. Regression test `idleConnectionsAreDroppedAndServiceRecovers`. |
 
+| TG-P0-03 | 0 | **Web test client: the session sits in IndexedDB in the clear.** The mtcute session (auth key) for `webapp/` lives in this browser profile's IndexedDB. Anyone with access to the browser profile, or any script running on the app's origin, could take over the account. | Accepted for testing | `webapp/` is a test tool (D-018): test accounts only, no third-party scripts, localhost by default. Revisit before any public web release. |
+
+**Web test client review (2026-12-01):**
+- All Telegram-provided text (file names, user names) is inserted as text nodes, never as HTML.
+- The QR code is built as SVG elements, not markup strings.
+- The Service Worker only answers same-origin `/stream/` requests, and only with bytes the page's own session provides. Its MIME type is sanitised the same way as on the server.
+- `npm run dev:lan` exposes the dev server to your network over HTTPS with a self-signed certificate. Use it on trusted Wi-Fi only. Other devices get their own empty session; they can't reach yours.
+- The API hash is in the JS bundle, as in every Telegram web client.
+
 **Hardening applied in the same review (not findings):**
 - MIME types from Telegram messages are reduced to a plain `type/subtype` before they go into response headers (`safeMime`, tested).
 - The URL token is compared in constant time.
