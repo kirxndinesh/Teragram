@@ -23,6 +23,9 @@ dependencies {
     implementation(libs.mediamp.mpv)
     runtimeOnly(mpvRuntime)
     implementation(libs.appdirs)
+    implementation(libs.jna)
+    implementation(libs.jna.platform)
+    testImplementation(kotlin("test"))
 }
 
 // Native smoke test (TDLib + libmpv load on this machine). -Pmedia=<file> to also test playback.

@@ -45,6 +45,8 @@ import java.io.File as JFile
 /** Where this account's TDLib data lives, and how the device describes itself to Telegram. */
 data class SessionConfig(
     val dataDirectory: JFile,
+    /** Encrypts TDLib's database at rest (TG-P0-01). */
+    val databaseKey: DatabaseKey,
     val deviceModel: String,
     val systemVersion: String,
     val applicationVersion: String,
@@ -135,13 +137,19 @@ class TelegramSession(
     }
 
     private suspend fun sendParameters() {
-        val db = JFile(config.dataDirectory, "td-db").apply { mkdirs() }
+        val db = JFile(config.dataDirectory, "td-db")
+        if (config.databaseKey.createdNow && db.exists()) {
+            // A database from before the key existed (or from a lost key) can't be opened with it.
+            // Start a clean session: the user signs in again; nothing in Telegram is affected.
+            db.deleteRecursively()
+        }
+        db.mkdirs()
         val files = JFile(config.dataDirectory, "td-files").apply { mkdirs() }
         val r = client.setTdlibParameters(
             useTestDc = config.useTestDc,
             databaseDirectory = db.absolutePath,
             filesDirectory = files.absolutePath,
-            databaseEncryptionKey = ByteArray(0),
+            databaseEncryptionKey = config.databaseKey.bytes,
             useFileDatabase = true,
             useChatInfoDatabase = true,
             useMessageDatabase = true,

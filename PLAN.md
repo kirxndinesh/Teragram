@@ -38,12 +38,12 @@ Goal: prove the risky assumptions before building on them.
 - [x] `THIRD_PARTY_NOTICES.md` started
 - [x] Focused `security-audit` of the Phase 0 code (loopback server, session, build credentials, Android manifest): TG-P0-02 fixed, TG-P0-01 scheduled for Phase 1 (SECURITY.md)
 - [x] Web test client `webapp/` (D-018): mtcute sign-in, Saved Messages videos, Service Worker streaming. Type-checks and builds; the Service Worker's range/seek streaming was verified in Chromium against a local MP4. **Not yet run against Telegram**
-- [ ] **Owner:** add `TG_API_ID` / `TG_API_HASH` to `local.properties`; sign in with a test account on the desktop app
+- [x] **Owner:** added `TG_API_ID` / `TG_API_HASH` to `local.properties` (2026-12-01). Telegram accepted them: the web client received a live QR login token; sign in with a test account on the desktop app
 - [ ] Sign-in verified live: QR (desktop), phone + code + 2FA (Android)
 - [ ] Seek matrix S1–S4 against real Telegram on desktop; recorded in docs/TESTING.md
 - [ ] Android run on a device or emulator; seek matrix S1–S4 on a phone
 - [ ] Windows: smoke test + sign-in on a Windows PC (or CI runner)
-- [ ] CI: Android build + tests (Linux), DMG (macOS runner), MSI (Windows runner)
+- [ ] CI: `.github/workflows/ci.yml` written (Android APK + tests on Linux; tests, native smoke test and DMG/MSI on macOS and Windows; web build). **Runs once the repo is on GitHub**
 - [ ] Spike items that need a test account (moved to the start of Phase 1): upload resume and send queue after restart, `inputMessageVideo` byte-identity, size-limit option
 - [ ] Spike items moved to their phase: Android `content://` uploads and desktop thumbnails (Phase 1); libsodium/Argon2 (Phase 4); snapshot compression (Phase 1)
 - [ ] **Design system:** run `/opendesigner` (taste poll, direction, tokens), then `opendesigner-export` to Compose tokens
@@ -51,7 +51,9 @@ Goal: prove the risky assumptions before building on them.
 - **Exit:** sign in on all three; seek matrix S1–S4 pass on one desktop and one phone; all spike answers recorded.
 
 ## Phase 1: Storage core
-- [ ] **Security TG-P0-01:** encrypt the TDLib session at rest with a key held in Keychain / DPAPI / Android Keystore; owner-only data folder (SECURITY.md)
+- [x] **Security TG-P0-01:** TDLib session encrypted at rest; key in Keychain / DPAPI / Android Keystore; owner-only data folder. Verified on macOS (encrypted files, Keychain item, `drwx------`); Windows and Android not yet run
+- [x] Manifest core (pure, tested): op types, replay by message ID, trash/restore/purge, cycle and orphan rules, `Recovered` folder, wire format (`#tgo1`), caption tag (`#tgr1`), node ids. 25 tests
+- [ ] Manifest sync over Telegram: Index channel read/write, outbox, snapshots, live updates
 - [ ] First-run: create/discover Storage + Index channels (ONB-1)
 - [ ] Manifest: op format, outbox, replay, merge by message ID, snapshots; local SQLDelight mirror + FTS (DRV-9, SRC-1)
 - [ ] Upload pipeline: fingerprint, SHA-256, split planner, thumbnails, send-once tracking (TRF-1…6)

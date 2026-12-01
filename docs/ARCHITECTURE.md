@@ -118,6 +118,7 @@ The tag lets a full scan rebuild every file's identity, parts and name if the ma
   ```
   - Ops: `createFile`, `createFolder`, `rename`, `move`, `tag`, `star`, `trash`, `restore`, `purge`, `setPosition`, `setFolderMeta`, `linkFile`, `vaultKeyWrap`.
   - Large payloads (e.g. a 1,000-file folder upload) are batched: one `createFile` op may carry up to N entries within the 4096-char message limit, or become a small JSON document message **(spike: pick the threshold)**.
+- **Implemented (2026-12-01):** `core/drive/` holds `Op`, `DriveState.replay`, `Wire` and `CaptionTag`, with wire names `mkdir`, `put`, `ren`, `mv`, `star`, `tags`, `trash`, `restore` and `purge`. Sync over Telegram comes next.
 - **Order and merge.** Telegram channel message IDs are a **server-assigned total order**.
   - The value of each field is the one from the op with the highest message ID. That needs no clocks.
   - `trash` vs. a concurrent `rename` both apply (a renamed file in the Trash); `purge` is final.

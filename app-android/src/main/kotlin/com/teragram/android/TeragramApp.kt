@@ -22,6 +22,7 @@ class TeragramApp : Application() {
         session = TelegramSession(
             SessionConfig(
                 dataDirectory = File(filesDir, "telegram").apply { mkdirs() },
+                databaseKey = AndroidKeyStore(filesDir).databaseKey(),
                 deviceModel = "${Build.MANUFACTURER} ${Build.MODEL}",
                 systemVersion = "Android ${Build.VERSION.RELEASE}",
                 applicationVersion = "0.1.0-spike",

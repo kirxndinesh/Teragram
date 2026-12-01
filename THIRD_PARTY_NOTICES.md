@@ -13,6 +13,7 @@ Teragram uses the open-source software below. RULES.md §1 requires every depend
 | mediamp (api, mpv) | 0.5.2 | Apache-2.0 | Desktop player wrapper around libmpv | github.com/open-ani/mediamp |
 | mediamp mpv runtime: libmpv, FFmpeg, libass and their libraries (macOS arm64, Windows x64) | 0.5.2 (mpv 0.41.0) | LGPL-2.1-or-later (dynamically linked) | Desktop video decoding and rendering | github.com/open-ani/mediamp, mpv.io, ffmpeg.org |
 | ZXing core | 3.5.4 | Apache-2.0 | QR code for Telegram sign-in | github.com/zxing/zxing |
+| JNA, JNA Platform | 5.19.1 | Apache-2.0 or LGPL-2.1 (dual) | macOS Keychain and Windows DPAPI access | github.com/java-native-access/jna |
 | AppDirs | 1.4.0 | Apache-2.0 | Per-OS app data folder on desktop | github.com/harawata/appdirs |
 
 **Web test client (`webapp/`)**

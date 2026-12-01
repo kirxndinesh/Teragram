@@ -17,6 +17,7 @@ lifecycle = "2.11.0"
 zxing = "3.5.4"
 appdirs = "1.4.0"
 junit = "4.13.2"
+jna = "5.19.1"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
@@ -42,6 +43,8 @@ mediamp-runtime-linux-x64 = { module = "org.openani.mediamp:mediamp-mpv-runtime-
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 appdirs = { module = "net.harawata:appdirs", version.ref = "appdirs" }
 junit = { module = "junit:junit", version.ref = "junit" }
+jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
+jna-platform = { module = "net.java.dev.jna:jna-platform", version.ref = "jna" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

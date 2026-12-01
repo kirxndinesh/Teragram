@@ -6,7 +6,7 @@ import { defineConfig } from 'vite'
 // Telegram API credentials come from the project's local.properties (never committed),
 // the same file the Kotlin apps read (RULES.md §3).
 function localProperties(): Record<string, string> {
-  const file = resolve(__dirname, '../local.properties')
+  const file = resolve(import.meta.dirname, '../local.properties')
   if (!existsSync(file)) return {}
   const out: Record<string, string> = {}
   for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {

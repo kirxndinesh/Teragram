@@ -14,6 +14,8 @@ import com.teragram.core.media.VideoItem
 import com.teragram.core.stream.LoopbackServer
 import com.teragram.core.telegram.SessionConfig
 import com.teragram.core.telegram.TelegramSession
+import com.teragram.core.telegram.restrictToOwner
+import com.teragram.desktop.security.DesktopKeyStore
 import com.teragram.ui.spike.SpikeApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,11 +25,12 @@ import java.io.File
 
 fun main() {
     // App data is keyed by the new identity so it never touches Teragram v1's data (D-009).
-    val dataDir = File(AppDirsFactory.getInstance().getUserDataDir("com.teragram.drive", null, "Teragram")).apply { mkdirs() }
+    val dataDir = File(AppDirsFactory.getInstance().getUserDataDir("com.teragram.drive", null, "Teragram")).restrictToOwner()
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val session = TelegramSession(
         SessionConfig(
             dataDirectory = dataDir,
+            databaseKey = DesktopKeyStore(dataDir).databaseKey(),
             deviceModel = "Desktop",
             systemVersion = "${System.getProperty("os.name")} ${System.getProperty("os.version")}",
             applicationVersion = "0.1.0-spike",
