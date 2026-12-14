@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-6: Home (D-031): drawn folder cards, photo and video cards, recent files. -->
+<resources>
+    <string name="home_folders">Folders</string>
+    <string name="home_media">Photos and videos</string>
+    <string name="home_files">Files</string>
+    <string name="home_latest_photos">Latest photos</string>
+    <string name="home_tab_recent">Recent</string>
+    <string name="home_tab_starred">Starred</string>
+    <string name="home_tab_offline">Offline</string>
+    <string name="home_files_empty">Documents and other files you add show up here.</string>
+    <string name="home_starred_empty">Star a file from its menu to find it here.</string>
+    <string name="home_offline_empty">Files you keep offline show up here, ready without a connection.</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_col_name">Name</string>
+    <string name="home_col_folder">Folder</string>
+    <string name="home_col_size">Size</string>
+    <string name="home_col_added">Added</string>
+    <string name="home_open_folder">Open %1$s</string>
+    <string name="home_tree_expand">Show folders in %1$s</string>
+    <string name="home_tree_more">More folders in Drive</string>
+    <string name="home_tree_collapse">Hide folders in %1$s</string>
+    <plurals name="home_more_transfers">
+        <item quantity="one">and %1$s more</item>
+        <item quantity="other">and %1$s more</item>
+    </plurals>
+</resources>

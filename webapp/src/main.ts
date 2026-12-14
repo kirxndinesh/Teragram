@@ -211,7 +211,7 @@ async function home(): Promise<void> {
     h(
       'header',
       { class: 'bar' },
-      h('div', {}, h('h1', {}, 'Saved Messages videos'), h('p', { class: 'muted' }, `Signed in as ${name} · web spike`)),
+      h('div', {}, h('h1', {}, 'Saved Messages videos'), h('p', { class: 'muted' }, `Signed in as ${name}, web spike`)),
       h('div', { class: 'actions' }, refresh, signOut),
     ),
     streamingReady ? null : h('p', { class: 'error' }, 'Streaming needs a Service Worker, which this browser blocked. Use localhost or HTTPS.'),
@@ -226,7 +226,7 @@ async function home(): Promise<void> {
       const videos = await savedMessagesVideos()
       status.textContent = videos.length ? `${videos.length} videos` : 'No videos in Saved Messages yet. Forward a large video there, then press Refresh.'
       for (const v of videos) {
-        const facts = [formatBytes(v.size), formatDuration(v.duration), v.width ? `${v.width}×${v.height}` : ''].filter(Boolean).join(' · ')
+        const facts = [formatBytes(v.size), formatDuration(v.duration), v.width ? `${v.width}×${v.height}` : ''].filter(Boolean).join(', ')
         const button = h('button', { type: 'button', class: 'row' }, h('span', { class: 'name' }, v.name), h('span', { class: 'muted' }, facts))
         button.onclick = () => play(v)
         list.append(h('li', {}, button))

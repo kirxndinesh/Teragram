@@ -20,7 +20,39 @@ data class Node(
     val tags: List<String> = emptyList(),
     /** Set when this node itself was trashed (its children are hidden with it). */
     val trashedAt: Long? = null,
+    /** Playback position and duration in ms, and when it was saved (videos only). */
+    val positionMs: Long = 0,
+    val durationMs: Long = 0,
+    val positionAt: Long = 0,
+    /** Set on a Vault folder: how to unlock it (VLT-1, VAULT_FORMAT.md §3). */
+    val vault: VaultSlots? = null,
+    /**
+     * Vault files only, and only in memory while the Vault is unlocked: the file key, base64.
+     * Never serialised, so a cache or a (forged) snapshot can neither hold nor supply one.
+     */
+    @kotlinx.serialization.Transient
+    val key: String = "",
+) {
+    val encrypted: Boolean get() = key.isNotEmpty()
+}
+
+@Serializable
+data class VaultSlots(
+    val kdf: VaultKdf,
+    val pass: String,
+    val recovery: String,
+    /**
+     * Earlier slot versions, newest first. A replacement can't be checked while the Vault is locked,
+     * so an injected one must never lock the user out: unlocking tries every version (VAULT_FORMAT.md §3).
+     */
+    val older: List<VaultSlots> = emptyList(),
+    /** The master-key commitment from the Vault's first `vault` op; later ops can't change it. */
+    val check: String = "",
 )
+
+/** A sealed op as kept in the Drive (ciphertext; opened only in memory). */
+@Serializable
+data class SealedEntry(val vault: String, val c: String)
 
 /**
  * The whole Drive as a pure value: build it by replaying ops in message-ID order (D-005).
@@ -38,7 +70,39 @@ data class DriveState(
     val nodes: Map<String, Node> = mapOf(ROOT to Node(ROOT, folder = true, parent = null, name = "")),
     /** Highest Index-channel message ID applied; a snapshot resumes after it. */
     val lastOpId: Long = 0,
+    /** Every Vault op, still sealed, in replay order (VAULT_FORMAT.md §5). */
+    val sealed: List<SealedEntry> = emptyList(),
+    /**
+     * Vaults whose folder was deleted for good, with their slots: kept (with their sealed ops) so a
+     * forged or mistaken purge can never make a Vault's keys unreachable (RULES.md §2).
+     */
+    val detachedVaults: Map<String, VaultSlots> = emptyMap(),
 ) {
+    /** True when [id] is strictly inside some Vault (not the Vault folder itself). */
+    fun insideVault(id: String): Boolean = vaultOf(id).let { it != null && it != id }
+
+    /**
+     * This state without nodes that sit inside a Vault. Plain ops and snapshots can't legitimately
+     * create those (only opened sealed ops can), so anything there was forged: drop it before merging.
+     */
+    fun withoutVaultContents(): DriveState {
+        val vaults = nodes.values.filter { it.vault != null }.map { it.id }.toSet()
+        if (vaults.isEmpty()) return this
+        val inside = nodes.keys.filter { insideVault(it) }.toSet()
+        return if (inside.isEmpty()) this else copy(nodes = nodes - inside)
+    }
+
+    /** The Vault folder [id] is in (itself included), or null. */
+    fun vaultOf(id: String): String? {
+        var cur = nodes[id]
+        var guard = 0
+        while (cur != null && guard++ < MAX_DEPTH) {
+            if (cur.vault != null) return cur.id
+            cur = cur.parent?.let(nodes::get)
+        }
+        return null
+    }
+
     operator fun get(id: String): Node? = nodes[id]
 
     fun children(folderId: String): List<Node> =
@@ -88,15 +152,22 @@ data class DriveState(
     /** Applies an op that has no message ID yet (optimistic local change, ARCHITECTURE.md §4.3). */
     fun applyLocal(op: Op): DriveState = applyOp(op)
 
-    private fun applyOp(op: Op): DriveState {
+    /** Applies an op opened from a Vault; only here may a file carry its key (see [VaultMerge]). */
+    internal fun applyOpened(op: Op): DriveState = applyOp(op, keepKey = true)
+
+    private fun applyOp(op: Op, keepKey: Boolean = false): DriveState {
         val existing = nodes[op.id]
+        if (op is Op.Batch) return op.ops.filter { it !is Op.Batch }.fold(this) { s, inner -> s.applyOp(inner, keepKey) }
         if (op.id == ROOT) return this // the root can't be renamed, moved, trashed or purged
+        // A plain op can't reach inside a Vault: there, only sealed ops (opened with the key) may act.
+        if (!keepKey && plainCrossesIntoVault(op)) return this
         return when (op) {
             is Op.CreateFolder -> if (existing != null) this else put(Node(op.id, true, parentOrRecovered(op.parent), cleanName(op.name)))
             is Op.CreateFile -> if (existing != null) this else put(
                 Node(
                     id = op.id, folder = false, parent = parentOrRecovered(op.parent), name = cleanName(op.name),
                     size = op.size, mime = op.mime, sha256 = op.sha256, parts = op.parts, linked = op.linked, addedAt = op.at,
+                    key = if (keepKey) op.k else "",
                 ),
             )
             is Op.Rename -> existing?.let { put(it.copy(name = cleanName(op.name))) } ?: this
@@ -108,12 +179,44 @@ data class DriveState(
             is Op.Star -> existing?.let { put(it.copy(starred = op.on)) } ?: this
             is Op.SetTags -> existing?.let { put(it.copy(tags = op.tags.map(String::trim).filter(String::isNotEmpty).distinct())) } ?: this
             is Op.Trash -> existing?.let { put(it.copy(trashedAt = op.at.coerceAtLeast(1))) } ?: this
+            is Op.Position -> existing?.takeIf { !it.folder }?.let {
+                put(it.copy(positionMs = op.ms.coerceAtLeast(0), durationMs = op.dur.coerceAtLeast(0), positionAt = op.at))
+            } ?: this
             is Op.Restore -> existing?.let { node ->
                 val parentGone = node.parent == null || nodes[node.parent] == null
                 put(node.copy(trashedAt = null, parent = if (parentGone) recoveredId() else node.parent)).withRecovered()
             } ?: this
-            is Op.Purge -> if (existing == null) this else copy(nodes = nodes.filterKeys { !isAncestorOrSelf(op.id, it) })
+            is Op.Purge -> if (existing == null) this else {
+                val gone = nodes.keys.filter { isAncestorOrSelf(op.id, it) }.toSet()
+                val vaults = gone.mapNotNull { id -> nodes[id]?.vault?.let { id to it } }.toMap()
+                copy(nodes = nodes - gone, detachedVaults = detachedVaults + vaults)
+            }
+            is Op.Batch -> this // handled above
+            // Only a plain, empty folder outside any Vault can become one; an existing Vault may replace its slots.
+            is Op.VaultCreate -> when {
+                existing == null || !existing.folder || op.id == RECOVERED -> this
+                existing.vault != null -> put(
+                    existing.copy(
+                        vault = VaultSlots(
+                            op.kdf, op.pass, op.recovery,
+                            (listOf(existing.vault.copy(older = emptyList())) + existing.vault.older).take(MAX_SLOT_HISTORY),
+                            check = existing.vault.check, // the first commitment stays; a later op can't change it
+                        ),
+                    ),
+                )
+                vaultOf(op.id) != null || nodes.values.any { it.parent == op.id } -> this
+                else -> put(existing.copy(vault = VaultSlots(op.kdf, op.pass, op.recovery, check = op.check)))
+            }
+            is Op.Sealed -> if (existing?.vault != null) copy(sealed = sealed + SealedEntry(op.id, op.c)) else this
         }
+    }
+
+    private fun plainCrossesIntoVault(op: Op): Boolean = when (op) {
+        is Op.CreateFolder -> vaultOf(op.parent) != null
+        is Op.CreateFile -> vaultOf(op.parent) != null || op.k.isNotEmpty()
+        is Op.Move -> insideVault(op.id) || vaultOf(op.parent) != null
+        is Op.VaultCreate, is Op.Sealed, is Op.Batch -> false
+        else -> insideVault(op.id)
     }
 
     private fun parentOrRecovered(parent: String): String {
@@ -137,6 +240,7 @@ data class DriveState(
         const val RECOVERED = "recovered"
         private const val MAX_DEPTH = 1000
         const val MAX_NAME = 255
+        const val MAX_SLOT_HISTORY = 8
 
         /** Names are display text: strip control characters and path separators; never empty. */
         fun cleanName(raw: String): String {

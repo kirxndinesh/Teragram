@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  APP-6: Drive, file rows and menus, the detail panel, move/details dialogs and the Vault.
+  Straight apostrophes are written raw on purpose: Compose resources (1.12) only unescape \n, \t, \\ and \uXXXX,
+  so \' would show its backslash.
+-->
+<resources>
+    <!-- Drive screen: toolbar, selection, empty states -->
+    <plurals name="drive_selected">
+        <item quantity="one">%1$s selected</item>
+        <item quantity="other">%1$s selected</item>
+    </plurals>
+    <string name="drive_download_selected">Download selected</string>
+    <string name="drive_move_selected">Move selected</string>
+    <string name="drive_trash_selected">Move selected to Trash</string>
+    <string name="drive_stop_selecting">Stop selecting</string>
+    <string name="drive_upload_folder">Upload folder</string>
+    <string name="drive_uploading_folder">Uploading the folder %1$s</string>
+    <string name="drive_new_folder">New folder</string>
+    <string name="drive_create">Create</string>
+    <string name="drive_select">Select</string>
+    <string name="drive_show_list">Show as list</string>
+    <string name="drive_show_grid">Show as grid</string>
+    <string name="drive_upload_files">Upload files</string>
+    <string name="drive_empty_title">Your Drive is empty</string>
+    <string name="drive_empty_body">Upload files or folders, and they’re kept in your Telegram account. They show up on your other devices too.</string>
+    <string name="drive_folder_empty_title">This folder is empty</string>
+    <string name="drive_go_to">Go to %1$s</string>
+
+    <!-- Drive screen: snackbars after a move -->
+    <string name="move_done_one">Moved “%1$s”</string>
+    <plurals name="move_done_count">
+        <item quantity="one">Moved %1$s item</item>
+        <item quantity="other">Moved %1$s items</item>
+    </plurals>
+
+    <!-- Move dialog -->
+    <string name="move_title_one">Move “%1$s”</string>
+    <plurals name="move_title_count">
+        <item quantity="one">Move %1$s item</item>
+        <item quantity="other">Move %1$s items</item>
+    </plurals>
+    <string name="move_here">Move here</string>
+    <string name="move_within_vault_only">Files in a Vault can only move within it.</string>
+    <string name="move_not_into_vault">Files can’t be moved into a Vault. Upload them there instead.</string>
+    <string name="move_up_level">Up a level</string>
+    <string name="move_open_folder">Open folder</string>
+    <string name="move_no_folders">No folders here</string>
+
+    <!-- File rows, tiles and the item menu -->
+    <string name="file_linked">Linked</string>
+    <string name="file_starred">Starred</string>
+    <string name="file_more_actions">More actions for %1$s</string>
+    <string name="file_play">Play</string>
+    <string name="file_resume">Resume</string>
+    <string name="file_open">Open</string>
+    <string name="file_rename">Rename</string>
+    <string name="file_move">Move</string>
+    <string name="file_move_to">Move to…</string>
+    <string name="file_keep_offline">Keep offline</string>
+    <string name="file_dont_keep_offline">Don’t keep offline</string>
+    <string name="file_star">Star</string>
+    <string name="file_remove_star">Remove star</string>
+    <string name="file_details">Details</string>
+    <string name="file_move_to_trash">Move to Trash</string>
+    <string name="file_name_label">Name</string>
+    <string name="file_linked_hint">Linked files stay in their original chat</string>
+    <string name="file_kept_offline">Kept offline</string>
+    <string name="file_available_offline">Available offline</string>
+    <string name="file_saving_offline">Saving for offline</string>
+
+    <!-- File snackbars: download, open, offline, trash -->
+    <string name="file_downloading">Downloading %1$s</string>
+    <string name="file_downloading_to_open">Downloading %1$s. It opens when it’s ready.</string>
+    <string name="file_decrypting_to_open">Saving a decrypted copy of %1$s to Downloads to open it</string>
+    <string name="file_download_failed">Couldn’t download %1$s: %2$s</string>
+    <string name="file_unknown_error">unknown error</string>
+    <string name="file_keeping_folder">Keeping “%1$s” on this device</string>
+    <string name="file_saving_file">Saving “%1$s” on this device</string>
+    <string name="file_trashed_one">Moved “%1$s” to Trash</string>
+    <plurals name="file_trashed_count">
+        <item quantity="one">Moved %1$s item to Trash</item>
+        <item quantity="other">Moved %1$s items to Trash</item>
+    </plurals>
+
+    <!-- Details dialog and the detail panel: labels and values -->
+    <string name="details_type">Type</string>
+    <string name="details_size">Size</string>
+    <string name="details_location">Location</string>
+    <string name="details_added">Added</string>
+    <string name="details_stored_as">Stored as</string>
+    <string name="details_origin">Origin</string>
+    <string name="details_sha256">SHA-256</string>
+    <string name="details_tags">Tags</string>
+    <string name="details_encryption">Encryption</string>
+    <string name="details_on_device">On this device</string>
+    <string name="details_one_message">1 message</string>
+    <plurals name="details_parts_split">
+        <item quantity="one">%1$s part (split for Telegram’s size limit)</item>
+        <item quantity="other">%1$s parts (split for Telegram’s size limit)</item>
+    </plurals>
+    <plurals name="details_parts">
+        <item quantity="one">%1$s part</item>
+        <item quantity="other">%1$s parts</item>
+    </plurals>
+    <string name="details_origin_saved_messages">Linked from Saved Messages; the original message is untouched</string>
+    <string name="details_origin_chat">Linked from a chat</string>
+    <string name="details_encrypted_file">Encrypted in your Vault</string>
+    <string name="details_encrypted_vault">Vault: contents and names encrypted</string>
+    <string name="details_streams">Streams from Telegram</string>
+    <string name="details_no_files">No files yet</string>
+    <string name="details_by_type">By type</string>
+    <string name="details_position">%1$s of %2$s</string>
+
+    <!-- Vault: status, Drive buttons, empty state -->
+    <string name="vault_status_locked">Vault, locked</string>
+    <string name="vault_status_unlocked">Vault, unlocked on this device</string>
+    <string name="vault_status_prefix">Vault, %1$s</string>
+    <string name="vault_new">New Vault</string>
+    <string name="vault_change_passphrase_label">Change the Vault’s passphrase</string>
+    <string name="vault_lock">Lock the Vault</string>
+    <string name="vault_locked_snack">Vault locked</string>
+    <string name="vault_created_snack">Vault created and unlocked</string>
+    <string name="vault_this_vault">This Vault</string>
+    <string name="vault_ready_title">Your Vault is ready</string>
+    <string name="vault_empty_body">Files you upload here are encrypted on this device first. Telegram can’t read them or see their names.</string>
+
+    <!-- Vault: passphrase hints and shared field labels -->
+    <plurals name="vault_hint_min_length">
+        <item quantity="one">Use at least %1$s character</item>
+        <item quantity="other">Use at least %1$s characters</item>
+    </plurals>
+    <string name="vault_hint_longer">Longer is safer: a few unrelated words work well</string>
+    <string name="vault_passphrase">Passphrase</string>
+    <string name="vault_passphrase_again">Passphrase again</string>
+    <string name="vault_passphrase_mismatch">The passphrases don’t match</string>
+
+    <!-- Vault: create dialog and recovery key -->
+    <string name="vault_default_name">Vault</string>
+    <string name="vault_creating">Creating…</string>
+    <string name="vault_create">Create Vault</string>
+    <string name="vault_create_failed">The Vault couldn’t be created. Check your connection and try again.</string>
+    <string name="vault_create_body">Files you put in a Vault are encrypted on this device before upload. Telegram sees neither their contents nor their names.</string>
+    <string name="vault_passphrase_supporting">You’ll type this to open the Vault</string>
+    <string name="vault_recovery_title">Save your recovery key</string>
+    <string name="vault_done">Done</string>
+    <string name="vault_recovery_warning">If you forget your passphrase, this key is the only other way in. If you lose both, no one can open this Vault: not you, not Telegram, not Teragram.</string>
+    <string name="vault_copy">Copy</string>
+    <string name="vault_recovery_keep">Write it down or keep it in a password manager. Teragram won’t show it again.</string>
+    <string name="vault_recovery_saved">I saved my recovery key somewhere safe</string>
+
+    <!-- Vault: unlock screen -->
+    <string name="vault_is_locked">%1$s is locked</string>
+    <string name="vault_unlock_body">Its files and their names are encrypted. Unlock it to see them on this device.</string>
+    <string name="vault_recovery_key">Recovery key</string>
+    <string name="vault_unlocking">Unlocking…</string>
+    <string name="vault_unlock">Unlock</string>
+    <string name="vault_use_passphrase">Use the passphrase</string>
+    <string name="vault_use_recovery">Use the recovery key</string>
+    <string name="vault_wrong_recovery">That recovery key doesn’t open this Vault. Check it for typos.</string>
+    <string name="vault_wrong_passphrase">That passphrase doesn’t open this Vault.</string>
+
+    <!-- Vault: change passphrase dialog -->
+    <string name="vault_change_title">Change passphrase</string>
+    <string name="vault_saving">Saving…</string>
+    <string name="vault_change">Change</string>
+    <string name="vault_changed">Passphrase changed. Your recovery key still works.</string>
+    <string name="vault_change_failed">The passphrase couldn’t be changed. Unlock the Vault and try again.</string>
+    <string name="vault_new_passphrase">New passphrase</string>
+    <string name="vault_new_passphrase_again">New passphrase again</string>
+</resources>

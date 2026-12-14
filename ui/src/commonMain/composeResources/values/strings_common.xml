@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-6: shared words used across screens. Keys: area_what. Curly quotes and the real apostrophe (’) on purpose. -->
+<resources>
+    <string name="app_name">Teragram</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_close">Close</string>
+    <string name="common_undo">Undo</string>
+    <string name="common_download">Download</string>
+    <string name="common_upload">Upload</string>
+    <string name="common_search_drive">Search your Drive</string>
+    <string name="common_search">Search</string>
+    <string name="common_clear_search">Clear search</string>
+    <string name="common_close_search">Close search</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_drive">Drive</string>
+    <string name="nav_media">Media</string>
+    <string name="nav_photos">Photos</string>
+    <string name="nav_transfers">Transfers</string>
+    <string name="nav_trash">Trash</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_transfers_active">%1$s, %2$s in progress</string>
+    <string name="sync_saved">Saved to Telegram</string>
+    <string name="sync_waiting_one">1 change waiting</string>
+    <string name="sync_waiting_many">%1$s changes waiting</string>
+    <plurals name="count_items">
+        <item quantity="one">%1$s item</item>
+        <item quantity="other">%1$s items</item>
+    </plurals>
+    <plurals name="count_files">
+        <item quantity="one">%1$s file</item>
+        <item quantity="other">%1$s files</item>
+    </plurals>
+    <string name="count_empty">Empty</string>
+    <string name="upload_started_one">Uploading %1$s</string>
+    <plurals name="upload_started_count">
+        <item quantity="one">Uploading %1$s item</item>
+        <item quantity="other">Uploading %1$s items</item>
+    </plurals>
+    <string name="common_too_many">99+</string>
+</resources>

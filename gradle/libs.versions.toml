@@ -1,4 +1,5 @@
 [versions]
+pdfbox = "3.0.8"
 # Kotlin 2.4 + Compose Multiplatform 1.12 + AGP 9.4 is a combination known to build together.
 agp = "9.4.1"
 kotlin = "2.4.21"
@@ -15,11 +16,14 @@ activityCompose = "1.13.0"
 coreKtx = "1.19.1"
 lifecycle = "2.11.0"
 zxing = "3.5.4"
+bouncycastle = "1.87"
 appdirs = "1.4.0"
 junit = "4.13.2"
 jna = "5.19.1"
+lucide = "2.2.1"
 
 [libraries]
+pdfbox = { module = "org.apache.pdfbox:pdfbox", version.ref = "pdfbox" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
@@ -29,6 +33,7 @@ tdl-coroutines = { module = "dev.g000sha256:tdl-coroutines", version.ref = "tdl"
 cmp-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
 cmp-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
 cmp-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+cmp-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
 cmp-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "cmpMaterial3" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -41,10 +46,12 @@ mediamp-runtime-macos-arm64 = { module = "org.openani.mediamp:mediamp-mpv-runtim
 mediamp-runtime-windows-x64 = { module = "org.openani.mediamp:mediamp-mpv-runtime-windows-x64", version.ref = "mediamp" }
 mediamp-runtime-linux-x64 = { module = "org.openani.mediamp:mediamp-mpv-runtime-linux-x64", version.ref = "mediamp" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
 appdirs = { module = "net.harawata:appdirs", version.ref = "appdirs" }
 junit = { module = "junit:junit", version.ref = "junit" }
 jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
 jna-platform = { module = "net.java.dev.jna:jna-platform", version.ref = "jna" }
+lucide = { module = "com.composables:icons-lucide-cmp", version.ref = "lucide" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -74,3 +74,30 @@ class WireTest {
         assertNull(CaptionTag.parse("#tgr1 f=7c1fqk2m9x p=1/1 h=nothex"))
     }
 }
+
+class BatchTest {
+    private fun put(i: Int) = Op.CreateFile("file${i.toString().padStart(6, '0')}x", "root", "A fairly long file name number $i.mkv", 1_000_000L * i, "video/x-matroska",
+        sha256 = "", parts = listOf(PartRef(-1001234567890, 1000L + i, 1, 1_000_000L * i)), linked = true, at = 1_764_590_000_000)
+
+    @Test
+    fun packsManyOpsIntoFewMessagesThatAllFit() {
+        val ops = (1..500).map(::put)
+        val packed = Wire.pack(ops)
+        assertTrue(packed.size in 20..100, "500 files packed into ${packed.size} messages")
+        packed.forEach { assertTrue(Wire.encodeOp(it).length <= Wire.MAX_MESSAGE) }
+        val decoded = packed.map { Wire.decodeOp(Wire.encodeOp(it))!! }
+        val state = DriveState.replay(decoded.mapIndexed { i, op -> LoggedOp(i + 1L, op) })
+        assertEquals(500, state.nodes.size - 1)
+        assertEquals(DriveState.replay(ops.mapIndexed { i, op -> LoggedOp(i + 1L, op) }).nodes, state.nodes)
+    }
+
+    @Test
+    fun singleOpStaysUnbatched() = assertEquals(listOf<Op>(Op.Rename("a", "b")), Wire.pack(listOf(Op.Rename("a", "b"))))
+
+    @Test
+    fun nestedBatchesAreIgnored() {
+        val inner = Op.Batch("x", listOf(Op.CreateFolder("x", "root", "X")))
+        val s = DriveState.replay(listOf(LoggedOp(1, Op.Batch("y", listOf(inner, Op.CreateFolder("y", "root", "Y"))))))
+        assertEquals(setOf("root", "y"), s.nodes.keys)
+    }
+}

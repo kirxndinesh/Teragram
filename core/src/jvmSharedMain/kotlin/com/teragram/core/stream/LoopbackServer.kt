@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger
  */
 class LoopbackServer(
     /** Opens a fresh [ByteSource] for a registered file id; closed after each request. */
-    private val open: (fileId: Int) -> ByteSource,
+    private val open: (key: String) -> ByteSource,
 ) : AutoCloseable {
     private val token: String = ByteArray(24).also { SecureRandom().nextBytes(it) }
         .joinToString("") { "%02x".format(it) }
@@ -41,7 +41,7 @@ class LoopbackServer(
     // (SECURITY.md, finding TG-P0-02).
     private val workers = ThreadPoolExecutor(0, MAX_CONNECTIONS, 30, TimeUnit.SECONDS, SynchronousQueue(), ::daemon)
     private val acceptor = Thread({ acceptLoop() }, "teragram-loopback-accept").apply { isDaemon = true }
-    private val served = ConcurrentHashMap<Int, String>() // fileId -> mime type
+    private val served = ConcurrentHashMap<String, String>() // key -> mime type
 
     val port: Int get() = server.localPort
 
@@ -60,12 +60,16 @@ class LoopbackServer(
         }
     }
 
-    /** A URL that streams [fileId]. [extension] helps players pick a demuxer. */
-    fun urlFor(fileId: Int, mimeType: String, extension: String): String {
-        served[fileId] = safeMime(mimeType)
+    /** A URL that streams [key] (letters and digits only). [extension] helps players pick a demuxer. */
+    fun urlFor(key: String, mimeType: String, extension: String): String {
+        require(key.isNotEmpty() && key.length <= 64 && key.all { it.isLetterOrDigit() }) { "Bad stream key" }
+        served[key] = safeMime(mimeType)
         val ext = extension.lowercase().filter { it.isLetterOrDigit() }.take(8).ifEmpty { "bin" }
-        return "http://127.0.0.1:$port/$token/$fileId.$ext"
+        return "http://127.0.0.1:$port/$token/$key.$ext"
     }
+
+    /** Back-compat for TDLib file ids. */
+    fun urlFor(fileId: Int, mimeType: String, extension: String): String = urlFor("f$fileId", mimeType, extension)
 
     private fun handle(socket: Socket) {
         socket.use { s ->
@@ -83,11 +87,11 @@ class LoopbackServer(
                 if (method != "GET" && method != "HEAD") return respond(out, 405, "Method Not Allowed")
                 val segments = parts[1].substringBefore('?').trim('/').split('/')
                 if (segments.size != 2 || !tokenMatches(segments[0])) return respond(out, 404, "Not Found")
-                val fileId = segments[1].substringBefore('.').toIntOrNull() ?: return respond(out, 404, "Not Found")
-                val mime = served[fileId] ?: return respond(out, 404, "Not Found")
+                val key = segments[1].substringBefore('.')
+                val mime = served[key] ?: return respond(out, 404, "Not Found")
                 val rangeHeader = lines.drop(1).firstOrNull { it.startsWith("range:", ignoreCase = true) }
                     ?.substringAfter(':')?.trim()
-                serve(input, out, fileId, mime, rangeHeader, headOnly = method == "HEAD")
+                serve(input, out, key, mime, rangeHeader, headOnly = method == "HEAD")
             } catch (_: SocketException) {
                 // The player closed the connection (normal on every seek).
             } catch (_: IOException) {
@@ -96,8 +100,8 @@ class LoopbackServer(
         }
     }
 
-    private fun serve(input: InputStream, out: OutputStream, fileId: Int, mime: String, rangeHeader: String?, headOnly: Boolean) {
-        open(fileId).use { stream ->
+    private fun serve(input: InputStream, out: OutputStream, key: String, mime: String, rangeHeader: String?, headOnly: Boolean) {
+        open(key).use { stream ->
             // Players drop the connection on every seek. Notice it at once and close the stream,
             // so a read waiting for Telegram stops instead of holding a worker (and the download).
             Thread({ watchClient(input) { stream.close() } }, "teragram-loopback-watch").apply { isDaemon = true }.start()
@@ -188,7 +192,10 @@ class LoopbackServer(
         /** A server that streams Telegram files through TDLib. */
         fun forTelegram(session: TelegramSession, scope: CoroutineScope): LoopbackServer {
             val owners = DownloadOwners()
-            return LoopbackServer { fileId -> TdFileStream(session, fileId, scope, owners) }
+            return LoopbackServer { key ->
+                val fileId = key.removePrefix("f").toIntOrNull() ?: throw java.io.IOException("Unknown stream")
+                TdFileStream(session, fileId, scope, owners)
+            }
         }
     }
 }

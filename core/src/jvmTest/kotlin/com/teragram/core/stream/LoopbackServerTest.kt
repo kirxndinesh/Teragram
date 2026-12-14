@@ -91,13 +91,13 @@ class LoopbackServerTest {
 
     @Test
     fun wrongTokenIsNotFound() {
-        val forged = url.replaceAfter("${server.port}/", "0".repeat(48) + "/7.mp4")
+        val forged = url.replaceAfter("${server.port}/", "0".repeat(48) + "/f7.mp4")
         assertEquals(404, request(forged).first.responseCode)
     }
 
     @Test
     fun unregisteredFileIsNotFound() {
-        assertEquals(404, request(url.replace("/7.mp4", "/8.mp4")).first.responseCode)
+        assertEquals(404, request(url.replace("/f7.mp4", "/f8.mp4")).first.responseCode)
     }
 
     @Test

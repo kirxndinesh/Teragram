@@ -13,15 +13,21 @@ val localProps = Properties().apply {
 }
 val tgApiId: String = (localProps.getProperty("TG_API_ID") ?: System.getenv("TG_API_ID") ?: "0").trim()
 val tgApiHash: String = (localProps.getProperty("TG_API_HASH") ?: System.getenv("TG_API_HASH") ?: "").trim()
+// Where release builds look for updates: "owner/repo" on GitHub. Empty = the update check is off.
+val tgUpdateRepo: String = (localProps.getProperty("TG_UPDATE_REPO") ?: System.getenv("TG_UPDATE_REPO") ?: "").trim()
 
 val generatedCredentials = layout.buildDirectory.dir("generated/credentials/kotlin")
+val teragramVersion: String = providers.gradleProperty("teragram.version").get()
 val generateCredentials by tasks.registering {
     inputs.property("id", tgApiId)
     inputs.property("hash", tgApiHash)
+    inputs.property("updateRepo", tgUpdateRepo)
+    inputs.property("version", teragramVersion)
     outputs.dir(generatedCredentials)
     doLast {
         require(tgApiId.all(Char::isDigit)) { "TG_API_ID must be a number" }
         require(tgApiHash.all { it.isLetterOrDigit() }) { "TG_API_HASH must be alphanumeric" }
+        require(tgUpdateRepo.isEmpty() || Regex("^[A-Za-z0-9_.-]{1,39}/[A-Za-z0-9_.-]{1,100}$").matches(tgUpdateRepo)) { "TG_UPDATE_REPO must be owner/repo" }
         val dir = generatedCredentials.get().asFile.resolve("com/teragram/core/telegram")
         dir.mkdirs()
         dir.resolve("BuildCredentials.kt").writeText(
@@ -32,6 +38,12 @@ val generateCredentials by tasks.registering {
             |internal object BuildCredentials {
             |    const val API_ID: Int = $tgApiId
             |    const val API_HASH: String = "$tgApiHash"
+            |    const val UPDATE_REPO: String = "$tgUpdateRepo"
+            |}
+            |
+            |/** The app's version, from gradle.properties (one source for every platform). */
+            |object TeragramVersion {
+            |    const val NAME: String = "$teragramVersion"
             |}
             |""".trimMargin()
         )
@@ -74,6 +86,8 @@ kotlin {
             dependencies {
                 api(libs.tdl.coroutines)
                 implementation(libs.zxing.core)
+                // Vault (VAULT_FORMAT.md): Argon2id only; AES-GCM and HMAC come from the platform.
+                implementation(libs.bouncycastle)
             }
         }
     }

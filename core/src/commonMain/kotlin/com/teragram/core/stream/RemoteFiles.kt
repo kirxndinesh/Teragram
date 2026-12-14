@@ -13,6 +13,8 @@ data class FileState(
     val downloadedPrefixSize: Long,
     val complete: Boolean,
     val active: Boolean,
+    /** Bytes uploaded so far (uploads only). */
+    val uploadedSize: Long = 0,
 ) {
     fun toWindow() = DownloadWindow(size, downloadOffset, downloadedPrefixSize, complete, active)
 }

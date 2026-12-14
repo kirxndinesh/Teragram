@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-6: words used only by the desktop and Android app shells (app-desktop, app-android). -->
+<resources>
+    <!-- Desktop menu bar (APP-4). Go menu items reuse nav_* and common_search. -->
+    <string name="desktop_menu_file">File</string>
+    <string name="desktop_menu_go">Go</string>
+    <string name="desktop_menu_upload">Upload…</string>
+    <string name="desktop_menu_new_folder">New folder</string>
+
+    <!-- Desktop file dialogs. -->
+    <string name="desktop_dialog_upload_files">Upload to Teragram</string>
+    <string name="desktop_dialog_upload_folder">Upload a folder to Teragram</string>
+
+    <!-- Desktop tray icon: tooltip and menu. %1$s is a formatted count. -->
+    <plurals name="tray_tooltip_active">
+        <item quantity="one">Teragram: %1$s transfer in progress</item>
+        <item quantity="other">Teragram: %1$s transfers in progress</item>
+    </plurals>
+    <plurals name="tray_transfers_active">
+        <item quantity="one">%1$s transfer in progress</item>
+        <item quantity="other">%1$s transfers in progress</item>
+    </plurals>
+    <string name="tray_no_transfers">No transfers running</string>
+    <string name="tray_open">Open Teragram</string>
+    <string name="tray_quit">Quit Teragram</string>
+
+    <!-- Desktop notification when the window closes with transfers still running. -->
+    <string name="notify_still_working_title">Teragram is still working</string>
+    <plurals name="notify_still_working_body">
+        <item quantity="one">%1$s transfer continues in the background. Quit from the tray icon.</item>
+        <item quantity="other">%1$s transfers continue in the background. Quit from the tray icon.</item>
+    </plurals>
+
+    <!-- Desktop notifications for finished and failed transfers. %1$s is a file name or a formatted count. -->
+    <string name="notify_upload_failed_title">Couldn’t upload %1$s</string>
+    <string name="notify_download_failed_title">Couldn’t download %1$s</string>
+    <string name="notify_failed_one_body">Open Transfers to retry.</string>
+    <plurals name="notify_failed_count_title">
+        <item quantity="one">%1$s transfer failed</item>
+        <item quantity="other">%1$s transfers failed</item>
+    </plurals>
+    <string name="notify_failed_many_body">Open Transfers to retry them.</string>
+    <string name="notify_uploaded_one_title">Uploaded %1$s</string>
+    <string name="notify_uploaded_one_body">It’s in your Drive.</string>
+    <string name="notify_downloaded_one_title">Downloaded %1$s</string>
+    <string name="notify_downloaded_one_body">It’s in your Downloads folder.</string>
+    <plurals name="notify_uploaded_count_title">
+        <item quantity="one">Uploaded %1$s file</item>
+        <item quantity="other">Uploaded %1$s files</item>
+    </plurals>
+    <string name="notify_uploaded_many_body">They’re in your Drive.</string>
+    <plurals name="notify_downloaded_count_title">
+        <item quantity="one">Downloaded %1$s file</item>
+        <item quantity="other">Downloaded %1$s files</item>
+    </plurals>
+    <string name="notify_downloaded_many_body">They’re in your Downloads folder.</string>
+    <string name="notify_finished_title">Transfers finished</string>
+    <string name="notify_finished_body">%1$s uploaded, %2$s downloaded.</string>
+
+    <!-- Desktop player window. %1$s show, %2$s season, %3$s episode. -->
+    <string name="player_title_episode">%1$s, S%2$s E%3$s</string>
+    <string name="player_loading">Loading from Telegram…</string>
+    <string name="player_error">This video couldn’t be played. Try downloading it and opening it in another player.</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_back_10">Back 10 seconds</string>
+    <string name="player_forward_10">Forward 10 seconds</string>
+    <!-- Elapsed / total time, both already formatted (e.g. 1:02 / 45:10). -->
+    <string name="player_time">%1$s / %2$s</string>
+    <string name="player_next_episode">Next episode</string>
+    <string name="player_full_screen">Full screen (F)</string>
+    <string name="player_buffered_ahead">Downloaded %1$s ahead</string>
+
+    <!-- Desktop player track menu: speed, audio, subtitles. %1$s is a speed like 1.5 or a track id. -->
+    <string name="player_speed">Speed (%1$s×)</string>
+    <string name="player_speed_option">%1$s×</string>
+    <string name="player_speed_option_selected">%1$s×  ✓</string>
+    <string name="player_audio_track">Audio track</string>
+    <string name="player_audio_track_fallback">Track %1$s</string>
+    <string name="player_subtitles">Subtitles</string>
+    <string name="player_subtitles_off">Off</string>
+    <string name="player_subtitles_fallback">Subtitles %1$s</string>
+
+    <!-- Android transfer service notification (TRF-8). -->
+    <string name="android_channel_transfers">Transfers</string>
+    <string name="android_notify_title">Teragram is moving your files</string>
+    <string name="android_notify_preparing">Preparing transfers…</string>
+    <!-- %1$s formatted file count, %2$s bytes done, %3$s bytes total. -->
+    <plurals name="android_notify_progress">
+        <item quantity="one">%1$s file, %2$s of %3$s</item>
+        <item quantity="other">%1$s files, %2$s of %3$s</item>
+    </plurals>
+</resources>

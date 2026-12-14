@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-6: the update notice (Settings › Updates, and a one-time message). -->
+<resources>
+    <string name="update_title">Updates</string>
+    <string name="update_body">Teragram asks GitHub once a day whether a newer version is out. It sends nothing about you, and it never installs anything by itself.</string>
+    <string name="update_auto">Check for updates automatically</string>
+    <string name="update_check_now">Check now</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_latest">You have the latest version.</string>
+    <string name="update_failed">Couldn’t reach GitHub. Try again later.</string>
+    <string name="update_available">Teragram %1$s is available</string>
+    <string name="update_open">Get the update</string>
+    <string name="update_not_configured">This build doesn’t check for updates.</string>
+</resources>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-6: Home, Transfers, Trash, Search, Photos, previews (text, PDF) and Media. Curly quotes and ’ on purpose.
+     A literal percent sign is a single % here: Compose resources only substitute %N$s / %N$d and never unescape %%. -->
+<resources>
+    <!-- Home -->
+    <plurals name="home_totals">
+        <item quantity="one">%1$s file, %2$s in your Telegram</item>
+        <item quantity="other">%1$s files, %2$s in your Telegram</item>
+    </plurals>
+    <string name="home_storage_title">In your Telegram</string>
+    <plurals name="home_storage_files">
+        <item quantity="one">%1$s file</item>
+        <item quantity="other">%1$s files</item>
+    </plurals>
+    <string name="home_storage_other">Other</string>
+    <string name="home_uploading_one">Uploading %1$s to Drive</string>
+    <plurals name="home_uploading_count">
+        <item quantity="one">Uploading %1$s item to Drive</item>
+        <item quantity="other">Uploading %1$s items to Drive</item>
+    </plurals>
+    <string name="home_importing">Importing…</string>
+    <string name="home_import">Import Saved Messages</string>
+    <string name="home_import_stopped">Import stopped: %1$s</string>
+    <string name="home_import_nothing_new">Nothing new in Saved Messages</string>
+    <plurals name="home_import_added">
+        <item quantity="one">Added %1$s file from Saved Messages, without re-uploading it</item>
+        <item quantity="other">Added %1$s files from Saved Messages, without re-uploading them</item>
+    </plurals>
+    <string name="home_in_progress">In progress</string>
+    <string name="home_all_transfers">All transfers</string>
+    <string name="home_empty_title">Nothing here yet</string>
+    <string name="home_empty_body">Upload your first files, or bring in what’s already in your Saved Messages with Import. Imported files aren’t uploaded again.</string>
+
+    <!-- Transfers (also the transfer lines on Home) -->
+    <string name="transfers_waiting">Waiting</string>
+    <string name="transfers_preparing">Preparing %1$s %</string>
+    <string name="transfers_progress">%1$s of %2$s</string>
+    <string name="transfers_paused">Paused</string>
+    <string name="transfers_uploaded">Uploaded</string>
+    <string name="transfers_downloaded">Downloaded</string>
+    <string name="transfers_failed">Failed</string>
+    <string name="transfers_cancelled">Cancelled</string>
+    <plurals name="transfers_subtitle">
+        <item quantity="one">%1$s in progress</item>
+        <item quantity="other">%1$s in progress</item>
+    </plurals>
+    <string name="transfers_clear_finished">Clear finished</string>
+    <string name="transfers_empty_title">No transfers</string>
+    <string name="transfers_empty_body">Uploads and downloads show here. They keep going through network drops and pick up again after a restart.</string>
+    <string name="transfers_pause">Pause %1$s</string>
+    <string name="transfers_resume">Resume %1$s</string>
+    <string name="transfers_retry">Retry %1$s</string>
+    <string name="transfers_open">Open %1$s</string>
+    <string name="transfers_done">Done</string>
+    <string name="transfers_cancel">Cancel %1$s</string>
+
+    <!-- Trash -->
+    <string name="trash_subtitle">Items here still use Telegram storage until you delete them forever</string>
+    <string name="trash_empty_trash">Empty Trash</string>
+    <string name="trash_empty_title">Trash is empty</string>
+    <string name="trash_empty_body">Things you move to Trash wait here, so you can change your mind.</string>
+    <string name="trash_row_subtitle">From %1$s, moved %2$s</string>
+    <string name="trash_restore">Restore</string>
+    <string name="trash_delete_forever">Delete forever</string>
+    <string name="trash_restored">Restored “%1$s”</string>
+    <string name="trash_delete_one_title">Delete “%1$s” forever?</string>
+    <plurals name="trash_delete_count_title">
+        <item quantity="one">Delete %1$s item forever?</item>
+        <item quantity="other">Delete %1$s items forever?</item>
+    </plurals>
+    <string name="trash_deleted_one">Deleted “%1$s”</string>
+    <plurals name="trash_deleted_count">
+        <item quantity="one">Deleted %1$s item</item>
+        <item quantity="other">Deleted %1$s items</item>
+    </plurals>
+    <string name="trash_delete_linked_body">They’re removed from your Drive. The original messages in Saved Messages stay.</string>
+    <string name="trash_delete_body">This deletes the files from your Telegram storage on every device. It can’t be undone.</string>
+
+    <!-- Search results -->
+    <string name="search_kind_everything">Everything</string>
+    <string name="search_kind_folders">Folders</string>
+    <string name="search_kind_videos">Videos</string>
+    <string name="search_kind_photos">Photos</string>
+    <string name="search_kind_pdfs">PDFs</string>
+    <string name="search_kind_documents">Documents</string>
+    <string name="search_kind_audio">Audio</string>
+    <string name="search_empty_title">Nothing matches “%1$s”</string>
+    <string name="search_empty_body">Search looks at names, folders and tags. Try fewer words.</string>
+    <plurals name="search_results">
+        <item quantity="one">%1$s result</item>
+        <item quantity="other">%1$s results</item>
+    </plurals>
+
+    <!-- Photos timeline and viewer -->
+    <plurals name="photos_count">
+        <item quantity="one">%1$s photo</item>
+        <item quantity="other">%1$s photos</item>
+    </plurals>
+    <string name="photos_empty_title">No photos yet</string>
+    <string name="photos_empty_body">Photos you upload to any folder appear here, newest first. Originals are kept exactly as they are.</string>
+    <string name="photos_earlier">Earlier</string>
+    <string name="photos_open">Open</string>
+    <string name="photos_cant_preview">This photo can’t be previewed here. Download it to open it.</string>
+    <string name="photos_position">%1$s of %2$s, %3$s</string>
+    <string name="photos_previous">Previous photo</string>
+    <string name="photos_next">Next photo</string>
+
+    <!-- Previews (photo, text, PDF) -->
+    <string name="preview_downloading">Downloading %1$s</string>
+    <string name="preview_text_cant_preview">This file can’t be previewed. Download it to open it.</string>
+
+    <!-- PDF reader -->
+    <string name="pdf_position">Page %1$s of %2$s, %3$s</string>
+    <string name="pdf_page">Page %1$s of %2$s</string>
+    <string name="pdf_cant_preview">This PDF can’t be previewed. Download it to open it in another app.</string>
+
+    <!-- Media (also the Continue watching shelf on Home) -->
+    <string name="media_empty_title">Your videos will live here</string>
+    <string name="media_empty_body">Upload films, series or recordings to any folder. They play straight away, without waiting for the download, and Teragram remembers where you stopped.</string>
+    <string name="media_continue_watching">Continue watching</string>
+    <string name="media_recently_added">Recently added</string>
+    <string name="media_shows">Shows</string>
+    <string name="media_films">Films and videos</string>
+    <string name="media_resume">Resume</string>
+    <string name="media_play">Play</string>
+    <plurals name="media_seasons">
+        <item quantity="one">%1$s season</item>
+        <item quantity="other">%1$s seasons</item>
+    </plurals>
+    <plurals name="media_episodes">
+        <item quantity="one">%1$s episode</item>
+        <item quantity="other">%1$s episodes</item>
+    </plurals>
+    <string name="media_show_facts">%1$s, %2$s</string>
+    <string name="media_back">Back to Media</string>
+    <string name="media_resume_episode">Resume S%1$s E%2$s</string>
+    <string name="media_play_episode">Play S%1$s E%2$s</string>
+    <string name="media_season">Season %1$s</string>
+    <string name="media_episode">Episode %1$s</string>
+    <string name="media_watched">Watched</string>
+    <string name="media_episode_title">%1$s, S%2$s E%3$s</string>
+    <string name="media_time_left">%1$s left</string>
+</resources>

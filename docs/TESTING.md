@@ -56,3 +56,13 @@ Run it on the macOS app, the Windows app and an Android mid-range phone (3–4 G
 - Record each matrix run in the phase checklist in [PLAN.md](../PLAN.md): date, build, device, result.
 - Unrun means **unrun**. Never mark fixture-only or simulated runs as live passes (RULES.md §8).
 - A failed case gets an issue and a regression test (unit or integration) before the fix lands, where the failure can be reproduced off-device.
+
+
+## v1 vectors (TDENC2 compatibility, D-028)
+The v1 reader is checked against itself in CI. To check it against **real** v1 files:
+1. Download v1's published test vectors from `kirxndinesh/Teragram`, path `app/src-tauri/test-support/crypto-vectors/`:
+   - `current-envelope.tdenc` (1,049,046 bytes, SHA-256 `1f927ac0…86ae`);
+   - `v3.9.8-envelope.tdenc` (1,049,005 bytes, SHA-256 `48bd35ac…b841`).
+2. Check each file's SHA-256 against the manifest, then put them in `core/src/jvmTest/resources/tdenc2/`.
+3. Run `./gradlew :core:jvmTest --tests '*Tdenc2Test*'`. `publishedVectorsDecrypt` must pass. It checks the header MAC, the metadata, the content, and the vault-slot unwrap with the published master key.
+4. If it passes, set `Tdenc2.v1VectorsVerified = true` (which removes the "unverified" note in the app) and record the run here.

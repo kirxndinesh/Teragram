@@ -7,14 +7,28 @@ Teragram uses the open-source software below. RULES.md §1 requires every depend
 | TDLib (Telegram Database Library) | 1.8.70 | Boost Software License 1.0 | Telegram client: auth, files, messages | github.com/tdlib/td |
 | tdl-coroutines | 18.0.0 | Apache-2.0 | Kotlin bindings and prebuilt TDLib natives | github.com/g000sha256/tdl-coroutines |
 | Kotlin standard library, kotlinx.coroutines, kotlinx.serialization | 2.4.21 / 1.11.0 / 1.11.0 | Apache-2.0 | Language runtime, concurrency, JSON | github.com/JetBrains/kotlin, github.com/Kotlin |
-| Compose Multiplatform (runtime, foundation, ui, material3) | 1.12.2 / 1.12.0-alpha03 | Apache-2.0 | UI on desktop and Android | github.com/JetBrains/compose-multiplatform |
+| Compose Multiplatform (runtime, foundation, ui, material3, components-resources) | 1.12.2 / 1.12.0-alpha03 | Apache-2.0 | UI on desktop and Android | github.com/JetBrains/compose-multiplatform |
 | AndroidX (activity, core, lifecycle) | see `gradle/libs.versions.toml` | Apache-2.0 | Android app shell | android.googlesource.com |
 | AndroidX Media3 (ExoPlayer, UI) | 1.11.1 | Apache-2.0 | Android video player | github.com/androidx/media |
 | mediamp (api, mpv) | 0.5.2 | Apache-2.0 | Desktop player wrapper around libmpv | github.com/open-ani/mediamp |
 | mediamp mpv runtime: libmpv, FFmpeg, libass and their libraries (macOS arm64, Windows x64) | 0.5.2 (mpv 0.41.0) | LGPL-2.1-or-later (dynamically linked) | Desktop video decoding and rendering | github.com/open-ani/mediamp, mpv.io, ffmpeg.org |
 | ZXing core | 3.5.4 | Apache-2.0 | QR code for Telegram sign-in | github.com/zxing/zxing |
 | JNA, JNA Platform | 5.19.1 | Apache-2.0 or LGPL-2.1 (dual) | macOS Keychain and Windows DPAPI access | github.com/java-native-access/jna |
+| Lucide icons for Compose (`icons-lucide-cmp`) | 2.2.1 | MIT (icons: ISC) | One icon family for the whole UI | github.com/composablehorizons/compose-icons, lucide.dev |
+| Skiko (Skia for Kotlin), with Skia | via Compose Multiplatform | Apache-2.0 (Skiko), BSD-3-Clause (Skia) | Desktop rendering, image decoding | github.com/JetBrains/skiko, skia.org |
+| JetBrains Runtime API (`jbr-api`) | via Compose Desktop | Apache-2.0 | Desktop window integration | github.com/JetBrains/JetBrainsRuntimeApi |
+| Guava | via AndroidX Media3 | Apache-2.0 | Media3's own use (Android) | github.com/google/guava |
+| JSpecify annotations | via dependencies | Apache-2.0 | Nullness annotations (no runtime behaviour) | jspecify.dev |
+| AndroidX (window, startup, profileinstaller, emoji2, navigationevent and their libraries) | via Compose and Activity | Apache-2.0 | Android runtime support | android.googlesource.com |
 | AppDirs | 1.4.0 | Apache-2.0 | Per-OS app data folder on desktop | github.com/harawata/appdirs |
+| Bouncy Castle (`bcprov-jdk18on`) | 1.87 | Bouncy Castle Licence (MIT) | Argon2id passphrase hashing for the Vault | bouncycastle.org |
+| Apache PDFBox (with fontbox, pdfbox-io, commons-logging) | 3.0.8 | Apache-2.0 | PDF preview on desktop (Android uses the system's PdfRenderer) | pdfbox.apache.org |
+
+**Fonts (bundled in the app)**
+
+| Component | Version | Licence | Used for | Source |
+| --- | --- | --- | --- | --- |
+| Host Grotesk (static Light, Regular, Medium, SemiBold, Bold: `ui/src/commonMain/composeResources/font/host_grotesk_*.ttf`; variable file in `webapp/public/fonts/`) | Google Fonts v5, 2026-12-15 | SIL OFL 1.1, full text in `licenses/HostGrotesk-OFL.txt` | The app's only typeface (D-036) | github.com/Element-Type/HostGrotesk, via github.com/google/fonts |
 
 **Web test client (`webapp/`)**
 
@@ -27,3 +41,6 @@ Teragram uses the open-source software below. RULES.md §1 requires every depend
 **Linux note:** mediamp's Linux runtime is built with mpv's `gpl` feature (GPL-2.0-or-later). If Teragram ships on Linux, that build needs a licence review first.
 
 **Not used:** Teragram contains no code from TMPlayer (GPL-3.0) or Teragram v1 / Telegram-Drive (D-002).
+
+## Checked
+2026-12-01: compared with the resolved runtime classpaths of `:app-desktop` and `:app-android` (`gradlew dependencies`). Every group shipped is covered above. Release builds must bundle each licence's full text (PLAN Phase 6).

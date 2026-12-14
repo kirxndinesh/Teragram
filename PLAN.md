@@ -1,6 +1,6 @@
 # Teragram: Plan
 
-Status: draft v0.2 · 2026-12-01 · current phase: **Phase 0 (in progress: foundations built, live Telegram tests waiting on credentials)**
+Status: draft v0.2 · 2026-12-01 · current phase: **whole app built (delegated build, 2026-12-01); live Telegram verification and owner review next**
 
 The *what* is in [PRD.md](PRD.md), the *how* in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and the *why* in [docs/DECISIONS.md](docs/DECISIONS.md).
 This file is the roadmap: phases, tasks, exit criteria and gates. Tick boxes only when the work is done **and verified** (RULES.md §8).
@@ -46,62 +46,75 @@ Goal: prove the risky assumptions before building on them.
 - [ ] CI: `.github/workflows/ci.yml` written (Android APK + tests on Linux; tests, native smoke test and DMG/MSI on macOS and Windows; web build). **Runs once the repo is on GitHub**
 - [ ] Spike items that need a test account (moved to the start of Phase 1): upload resume and send queue after restart, `inputMessageVideo` byte-identity, size-limit option
 - [ ] Spike items moved to their phase: Android `content://` uploads and desktop thumbnails (Phase 1); libsodium/Argon2 (Phase 4); snapshot compression (Phase 1)
-- [ ] **Design system:** run `/opendesigner` (taste poll, direction, tokens), then `opendesigner-export` to Compose tokens
+- [x] **Design system:** OpenDesigner tokens (delegated, D-020) exported to Compose and used by every screen; unslop and break-ui review on rendered screenshots (demo data with worst cases) done; fixes applied
+- [x] **New look after the owner's reference (D-022):** tokens updated (near-black accent, pill controls, 28 dp panels, backdrop wash, soft shadows); rail, search and sync pills, floating panels, Drive detail panel. Checked on headless renders (desktop 1280 and 960, phone, light and dark, worst-case names)
+- [x] Home (D-031/D-032) reviewed as skills, 2026-12-14: `unslop` (light slop, 2 alignment fixes), `break-ui` (worst, empty and one-item data; 6 breaks fixed, D-033), `opendesigner-review` on renders (1 contrast failure, measured from pixels and fixed). 187 unit tests pass; APK builds. Report: `opendesigner/review/REPORT-home.md`
+- [ ] Re-run `unslop`, `break-ui` and `opendesigner-review` as skills on the other screens; check the new look in the live app, on an Android device and on Windows
 - [ ] Phase gate (security-audit on the Phase 0 code; spike UI exempt from unslop per D-017)
 - **Exit:** sign in on all three; seek matrix S1–S4 pass on one desktop and one phone; all spike answers recorded.
 
 ## Phase 1: Storage core
 - [x] **Security TG-P0-01:** TDLib session encrypted at rest; key in Keychain / DPAPI / Android Keystore; owner-only data folder. Verified on macOS (encrypted files, Keychain item, `drwx------`); Windows and Android not yet run
 - [x] Manifest core (pure, tested): op types, replay by message ID, trash/restore/purge, cycle and orphan rules, `Recovered` folder, wire format (`#tgo1`), caption tag (`#tgr1`), node ids. 25 tests
-- [ ] Manifest sync over Telegram: Index channel read/write, outbox, snapshots, live updates
-- [ ] First-run: create/discover Storage + Index channels (ONB-1)
-- [ ] Manifest: op format, outbox, replay, merge by message ID, snapshots; local SQLDelight mirror + FTS (DRV-9, SRC-1)
-- [ ] Upload pipeline: fingerprint, SHA-256, split planner, thumbnails, send-once tracking (TRF-1…6)
-- [ ] Download pipeline + verification (TRF-7)
-- [ ] Transfer queue UI; Android foreground service (TRF-3, TRF-8)
-- [ ] Drive screens: browse, nested folders, rename/move/trash/restore, multi-select, drag & drop (DRV-1…5, DRV-8)
-- [ ] Search (SRC-1)
-- [ ] Sign out wipes everything (AUTH-5)
+- [x] Manifest sync engine `DriveSync` (pure): optimistic local ops, confirmation by server message ID, late-arrival replay, offline outbox and retry, resume from a snapshot. 6 offline tests with two simulated devices (T7/T8 logic)
+- [x] Telegram side, written and compiling: find-or-create Storage + Index channels (only channels you created with the exact marker), Index channel send / history / live updates (`TdIndexChannel`)
+- [x] Spike Drive screen (desktop + Android): Set up Drive, create / rename / trash / restore / purge folders, pending-sync indicator
+- [ ] **Live test (owner):** sign in to the desktop app with the test account, open Drive, press Set up Drive, make folders, restart the app, and check they come back from Telegram
+- [x] Outbox and Drive cache persisted on disk (JSON, D-019); unsent changes retry every 30 s; snapshots written every 500 ops and pinned; fresh devices load the pinned snapshot
+- [x] First-run setup screen (ONB-1): explains the two channels, creates them only on "Set up my Drive". Fixed 2026-12-01: setup was cancelled when the screen closed ("rememberCoroutineScope left the composition"), now runs in the account's scope
+- [x] Upload pipeline: SHA-256, split above the account limit, caption tags, thumbnails, send-once tracking, adopt parts already sent after a restart, durable queue (TRF-1…6). SHA-256 round-trip tests offline; **not yet run against Telegram**
+- [x] Download pipeline: parts → assembled → size and SHA-256 verified → Downloads folder / MediaStore (TRF-7). **Not yet run against Telegram**
+- [x] Transfers screen; Android foreground service with progress notification (TRF-3, TRF-8)
+- [x] Drive screens: breadcrumbs, nested folders, list/grid, multi-select, rename, move, star, details, trash with undo, drag & drop onto the desktop window (DRV-1…8)
+- [x] Search: instant, accent-insensitive, type filters (SRC-1…3)
+- [x] Sign out wipes the session, cache and local index (AUTH-5)
+- [x] **Live (2026-12-01, owner's account):** sign-in, Drive setup (channels found and reused), folder created and confirmed by the Index channel, two uploads (photo + video) each stored as exactly one message, nothing left unsent
+- [ ] Rest of the live transfer matrix (T2–T12): split files, restart mid-upload, offline, second device
 - **Exit:** a 5 GB file uploaded on Mac appears live on Windows and Android and downloads with a matching SHA-256; transfer matrix T1–T9 pass.
 
 ## Phase 2: Streaming and Media
-- [ ] `ByteSource` chain: `TdWindowSource` + `PartedSource`; pure window maths with tests
-- [ ] Android Media3 adapter; desktop mpv adapter; loopback server (MED-10)
-- [ ] Player UI: tracks, subtitles, speed, PiP/mini window, downloaded-range timebar (MED-4, MED-8)
-- [ ] Continue watching synced via manifest (MED-5)
-- [ ] Media view: rows, posters from thumbnails, episode grouping, next episode (MED-6, MED-7)
+- [x] `ByteSource` chain: `TdFileStream` + `PartedSource` (split files stream as one), tested offline
+- [x] Desktop player (mpv): resume, save position, ±10 s, speed, audio/subtitle tracks, full screen, next episode, keyboard. Android player (ExoPlayer): resume, save position, next episode, PiP
+- [x] Continue watching synced via manifest `pos` ops (MED-5)
+- [x] Media view: hero, Continue watching, Recently added, Shows (seasons/episodes), Films (MED-6, MED-7)
+- [x] **Live (2026-12-01, macOS):** a 50 MB MP4 from the Drive plays in the desktop player; the playback position is saved and confirmed by the Index channel. Fixed: the position save on close was cancelled with the window (now runs in the app scope)
+- [x] Downloaded-range timebar (desktop player; computed across split parts, tested offline)
+- [ ] Full live seek matrix S1–S10 (large MKV, a file not on this Mac, split files)
 - **Exit:** seek matrix S1–S8 and S10 pass on all three platforms.
 
 ## Phase 3: Photos, previews and cache
-- [ ] Photos timeline + lightbox (PHO-1, PHO-2)
-- [ ] Previews: image (HEIC where possible), PDF, text/code, audio (PRV-2)
-- [ ] Cache budget + eviction; offline pins (OFF-1, OFF-2)
-- [ ] Home screen and storage overview (DRV-10)
+- [x] Photos timeline by month + lightbox with arrow keys and download (PHO-1, PHO-2)
+- [x] Other files download and open in the system app (PRV-3); text/code preview in the app and audio in the player (PRV-2, MED-12); PDF preview (PDFBox on desktop, PdfRenderer on Android; bounded bitmaps)
+- [x] Cache limit with hourly trim and Clear cache now (OFF-1); offline pins kept outside the cache (OFF-2, D-025)
+- [x] Home: totals, quick actions, in-progress transfers, Continue watching, recent files (DRV-10)
 - **Exit:** 10k-photo library scrolls smoothly; cache stays under budget across a day of use; T11 passes.
 
 ## Phase 4: Import and Vault
-- [ ] Import: Saved Messages, v1 `[TD]` channels, picked chats, as linked files (IMP-1, IMP-2)
-- [ ] `docs/VAULT_FORMAT.md` written and self-reviewed before any crypto code
-- [ ] Vault: create, unlock/lock, recovery key, encrypted manifest entries, encrypted thumbnails (VLT-1…5)
-- [ ] `DecryptingSource`: Vault streaming (VLT-4)
-- [ ] v1 TDENC2 reader for migration (IMP-4, P2: may slip)
+- [x] Import Saved Messages and Teragram v1 `[TD]` channels as linked files, no re-upload; encrypted v1 files counted and left out (IMP-1, IMP-2). Imports are batched: many files per Index message. Picked chats still to do
+- [x] `docs/VAULT_FORMAT.md` written and self-reviewed before any crypto code (external review still open)
+- [x] Vault: create, unlock/lock, auto-lock, recovery key, passphrase change, sealed manifest entries confined to the Vault (VLT-1…5, D-023). Encrypted thumbnails not in version 1. Crypto tested offline (Argon2id and HKDF reference vectors, tamper/truncation/swap, end-to-end flow); **not yet run against Telegram**
+- [x] `DecryptingSource`: Vault streaming with random access (VLT-4), tested offline
+- [x] v1 TDENC2 reader for migration (IMP-4, D-028): clean room from v1's format document; Settings › Import › Encrypted v1 files decrypts and re-uploads, originals untouched. Self-consistency tested; **compatibility with real v1 files not yet verified** (needs v1's published vectors, TESTING.md)
 - **Exit:** seek matrix S9 passes; an encrypted round trip plus restore on a fresh device with the recovery key; T10 passes.
 
 ## Phase 5: Sync and polish
-- [ ] Desktop folder backup (one-way) with mass-delete guard (SYN-1, SYN-3)
-- [ ] Tray/menu-bar, notifications, keyboard shortcuts, macOS menus (APP-4)
-- [ ] Accessibility pass on all screens (APP-5)
-- [ ] Strings externalised (APP-6)
-- [ ] Full `impeccable` audit across the app
+- [x] Desktop folder backup (one-way) with mass-delete guard (SYN-1, SYN-3, D-025): diff and guard tested; **not yet run live**
+- [x] Desktop menu bar and shortcuts: ⌘K search, ⌘U upload, ⇧⌘N new folder, ⌘1–5 sections, ⌘, settings (APP-4); desktop video thumbnails via the user's FFmpeg
+- [x] Tray icon and system notifications (desktop; batched). Android keeps its progress notification
+- [ ] Accessibility pass on all screens (APP-5): labels, roles and headings done; 200% text checked on renders; **screen readers (VoiceOver, TalkBack, Narrator) not run**
+- [x] Strings externalised (APP-6, D-026): every UI string in `ui/src/commonMain/composeResources/values/strings_*.xml`, plurals included; core messages carry keys (`UserText`). English only so far; renders unchanged apart from curly apostrophes
+- [x] Full `impeccable` audit across the app: 15/20 Good; Android Back, edge-to-edge, tablet rail and list cost fixed (opendesigner/review/IMPECCABLE-AUDIT.md)
 - **Exit:** a 10 GB folder backup completes unattended across a sleep/wake; platform checks in docs/TESTING.md §4 pass.
 
 ## Phase 6: Release
-- [ ] App identity `com.teragram.drive`; coexistence with v1 verified
+- [x] macOS DMG builds (`Teragram-1.0.0.dmg`, ~250 MB, unsigned); app identity `com.teragram.drive`
+- [ ] Coexistence with v1 verified
 - [ ] Signing: Apple Developer ID + notarisation; Windows code signing; Android release keystore (kept private)
-- [ ] Updater (desktop) and update notice (Android)
-- [ ] Opt-in crash reporting; log export (APP-3)
-- [ ] PRIVACY.md finalised; THIRD_PARTY_NOTICES.md complete; LICENSE decided (D-015)
-- [ ] `opendesigner-preflight` on the store/release assets
+- [x] Update check (desktop and Android, D-027): GitHub latest release, once a day, opt-out, opens the release page; never installs. Needs `TG_UPDATE_REPO` set for releases
+- [x] Local logs, log export, crashes logged locally (APP-3, D-024). Remote crash reporting deliberately not built
+- [x] PRIVACY.md finalised; THIRD_PARTY_NOTICES.md complete (checked against both runtime classpaths)
+- [ ] LICENSE decided (D-015): owner
+- [x] `opendesigner-preflight` on the release assets: app icon made (desktop .icns/.ico, Android adaptive + themed), one version source (1.0.0-beta.1), small-size icon variant (opendesigner/review/PREFLIGHT.md). Store listing doesn't exist yet
 - [ ] Release candidate: every matrix on every platform, recorded
 - **Exit:** owner approves the release; publish only on an explicit yes.
 

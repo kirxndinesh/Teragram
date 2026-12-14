@@ -1,12 +1,25 @@
 /* Phase 0 web spike: plain on purpose (D-017). Replaced by the design system later. */
+/* Host Grotesk, self-hosted (SIL OFL 1.1, licenses/HostGrotesk-OFL.txt): the only family (D-036). */
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url('/fonts/HostGrotesk-wght.ttf') format('truetype');
+  font-weight: 300 800;
+  font-display: swap;
+}
 :root {
+  --font-text: 'Host Grotesk';
+  --font-heading: 'Host Grotesk';
   --bg: #ffffff;
   --fg: #1b1b1f;
   --muted: #5f5f66;
   --line: #e2e2e6;
   --accent: #2f5d8a;
   --error: #b3261e;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -46,4 +59,7 @@ button.link { background: none; border: none; color: var(--accent); padding: 8px
 .row:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .name { overflow-wrap: anywhere; }
 video { width: 100%; max-height: 70vh; background: #000; border-radius: 8px; }
-.log { font-family: ui-monospace, monospace; font-size: 0.85rem; color: var(--muted); padding-left: 20px; }
+.log { font-size: 0.85rem; color: var(--muted); padding-left: 20px; }
+
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.02em; }
+p { max-width: 75ch; }

@@ -16,7 +16,7 @@ Teragram is a cloud drive that stores files in the user's own Telegram account, 
 | Security model and findings | [SECURITY.md](SECURITY.md) |
 
 ## Status
-Phase 0 in progress: the project builds, tests pass, and native smoke tests pass on macOS. Live Telegram tests wait for API credentials and a test account (see PLAN.md). Decisions marked *Proposed* or *Open* in DECISIONS.md are assumed at their recommended value until the owner says otherwise.
+The whole app is built (delegated build, 2026-12-01): every screen, uploads/downloads, streaming players, import, demo mode. 108 unit tests pass; the macOS DMG and Android APK build. Live Telegram verification (sign-in, Drive setup, round trips, seek matrix) is in progress with the owner's test account, and the owner is reviewing everything. See PLAN.md for what's verified and what isn't.
 
 ## Working agreements
 - **Work by phase.** Pick the next unchecked item in PLAN.md, and tick it when it's done and verified.
@@ -33,9 +33,11 @@ On this Mac, set `JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Con
 ```
 ./gradlew :core:jvmTest                                  # unit tests (pure logic + loopback server)
 ./gradlew :app-desktop:smoke -Pmedia=/path/video.mkv     # TDLib + mpv native smoke test, no account needed
-./gradlew :app-desktop:run                               # desktop app (spike UI)
+./gradlew :app-desktop:run                               # desktop app
+./gradlew :app-desktop:demo                              # whole app on sample data, no account
+./gradlew :app-desktop:screens                           # every screen to PNG in app-desktop/build/screens
 ./gradlew :app-android:assembleDebug                     # APK in app-android/build/outputs/apk/debug/
-./gradlew :app-desktop:packageDmg                        # macOS installer (Windows: packageMsi)
+./gradlew :app-desktop:packageDmg -Pcompose.desktop.packaging.checkJdkVendor=false   # macOS installer (Homebrew JDK); Windows: packageMsi
 ```
 Web test client (`webapp/`, D-018), Node 26:
 ```
@@ -46,3 +48,5 @@ npm --prefix webapp run build        # type-check + production build
 ```
 
 Telegram API credentials: `TG_API_ID` and `TG_API_HASH` in `local.properties` (never committed). They're generated into `BuildCredentials` at build time.
+
+@AGENTS.md

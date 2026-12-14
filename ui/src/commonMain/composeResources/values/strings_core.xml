@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-6: messages that come from core (transfers, backup). Keys match UserText.key in core; args are %1$s, %2$s. -->
+<resources>
+    <!-- Transfers -->
+    <string name="core_file_gone">The file is no longer there: %1$s</string>
+    <string name="core_empty_file">Empty files can’t be stored in Telegram.</string>
+    <string name="core_unlock_to_continue">Unlock the Vault to continue this upload.</string>
+    <string name="core_destination_gone">The destination folder isn’t there any more.</string>
+    <string name="core_destination_moved">The destination folder moved. Upload the file again.</string>
+    <string name="core_unlock_to_upload">Unlock the Vault to upload into it.</string>
+    <string name="core_drive_not_set_up">The Drive isn’t set up yet.</string>
+    <string name="core_vault_locked_before_add">Uploaded, but the Vault was locked before the file could be added. Unlock it and retry.</string>
+    <string name="core_upload_refused">Telegram didn’t accept the upload.</string>
+    <string name="core_part_failed">Upload of part %1$s failed. Retry to continue.</string>
+    <string name="core_unlock_to_download">Unlock the Vault to download %1$s.</string>
+    <string name="core_offline_damaged">The offline copy is damaged. Remove offline copies and try again.</string>
+    <string name="core_offline_unreadable">The offline copy couldn’t be read.</string>
+    <string name="core_offline_mismatch">The offline copy doesn’t match the original. Remove offline copies and try again.</string>
+    <string name="core_part_missing">Part %1$s of %2$s isn’t available in Telegram.</string>
+    <string name="core_download_unfinished">Download of %1$s didn’t finish.</string>
+    <string name="core_wrong_size">The downloaded file is the wrong size. Try again.</string>
+    <string name="core_mismatch">The downloaded file doesn’t match the original. Try again.</string>
+    <string name="core_vault_file_damaged">This Vault file is damaged.</string>
+    <!-- Backup -->
+    <string name="core_backup_target_trashed">The Drive folder for this backup was moved to the Trash. Restore it, or remove this backup.</string>
+    <string name="core_backup_folder_missing">Can’t find %1$s. The backup continues when it’s back.</string>
+    <string name="core_backup_too_many">This folder has more than %1$s files; only smaller folders can be backed up for now.</string>
+    <string name="core_backup_guard">Paused: %1$s of %2$s files were removed from the folder. Check it, then resume to remove them from the Drive too.</string>
+</resources>

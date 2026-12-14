@@ -23,6 +23,24 @@ object Wire {
         explicitNulls = false
     }
 
+    /** An op's JSON without the prefix (what a Vault seals). */
+    fun opJson(op: Op): String = json.encodeToString(Op.serializer(), op)
+
+    /** The op in a Vault's opened JSON, or null. */
+    fun opFromJson(text: String): Op? = try {
+        json.decodeFromString(Op.serializer(), text)
+    } catch (_: SerializationException) {
+        null
+    } catch (_: IllegalArgumentException) {
+        null
+    }
+
+    /**
+     * How big a batch may be before sealing, in UTF-8 bytes of its JSON: base64 grows it by 4/3, and
+     * the sealed op's own JSON and the AEAD overhead must still fit in [MAX_MESSAGE] characters.
+     */
+    const val SEALED_BUDGET = 2_800
+
     fun encodeOp(op: Op): String {
         val text = OP_PREFIX + json.encodeToString(Op.serializer(), op)
         require(text.length <= MAX_MESSAGE) { "Op too large for one message (${text.length} chars)" }
@@ -39,6 +57,30 @@ object Wire {
         } catch (_: IllegalArgumentException) {
             null
         }
+    }
+
+    /**
+     * Packs [ops] into as few messages as fit (each ≤ [MAX_MESSAGE] characters). A single op too
+     * large for a message on its own is returned alone and will be refused by [encodeOp].
+     */
+    fun pack(ops: List<Op>, limit: Int = MAX_MESSAGE - 64, measure: (String) -> Int = { it.length }): List<Op> {
+        val out = ArrayList<Op>()
+        var current = ArrayList<Op>()
+        fun flush() {
+            if (current.size == 1) out += current[0] else if (current.isNotEmpty()) out += Op.Batch(current[0].id, current)
+            current = ArrayList()
+        }
+        for (op in ops) {
+            current += op
+            val size = measure(OP_PREFIX + json.encodeToString(Op.serializer(), Op.Batch(current[0].id, current)))
+            if (size > limit && current.size > 1) {
+                current.removeAt(current.lastIndex)
+                flush()
+                current += op
+            }
+        }
+        flush()
+        return out
     }
 
     fun encodeSnapshot(state: DriveState): String = json.encodeToString(DriveState.serializer(), state)

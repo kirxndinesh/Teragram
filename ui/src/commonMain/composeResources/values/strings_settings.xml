@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-6: Settings, sign-in, Drive setup, app root, shared controls and file type names. One line per string: the converter keeps whitespace as written. -->
+<resources>
+    <!-- Settings: account -->
+    <string name="settings_account">Account</string>
+    <string name="settings_account_body">Your files live in the private Teragram Storage and Teragram Index channels of this Telegram account.</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_sign_out_title">Sign out of Teragram?</string>
+    <string name="settings_sign_out_body">This removes the session, cache and local index from this device. Your files stay in your Telegram account, and the Drive comes back when you sign in again.</string>
+
+    <!-- Settings: import -->
+    <string name="settings_import">Import</string>
+    <string name="settings_import_body">Bring files already in Telegram into your Drive. They’re linked, not uploaded again, and the original messages stay where they are.</string>
+    <string name="settings_importing">Importing…</string>
+    <string name="settings_import_saved">Saved Messages</string>
+    <string name="settings_import_v1">Teragram v1 folders</string>
+    <string name="settings_import_stopped">Import stopped: %1$s</string>
+    <string name="settings_import_saved_none">Nothing new in Saved Messages</string>
+    <plurals name="settings_import_saved_added">
+        <item quantity="one">Added %1$s file from Saved Messages</item>
+        <item quantity="other">Added %1$s files from Saved Messages</item>
+    </plurals>
+    <string name="settings_import_v1_none">No Teragram v1 folders found in this account</string>
+    <plurals name="settings_import_v1_added">
+        <item quantity="one">Added %1$s file from %2$s v1 folders</item>
+        <item quantity="other">Added %1$s files from %2$s v1 folders</item>
+    </plurals>
+    <!-- Three counts in one sentence: not pluralised (APP-6 follow-up). -->
+    <string name="settings_import_v1_added_skipped">Added %1$s files from %2$s v1 folders. %3$s encrypted files were left out</string>
+
+    <!-- Settings: appearance (labels only; the stored values stay system/light/dark) -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_system">System</string>
+    <string name="settings_appearance_light">Light</string>
+    <string name="settings_appearance_dark">Dark</string>
+
+    <!-- Settings: storage on this device. %1$s used, %2$s limit (formatted sizes). -->
+    <string name="settings_storage">Storage on this device</string>
+    <string name="settings_storage_body">Teragram keeps recently played and previewed files on this device so they open faster. Your files stay in Telegram either way. Using %1$s of %2$s.</string>
+    <string name="settings_clear_cache">Clear cache now</string>
+    <string name="settings_cache_cleared">Cache cleared</string>
+
+    <!-- Settings: offline files (OFF-2). %2$s is a formatted size. -->
+    <string name="settings_offline">Offline files</string>
+    <string name="settings_offline_empty">Nothing is kept offline on this device. Choose Keep offline on a file or folder to have it here without a connection.</string>
+    <plurals name="settings_offline_kept">
+        <item quantity="one">%1$s file kept on this device (%2$s). They open without a connection and clearing the cache doesn’t remove them.</item>
+        <item quantity="other">%1$s files kept on this device (%2$s). They open without a connection and clearing the cache doesn’t remove them.</item>
+    </plurals>
+    <string name="settings_offline_remove">Remove offline copies</string>
+    <string name="settings_offline_removed">Offline copies removed. Your files are still in Telegram.</string>
+
+    <!-- Settings: folder backup (SYN-1, SYN-3). %1$s is a folder name. -->
+    <string name="settings_backup">Folder backup</string>
+    <string name="settings_backup_body">Teragram watches these folders and uploads new and changed files into Drive › Backups. Files you delete here move to the Drive’s Trash; if more than half disappear at once, the backup pauses and asks first.</string>
+    <string name="settings_backup_add">Back up a folder</string>
+    <string name="settings_backup_added">Backing up %1$s into Drive › Backups</string>
+    <string name="settings_backup_not_added">%1$s is already backed up, or the Drive isn’t ready</string>
+    <string name="settings_backup_paused">Paused</string>
+    <plurals name="settings_backup_uploading">
+        <item quantity="one">Uploading %1$s new or changed file</item>
+        <item quantity="other">Uploading %1$s new or changed files</item>
+    </plurals>
+    <!-- %2$s is a date. -->
+    <plurals name="settings_backup_done">
+        <item quantity="one">%1$s file backed up, checked %2$s</item>
+        <item quantity="other">%1$s files backed up, checked %2$s</item>
+    </plurals>
+    <string name="settings_backup_starting">Starting…</string>
+    <string name="settings_backup_allow_removals">Remove them from the Drive too</string>
+    <string name="settings_backup_resume">Resume</string>
+    <string name="settings_backup_pause">Pause</string>
+    <string name="settings_backup_stop">Stop backing up</string>
+    <string name="settings_backup_stopped">Stopped. The files already backed up stay in your Drive.</string>
+
+    <!-- Settings: Vault auto-lock (VLT-5). %1$s is a number of minutes. -->
+    <string name="settings_vault">Vault</string>
+    <string name="settings_vault_body">Unlocked Vaults lock themselves after this long without use, and always when Teragram closes.</string>
+    <string name="settings_vault_minutes">%1$s min</string>
+    <string name="settings_vault_hour">1 hour</string>
+    <string name="settings_vault_lock_all">Lock all Vaults now</string>
+    <string name="settings_vault_locked">Vaults locked</string>
+
+    <!-- Settings: transfers -->
+    <string name="settings_transfers">Transfers</string>
+    <string name="settings_transfers_parallel">Files moving at the same time</string>
+    <string name="settings_transfers_hint">Fewer is gentler on your connection and on Telegram’s limits</string>
+    <string name="settings_show_downloads">Show downloads folder</string>
+
+    <!-- Settings: playback -->
+    <string name="settings_playback">Playback</string>
+    <string name="settings_autoplay">Play the next episode automatically</string>
+    <string name="settings_autoplay_hint">For files named like S01E02</string>
+
+    <!-- Settings: about. %1$s is the app version. -->
+    <string name="settings_about">About</string>
+    <string name="settings_version">Teragram %1$s</string>
+    <string name="settings_about_body">Independent; not an official Telegram app. No Teragram servers, no analytics. Storage is subject to Telegram’s terms; keep a second copy of anything you can’t afford to lose.</string>
+    <string name="settings_terms">Telegram’s terms of service</string>
+    <string name="settings_export_logs">Export logs</string>
+    <string name="settings_logs_saved">Logs saved to Downloads. They contain no file names, phone numbers or keys.</string>
+    <string name="settings_logs_failed">The logs couldn’t be saved</string>
+
+    <!-- Sign-in (AUTH-1, AUTH-2) -->
+    <string name="auth_connecting">Connecting to Telegram…</string>
+    <string name="auth_opening">Opening your Drive…</string>
+    <string name="auth_restarting">Restarting the session…</string>
+    <string name="auth_unsupported_title">Finish in Telegram</string>
+    <!-- %1$s is the step name Telegram reports. -->
+    <string name="auth_unsupported_body">Telegram wants %1$s, which Teragram doesn’t handle. Do it in the Telegram app, then come back.</string>
+    <string name="auth_missing_title">One setup step left</string>
+    <string name="auth_missing_body">This build has no Telegram API ID. Create one at my.telegram.org (API development tools), add TG_API_ID and TG_API_HASH to local.properties in the project folder, then rebuild.</string>
+    <string name="auth_open_my_telegram">Open my.telegram.org</string>
+    <string name="auth_phone_title">Sign in with Telegram</string>
+    <string name="auth_phone_body">Teragram keeps your files in your own Telegram account. Use the phone number of that account.</string>
+    <string name="auth_phone_label">Phone number</string>
+    <string name="auth_phone_placeholder">+91 98765 43210</string>
+    <string name="auth_continue">Continue</string>
+    <string name="auth_use_qr">Use a QR code instead</string>
+    <string name="auth_qr_title">Scan with your phone</string>
+    <string name="auth_qr_body">On your phone, open Telegram, go to Settings › Devices › Link Desktop Device, and point the camera at this code.</string>
+    <string name="auth_qr_description">QR code for signing in to Telegram</string>
+    <string name="auth_qr_footer">The code renews itself. Nothing is shared until you confirm on your phone.</string>
+    <string name="auth_code_title">Enter the code</string>
+    <string name="auth_code_body_app">Telegram sent a login code to your Telegram app on another device.</string>
+    <!-- %1$s is the phone number. -->
+    <string name="auth_code_body_sms">We sent a code by text message to %1$s.</string>
+    <string name="auth_code_label">Login code</string>
+    <string name="auth_sign_in">Sign in</string>
+    <string name="auth_password_title">Two-step verification</string>
+    <string name="auth_password_body">Your account has a cloud password. Enter it to finish signing in.</string>
+    <string name="auth_password_label">Cloud password</string>
+    <string name="auth_password_hint">Hint: %1$s</string>
+    <string name="auth_unlock">Unlock</string>
+
+    <!-- App root: finding the Drive -->
+    <string name="root_finding">Finding your Drive…</string>
+    <string name="root_failed_title">Couldn’t reach your Drive</string>
+    <string name="root_try_again">Try again</string>
+
+    <!-- First-run Drive setup (ONB-1) -->
+    <string name="setup_title">Set up your Drive</string>
+    <string name="setup_body">Teragram adds two private channels to your Telegram account: “Teragram Storage” holds your files and “Teragram Index” keeps your folders and names, so every device sees the same Drive. Only you can see them.</string>
+    <string name="setup_busy">Setting up…</string>
+    <string name="setup_confirm">Set up my Drive</string>
+    <string name="setup_check_again">Check again for an existing Drive</string>
+
+    <!-- File type names (details and filters) -->
+    <string name="kind_folder">Folder</string>
+    <string name="kind_video">Video</string>
+    <string name="kind_photo">Photo</string>
+    <string name="kind_audio">Audio</string>
+    <string name="kind_pdf">PDF</string>
+    <string name="kind_text">Text</string>
+    <string name="kind_document">Document</string>
+    <string name="kind_archive">Archive</string>
+    <string name="kind_file">File</string>
+</resources>

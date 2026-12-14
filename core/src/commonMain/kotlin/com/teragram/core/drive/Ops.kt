@@ -41,6 +41,11 @@ sealed interface Op {
         val linked: Boolean = false,
         /** Milliseconds since the epoch when the file was added. */
         val at: Long = 0,
+        /**
+         * Vault files only: the file's own key, base64 (VAULT_FORMAT.md §4). Only ever sent inside a
+         * [Sealed] op, so Telegram never sees it; [size] and [sha256] describe the plaintext.
+         */
+        val k: String = "",
     ) : Op
 
     @Serializable @SerialName("ren")
@@ -61,6 +66,35 @@ sealed interface Op {
     @Serializable @SerialName("restore")
     data class Restore(override val id: String) : Op
 
+    /** Where playback stopped (MED-5), so Continue watching follows you across devices. */
+    @Serializable @SerialName("pos")
+    data class Position(override val id: String, val ms: Long, val dur: Long, val at: Long) : Op
+
+    /**
+     * Several changes in one Index message (imports and folder uploads), so a thousand files don't
+     * become a thousand messages. Nested batches are ignored.
+     */
+    @Serializable @SerialName("batch")
+    data class Batch(override val id: String, val ops: List<Op>) : Op
+
+    /**
+     * Turns an empty folder into a Vault (VLT-1), or replaces its key slots (a new passphrase).
+     * Holds only the Argon2id settings and the two wrapped copies of the master key (VAULT_FORMAT.md §3).
+     */
+    @Serializable @SerialName("vault")
+    data class VaultCreate(
+        override val id: String,
+        val kdf: VaultKdf,
+        val pass: String,
+        val recovery: String,
+        /** Commitment to the master key; only the first one for a Vault counts (VAULT_FORMAT.md §3). */
+        val check: String = "",
+    ) : Op
+
+    /** An op about something inside Vault [id], encrypted with that Vault's key (VAULT_FORMAT.md §5). */
+    @Serializable @SerialName("sealed")
+    data class Sealed(override val id: String, val c: String) : Op
+
     /** Final. The Telegram messages are deleted separately, by the device that purged. */
     @Serializable @SerialName("purge")
     data class Purge(override val id: String) : Op
@@ -68,3 +102,7 @@ sealed interface Op {
 
 /** An op as stored in the Index channel: the message ID gives the order. */
 data class LoggedOp(val messageId: Long, val op: Op)
+
+/** Argon2id settings of a Vault's passphrase slot (VAULT_FORMAT.md §2). */
+@Serializable
+data class VaultKdf(val memoryKib: Int, val passes: Int, val parallelism: Int, val salt: String)

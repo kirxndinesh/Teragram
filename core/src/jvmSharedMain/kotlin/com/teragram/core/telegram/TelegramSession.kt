@@ -74,6 +74,9 @@ class TelegramSession(
     private val _authError = MutableStateFlow<AuthError?>(null)
     val authError: StateFlow<AuthError?> = _authError.asStateFlow()
 
+    /** The current TDLib client, for the other Telegram adapters in this module. */
+    internal val td: TdlClient get() = client
+
     /** Every file update TDLib sends, for streaming and transfers. */
     val fileUpdates: Flow<File> get() = client.fileUpdates.map { it.file }
 
@@ -268,6 +271,7 @@ class TelegramSession(
         downloadedPrefixSize = local.downloadedPrefixSize,
         complete = local.isDownloadingCompleted,
         active = local.isDownloadingActive,
+        uploadedSize = remote.uploadedSize,
     )
 
     private companion object {

@@ -14,8 +14,8 @@ android {
         applicationId = "com.teragram.drive"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0-spike"
+        versionCode = providers.gradleProperty("teragram.versionCode").get().toInt()
+        versionName = providers.gradleProperty("teragram.version").get()
     }
 
     buildTypes {
