@@ -198,7 +198,7 @@ h1 {
   background: var(--ds-color-surface-raised); color: var(--deep);
 }
 .card-icon svg { width: var(--ds-space-24); height: var(--ds-space-24); stroke-width: var(--ds-icon-stroke-lg); }
-.card h3 { font: var(--ds-text-title-md); letter-spacing: var(--ds-text-title-md-tracking); }
+.card h3 { font: var(--ds-text-title-lg); letter-spacing: var(--ds-text-title-lg-tracking); }
 .card p { color: var(--ds-color-text-secondary); }
 
 /* Feature rows */
