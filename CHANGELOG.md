@@ -89,6 +89,7 @@ All notable changes to Teragram are recorded here. The format follows [Keep a Ch
 - Home's Storage and Telegram cards follow the owner's reference, on real frosted glass: the wallpaper behind them blurred and coloured through, instead of a flat tint (D-066).
 - Mac: Settings › Appearance › Menu bar › Hide from the Dock keeps Teragram in the menu bar alone; closing its window keeps it running there, and the window still answers its shortcuts without a menu bar (D-067).
 - Download website in `site/`: download buttons for macOS, Windows and Android, the app's features with screenshots, install notes and questions (D-068).
+- Fixed: after signing in again, the Drive could open empty because the app picked an empty duplicate Index channel. It now uses the channel with the most messages, looks through all chats, and every device looks again once (D-069).
 - Home cards: smaller, lighter titles; Storage and Telegram are tinted glass with their dock icon and one bar. PDFs open inside the Drive window; the reader's title no longer sits under the Mac window buttons (D-056).
 - Home cards redesigned (D-055): one big title each, with colour doing the rest: large storage and sync rings, film and photo cards whose foot melts into the picture's own colours, and a round play button.
 - Dark mode is charcoal and dark grey, keeping the light-mode blue and white text on it; Host Grotesk is the app's only typeface, bundled (SIL OFL 1.1); tabular figures; commas instead of middle dots in metadata; redrawn folder art on the storage card (D-036).

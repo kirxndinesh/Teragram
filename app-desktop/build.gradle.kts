@@ -95,3 +95,10 @@ compose.desktop {
         }
     }
 }
+
+// D-069: read-only list of the Teragram channels in the signed-in account. Quit the app first.
+tasks.register<JavaExec>("driveDoctor") {
+    group = "verification"
+    mainClass.set("com.teragram.desktop.tools.DriveDoctorKt")
+    classpath = sourceSets["main"].runtimeClasspath
+}

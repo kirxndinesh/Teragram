@@ -54,15 +54,24 @@ object ChannelNames {
  * so a channel someone else made with the same name is never used.
  */
 class DriveChannels(private val session: TelegramSession) {
+    private companion object {
+        /** loadChats pages of 100: enough for 5,000 chats in each list. */
+        const val MAX_CHAT_PAGES = 50
+    }
 
     /** The chat ID of [kind]'s channel, creating the channel if [create] and none exists. */
     suspend fun find(kind: DriveChannelKind, create: Boolean): Long? {
         val td = session.td
-        candidates(kind.title).firstOrNull { isOurs(it, kind) }?.let { return it }
-        // Not found by title (renamed?): check every channel in the main list.
-        td.loadChats(chatList = ChatListMain(), limit = 500)
-        val all = (td.getChats(chatList = ChatListMain(), limit = 1000) as? TdlResult.Success)?.result?.chatIds ?: LongArray(0)
-        all.firstOrNull { isOurs(it, kind) }?.let { return it }
+        // D-069: look at every chat, not the first match. An account can hold more than one channel
+        // with the same marker (a setup run on another device that couldn't see the first Drive), and
+        // the first one found after a fresh sign-in was an empty duplicate. The one in use has the
+        // most messages: in a channel, message IDs grow by one step per message.
+        val ids = LinkedHashSet(candidates(kind.title)).apply { addAll(allChats()) }
+        val ours = ids.filter { isOurs(it, kind) }
+        if (ours.isNotEmpty()) {
+            if (ours.size > 1) com.teragram.core.log.AppLog.warn("drive", "${ours.size} ${kind.name} channels; using the one with the most messages")
+            return ours.maxBy { lastMessageId(it) }
+        }
         if (!create) return null
         val r = td.createNewSupergroupChat(
             title = kind.title, isForum = false, isChannel = true, description = kind.marker,
@@ -146,6 +155,9 @@ class DriveChannels(private val session: TelegramSession) {
         session.td.setChatTitle(chatId = chatId, title = ChannelNames.title(folderName))
     }
 
+    private suspend fun lastMessageId(chatId: Long): Long =
+        (session.td.getChat(chatId = chatId) as? TdlResult.Success)?.result?.lastMessage?.id ?: 0L
+
     /** A channel's title, or null if it can't be read. */
     suspend fun title(chatId: Long): String? = (session.td.getChat(chatId = chatId) as? TdlResult.Success)?.result?.title
 
@@ -173,6 +185,54 @@ class DriveChannels(private val session: TelegramSession) {
             out += ChannelInfo(id, chat.title, group.memberCount, creator, v1)
         }
         return out
+    }
+
+    /** One channel carrying a Teragram marker, for choosing between duplicates and for diagnosis. */
+    data class Surveyed(val kind: String, val chatId: Long, val title: String, val lastMessageId: Long, val textMessages: Int = -1, val documents: Int = -1)
+
+    /**
+     * Every channel the user created that carries one of Teragram's markers, read-only. With [count],
+     * also counts each channel's text messages and documents (slow: reads every message).
+     */
+    suspend fun survey(count: Boolean = false): List<Surveyed> {
+        val td = session.td
+        val byMarker = DriveChannelKind.entries.associate { it.marker to it.name } + (ChannelNames.FOLDER_MARKER to "Folder")
+        val out = ArrayList<Surveyed>()
+        for (id in allChats()) {
+            val chat = (td.getChat(chatId = id) as? TdlResult.Success)?.result ?: continue
+            val type = chat.type as? ChatTypeSupergroup ?: continue
+            if (!type.isChannel) continue
+            val group = (td.getSupergroup(supergroupId = type.supergroupId) as? TdlResult.Success)?.result ?: continue
+            if (group.status !is ChatMemberStatusCreator) continue
+            val desc = (td.getSupergroupFullInfo(supergroupId = type.supergroupId) as? TdlResult.Success)?.result?.description?.trim() ?: continue
+            val kind = byMarker[desc] ?: continue
+            var text = -1; var docs = -1
+            if (count) {
+                text = 0; docs = 0
+                for (m in TdIndexChannel.readAll(session, id)) when (m.content) {
+                    is MessageText -> text++
+                    is dev.g000sha256.tdl.dto.MessageDocument -> docs++
+                    else -> Unit
+                }
+            }
+            out += Surveyed(kind, id, chat.title, chat.lastMessage?.id ?: 0L, text, docs)
+        }
+        return out
+    }
+
+    /**
+     * Every chat in the main list and the archive. TDLib only knows the chats it has loaded, and a
+     * fresh sign-in has loaded none: one page was not enough to reach an older Drive (D-069).
+     */
+    suspend fun allChats(): List<Long> {
+        val td = session.td
+        val ids = LinkedHashSet<Long>()
+        for (list in listOf(ChatListMain(), dev.g000sha256.tdl.dto.ChatListArchive())) {
+            var pages = 0
+            while (pages++ < MAX_CHAT_PAGES && td.loadChats(chatList = list, limit = 100) is TdlResult.Success) Unit
+            (td.getChats(chatList = list, limit = 100_000) as? TdlResult.Success)?.result?.chatIds?.forEach { ids += it }
+        }
+        return ids.toList()
     }
 
     private suspend fun candidates(title: String): List<Long> =
@@ -238,26 +298,8 @@ class TdIndexChannel(
         }
     }
 
-    override suspend fun history(afterId: Long): List<IndexMessage> {
-        val td = session.td
-        val out = ArrayList<IndexMessage>()
-        var from = 0L
-        while (true) {
-            val page = (td.getChatHistory(chatId = chatId, fromMessageId = from, offset = 0, limit = 100, onlyLocal = false)
-                as? TdlResult.Success)?.result?.messages?.filterNotNull().orEmpty()
-            if (page.isEmpty()) break
-            var reachedOld = false
-            for (m in page) {
-                if (m.id <= afterId) { reachedOld = true; break }
-                textOf(m)?.let { out += IndexMessage(m.id, it) }
-            }
-            if (reachedOld) break
-            val oldest = page.minOf { it.id }
-            if (oldest == from) break
-            from = oldest
-        }
-        return out.sortedBy { it.id }
-    }
+    override suspend fun history(afterId: Long): List<IndexMessage> =
+        readAll(session, chatId, afterId).mapNotNull { m -> textOf(m)?.let { IndexMessage(m.id, it) } }.sortedBy { it.id }
 
     override fun incoming(): Flow<IndexMessage> {
         val td = session.td
@@ -271,7 +313,55 @@ class TdIndexChannel(
 
     private fun textOf(m: Message): String? = (m.content as? MessageText)?.text?.text
 
-    private companion object {
-        const val SEND_TIMEOUT_MS = 60_000L
+    companion object {
+        private const val SEND_TIMEOUT_MS = 60_000L
+        private const val FIRST_PAGE_TRIES = 6
+        private const val FIRST_PAGE_WAIT_MS = 1_000L
+
+        /**
+         * Every message in [chatId] newer than [afterId], newest first.
+         *
+         * D-069: right after a fresh sign-in TDLib can answer the first history request with no
+         * messages while it is still fetching the channel. Reading that as "the Index is empty"
+         * showed an empty Drive and stored it as up to date. So an empty first page is asked again,
+         * a failed request is an error (never an empty Drive), and a channel whose last message is
+         * newer than [afterId] must give at least one message.
+         */
+        internal suspend fun readAll(session: TelegramSession, chatId: Long, afterId: Long = 0): List<Message> {
+            val td = session.td
+            val chat = (td.getChat(chatId = chatId) as? TdlResult.Success)?.result
+                ?: throw java.io.IOException("Couldn't open the Index channel")
+            val expectSome = (chat.lastMessage?.id ?: Long.MAX_VALUE) > afterId
+            val out = ArrayList<Message>()
+            var from = 0L
+            var tries = 0
+            while (true) {
+                val r = td.getChatHistory(chatId = chatId, fromMessageId = from, offset = 0, limit = 100, onlyLocal = false)
+                if (r !is TdlResult.Success) {
+                    if (++tries < FIRST_PAGE_TRIES) { kotlinx.coroutines.delay(FIRST_PAGE_WAIT_MS); continue }
+                    throw java.io.IOException("Couldn't read the Index channel (${(r as? TdlResult.Failure)?.code})")
+                }
+                val page = r.result.messages.filterNotNull().filter { it.id != from }
+                if (page.isEmpty()) {
+                    // Only the very first page can be empty while history exists; later, empty is the end.
+                    if (out.isEmpty() && expectSome && ++tries < FIRST_PAGE_TRIES) { kotlinx.coroutines.delay(FIRST_PAGE_WAIT_MS); continue }
+                    break
+                }
+                tries = 0
+                var reachedOld = false
+                for (m in page.sortedByDescending { it.id }) {
+                    if (m.id <= afterId) { reachedOld = true; break }
+                    out += m
+                }
+                if (reachedOld) break
+                from = page.minOf { it.id }
+            }
+            if (out.isEmpty() && expectSome && chat.lastMessage != null) {
+                // Reading a whole Drive as empty is the dangerous case; a later catch-up that finds nothing is not.
+                if (afterId == 0L) throw java.io.IOException("The Index channel has messages but none could be read; try again")
+                com.teragram.core.log.AppLog.warn("drive", "index catch-up read nothing although newer messages exist")
+            }
+            return out
+        }
     }
 }

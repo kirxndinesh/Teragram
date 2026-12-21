@@ -303,6 +303,15 @@ Each decision has a number, a status and its reasons.
 - Tablets and desktops keep the rail (D-0056).
 - **Confirmed 2026-12-14:** asked whether to show every tab's name, the owner said "Keep icon-only".
 
+## D-069 · Find the Drive the account really uses, not the first channel with the marker (2026-12-21)
+- **What happened:** the owner signed out and in again, and the Drive showed one empty Movies folder; the phone showed nothing either. The account held two "Teragram Index" channels (and two Storage and Movies channels): the real one with 1,725 changes, and an empty duplicate, probably made by a setup on a device whose lookup couldn't see the first Drive. The lookup took the first channel carrying the marker, which after a fresh sign-in was the empty one. Nothing in Telegram was lost or changed: the file channels were untouched.
+- **Lookup:** looks through every chat in the main list and the archive (TDLib knows only the chats it has loaded, and a fresh sign-in has loaded none), and when more than one channel carries a marker, takes the one with the most messages. "Set up my Drive" uses the same lookup, so it no longer makes a duplicate when a Drive exists.
+- **Every device looks again once:** `DriveLocation.lookup` records the lookup version. A device on an older version looks again on its next start; if that picks a different Index, everything stored locally about the old one is dropped (cache, unsent changes, saved channel IDs) and the Drive is read again from the Index. Nothing in Telegram is touched.
+- **Reading the Index:** an empty first page while the channel has messages is asked again, a failed request is an error, and a whole Drive read as empty from a channel that has messages stops with an error instead of showing and saving an empty Drive.
+- **Movies folder:** checked against the synced state itself, so a fresh start can't make it twice.
+- **Duplicates are left in place:** Teragram never deletes channels on its own (RULES.md §2). The empty duplicates can be deleted in Telegram by the owner.
+- **Tool:** `./gradlew :app-desktop:driveDoctor` lists the Teragram channels in the signed-in account with message counts, read-only, with the app quit.
+
 ## D-068 · A download website in site/, light, after the owner's reference (2026-12-21)
 - **Owner:** "Create a website design with download buttons for all 3 patforms. Include the app feaures and details inside the webpage." (with a reference screenshot of a light finance-app landing page).
 - **Layout from the reference:** a white page; a big two-line headline left with the product in a phone frame right; black pill download buttons; a strip of short facts; three pastel cards with round white icon badges; alternating rows of screenshot and copy. Then "Also inside", one section per platform, a download card per platform with install notes, questions and a footer.

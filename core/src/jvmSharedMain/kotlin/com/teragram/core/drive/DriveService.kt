@@ -58,6 +58,11 @@ data class DriveLocation(
      * restart picks the job up without forwarding anything twice (D-042, RULES.md §2).
      */
     val recycling: Map<Long, Long> = emptyMap(),
+    /**
+     * Which version of the channel lookup chose these channels. An older one is looked up again on
+     * the next start (D-069: version 1 could pick an empty duplicate Index after a fresh sign-in).
+     */
+    val lookup: Int = 0,
 )
 
 /** Whether this account has a Drive yet (ONB-1). */
@@ -313,7 +318,7 @@ class DriveService(
     private suspend fun doConnect(create: Boolean) {
         _status.value = DriveStatus.Looking
         try {
-            if (location.indexChatId == 0L || location.storageChatId == 0L || create) {
+            if (location.indexChatId == 0L || location.storageChatId == 0L || create || location.lookup < LOOKUP_VERSION) {
                 val channels = DriveChannels(session)
                 val index = channels.find(DriveChannelKind.Index, create)
                 val storage = channels.find(DriveChannelKind.Storage, create)
@@ -321,11 +326,18 @@ class DriveService(
                     _status.value = DriveStatus.NeedsSetup
                     return
                 }
-                if (index != location.indexChatId) {
-                    // A different Index than the cached one (new device, or channels re-created): start clean.
+                location = if (index != location.indexChatId) {
+                    // A different Index than the cached one (new device, channels re-created, or a
+                    // wrong pick corrected by D-069): everything known about the old one is dropped,
+                    // nothing in Telegram is touched, and the Drive is read again from the Index.
+                    if (location.indexChatId != 0L) com.teragram.core.log.AppLog.warn("drive", "switching to a different Index channel; reading the Drive again")
                     cacheStore.write(DriveState())
+                    outboxStore.write(emptyList())
+                    _plain.value = DriveState()
+                    DriveLocation(indexChatId = index, storageChatId = storage, lookup = LOOKUP_VERSION)
+                } else {
+                    location.copy(storageChatId = storage, lookup = LOOKUP_VERSION)
                 }
-                location = location.copy(indexChatId = index, storageChatId = storage)
                 locationStore.write(location)
             }
             startSync()
@@ -498,7 +510,10 @@ class DriveService(
     private suspend fun ensureMovies() {
         if (location.moviesChatId != 0L) return
         val chat = DriveChannels(session).find(DriveChannelKind.Movies, create = true) ?: return
-        if (state.value.nodes.values.none { it.folder && it.chat == chat }) {
+        // The synced state itself, not [state], which follows it a moment later: on a fresh start
+        // [state] can still be empty here, and the Movies folder would be made a second time.
+        val current = sync?.state?.value ?: return
+        if (current.nodes.values.none { it.folder && it.chat == chat }) {
             submit(Op.CreateFolder(NodeIds.new(), DriveState.ROOT, MOVIES_FOLDER, chat = chat, post = true, lib = true))
         }
         location = location.copy(moviesChatId = chat)
@@ -802,6 +817,8 @@ class DriveService(
     companion object {
         const val SNAPSHOT_EVERY = 500
         const val SNAPSHOT_TAG = "#tgs1 "
+        /** D-069: bump when the channel lookup changes, so every device looks again once. */
+        const val LOOKUP_VERSION = 2
         const val SAVED_FOLDER = "Saved Messages"
         const val V1_FOLDER = "Teragram v1"
         const val MOVIES_FOLDER = "Movies"
