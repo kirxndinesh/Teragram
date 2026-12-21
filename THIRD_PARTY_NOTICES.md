@@ -28,7 +28,13 @@ Teragram uses the open-source software below. RULES.md §1 requires every depend
 
 | Component | Version | Licence | Used for | Source |
 | --- | --- | --- | --- | --- |
-| Host Grotesk (static Light, Regular, Medium, SemiBold, Bold: `ui/src/commonMain/composeResources/font/host_grotesk_*.ttf`; variable file in `webapp/public/fonts/`) | Google Fonts v5, 2026-12-15 | SIL OFL 1.1, full text in `licenses/HostGrotesk-OFL.txt` | The app's only typeface (D-036) | github.com/Element-Type/HostGrotesk, via github.com/google/fonts |
+| Host Grotesk (variable file in `webapp/public/fonts/`) | Google Fonts v5, 2026-12-15 | SIL OFL 1.1, full text in `licenses/HostGrotesk-OFL.txt` | The web test client's typeface. The apps use the system font since D-038 | github.com/Element-Type/HostGrotesk, via github.com/google/fonts |
+
+**Artwork**
+
+| Component | Version | Licence | Used for | Source |
+| --- | --- | --- | --- | --- |
+| Space wallpapers (Ember, Dusk, Tide, Moss, Dune, Graphite: `ui/src/commonMain/composeResources/drawable/wallpaper_*.jpg`) | 2026-12-15 | MIT (the owner's own Space project) | Home wallpaper, rendered to JPEG from Space's CSS | the owner's Space project |
 
 **Web test client (`webapp/`)**
 
@@ -44,3 +50,7 @@ Teragram uses the open-source software below. RULES.md §1 requires every depend
 
 ## Checked
 2026-12-01: compared with the resolved runtime classpaths of `:app-desktop` and `:app-android` (`gradlew dependencies`). Every group shipped is covered above. Release builds must bundle each licence's full text (PLAN Phase 6).
+
+## TMDB (data service, D-043)
+Posters and backdrops come from The Movie Database when the user adds their own API key.
+This product uses the TMDB API but is not endorsed or certified by TMDB. Terms: https://www.themoviedb.org/api-terms-of-use

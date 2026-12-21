@@ -47,13 +47,8 @@ fun AppRoot(
     drops: kotlinx.coroutines.flow.Flow<List<java.io.File>>? = null,
     commands: kotlinx.coroutines.flow.Flow<Command>? = null,
 ) {
-    val settings by core.settings.collectAsState()
-    val appearance = when (settings.appearance) {
-        "light" -> Appearance.Light
-        "dark" -> Appearance.Dark
-        else -> Appearance.System
-    }
-    TeragramTheme(appearance) {
+    // Dark only, as Space (D-037); the wallpaper is the personal choice instead.
+    TeragramTheme(Appearance.Dark) {
         val auth by core.session.authState.collectAsState()
         val account by core.account.collectAsState()
         val acc = account

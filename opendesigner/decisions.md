@@ -1339,3 +1339,1613 @@ Append-only, ADR-style (spec 7.9): one entry per decision, newest last. A later 
 - set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
 - reason: Owner: every Regular text becomes Host Grotesk Light; headings stay 600
 - quote: "Use light font size instead of Regular for the texts"
+
+## D-0202 · overrides.dark:color.surface.base = {"colorSpace": "srgb", "components": [0.0784, 0.0627, 0.0745], "hex": "#141013", "alpha": 0.92}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): window panel, rgba(20,16,19,.9) over the wallpaper
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0203 · overrides.dark:color.surface.raised = {"colorSpace": "srgb", "components": [0.1098, 0.0941, 0.1059], "hex": "#1c181b"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0185 · source_ref: none
+- reason: Space (owner's space-home-server): cards inside windows, white 3.5% over the panel
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1294, 0.1294, 0.1294], "hex": "#212121"}
+
+## D-0204 · overrides.dark:color.surface.sunken = {"colorSpace": "srgb", "components": [0.0588, 0.0471, 0.0549], "hex": "#0f0c0e"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): wells, black 35%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0205 · overrides.dark:color.surface.overlay = {"colorSpace": "srgb", "components": [0.1412, 0.1176, 0.1333], "hex": "#241e22"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): menus, dialogs and toasts
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0206 · overrides.dark:color.surface.nav = {"colorSpace": "srgb", "components": [0.0941, 0.0784, 0.0863], "hex": "#181416"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): window side lists, white 1.5%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0207 · overrides.dark:color.surface.backdrop = {"colorSpace": "srgb", "components": [0.051, 0.0392, 0.0471], "hex": "#0d0a0c"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0183 · source_ref: none
+- reason: Space (owner's space-home-server): page under the wallpaper
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.0863, 0.0863, 0.0863], "hex": "#161616"}
+
+## D-0208 · overrides.dark:color.surface.backdrop-warm = {"colorSpace": "srgb", "components": [0.051, 0.0392, 0.0471], "hex": "#0d0a0c"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0184 · source_ref: none
+- reason: Space (owner's space-home-server): page under the wallpaper
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.0863, 0.0863, 0.0863], "hex": "#161616"}
+
+## D-0209 · overrides.dark:color.text.primary = {"colorSpace": "srgb", "components": [0.9647, 0.9451, 0.9255], "hex": "#f6f1ec"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): text
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0210 · overrides.dark:color.text.secondary = {"colorSpace": "srgb", "components": [0.7216, 0.702, 0.6902], "hex": "#b8b3b0"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): muted text, 72% over the panel
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0211 · overrides.dark:color.text.tertiary = {"colorSpace": "srgb", "components": [0.5451, 0.5255, 0.5176], "hex": "#8b8684"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): faint text, 50% over the panel
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0212 · overrides.dark:color.text.disabled = {"colorSpace": "srgb", "components": [0.4196, 0.4039, 0.3961], "hex": "#6b6765"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): disabled
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0213 · overrides.dark:color.text.inverse = {"colorSpace": "srgb", "components": [0.0784, 0.0627, 0.0745], "hex": "#141013"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): text on light fills
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0214 · overrides.dark:color.text.link = {"colorSpace": "srgb", "components": [1.0, 0.702, 0.3608], "hex": "#ffb35c"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0115 · source_ref: none
+- reason: Space (owner's space-home-server): accent-2 links
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.6627, 0.7647, 1.0], "hex": "#a9c3ff"}
+
+## D-0215 · overrides.dark:color.text.accent = {"colorSpace": "srgb", "components": [1.0, 0.6039, 0.3333], "hex": "#ff9a55"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0114 · source_ref: none
+- reason: Space (owner's space-home-server): accent as text
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.6627, 0.7647, 1.0], "hex": "#a9c3ff"}
+
+## D-0216 · overrides.dark:color.text.on-accent = {"colorSpace": "srgb", "components": [0.1137, 0.0549, 0.0157], "hex": "#1d0e04"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0161 · source_ref: none
+- reason: Space (owner's space-home-server): on-accent
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}
+
+## D-0217 · overrides.dark:color.text.on-action = {"colorSpace": "srgb", "components": [0.1137, 0.0549, 0.0157], "hex": "#1d0e04"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0162 · source_ref: none
+- reason: Space (owner's space-home-server): on-accent
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}
+
+## D-0218 · overrides.dark:color.text.on-brand = {"colorSpace": "srgb", "components": [0.1137, 0.0549, 0.0157], "hex": "#1d0e04"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0163 · source_ref: none
+- reason: Space (owner's space-home-server): on-accent
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}
+
+## D-0219 · overrides.dark:color.text.success = {"colorSpace": "srgb", "components": [0.2471, 0.8196, 0.5451], "hex": "#3fd18b"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ok
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0220 · overrides.dark:color.text.on-success = {"colorSpace": "srgb", "components": [0.0235, 0.1294, 0.0588], "hex": "#06210f"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): on ok
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0221 · overrides.dark:color.text.warning = {"colorSpace": "srgb", "components": [1.0, 0.7098, 0.2784], "hex": "#ffb547"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): warn
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0222 · overrides.dark:color.text.on-warning = {"colorSpace": "srgb", "components": [0.1647, 0.102, 0.0078], "hex": "#2a1a02"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): on warn
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0223 · overrides.dark:color.text.danger = {"colorSpace": "srgb", "components": [1.0, 0.5412, 0.5412], "hex": "#ff8a8a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): danger text
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0224 · overrides.dark:color.text.on-danger = {"colorSpace": "srgb", "components": [0.1647, 0.0196, 0.0196], "hex": "#2a0505"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): on danger
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0225 · overrides.dark:color.text.info = {"colorSpace": "srgb", "components": [0.4157, 0.6588, 1.0], "hex": "#6aa8ff"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): blue
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0226 · overrides.dark:color.text.on-info = {"colorSpace": "srgb", "components": [0.0157, 0.0784, 0.1647], "hex": "#04142a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): on blue
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0227 · overrides.dark:color.bg.neutral.subtle = {"colorSpace": "srgb", "components": [0.1333, 0.1176, 0.1294], "hex": "#221e21"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): field, white 6%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0228 · overrides.dark:color.bg.neutral.subtle-hover = {"colorSpace": "srgb", "components": [0.1804, 0.1647, 0.1765], "hex": "#2e2a2d"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): hover, white 11%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0229 · overrides.dark:color.bg.neutral.subtle-pressed = {"colorSpace": "srgb", "components": [0.2275, 0.2118, 0.2235], "hex": "#3a3639"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): pressed, white 16%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0230 · overrides.dark:color.bg.field = {"colorSpace": "srgb", "components": [0.1333, 0.1176, 0.1294], "hex": "#221e21"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): field, white 6%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0231 · overrides.dark:color.bg.disabled = {"colorSpace": "srgb", "components": [0.1098, 0.0941, 0.1059], "hex": "#1c181b"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): disabled
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0232 · overrides.dark:color.bg.inverse = {"colorSpace": "srgb", "components": [0.9647, 0.9451, 0.9255], "hex": "#f6f1ec"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): inverse
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0233 · overrides.dark:color.bg.accent.subtle = {"colorSpace": "srgb", "components": [0.2275, 0.1412, 0.102], "hex": "#3a241a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0186 · source_ref: none
+- reason: Space (owner's space-home-server): accent-soft, orange 16%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1686, 0.1686, 0.1686], "hex": "#2b2b2b"}
+
+## D-0234 · overrides.dark:color.bg.accent.subtle-hover = {"colorSpace": "srgb", "components": [0.2824, 0.1686, 0.1098], "hex": "#482b1c"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0187 · source_ref: none
+- reason: Space (owner's space-home-server): accent-soft hover
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1922, 0.1922, 0.1922], "hex": "#313131"}
+
+## D-0235 · overrides.dark:color.bg.accent.subtle-pressed = {"colorSpace": "srgb", "components": [0.3373, 0.1961, 0.1216], "hex": "#56321f"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0188 · source_ref: none
+- reason: Space (owner's space-home-server): accent-soft pressed
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.2196, 0.2196, 0.2196], "hex": "#383838"}
+
+## D-0236 · overrides.dark:color.bg.accent.bold = {"colorSpace": "srgb", "components": [1.0, 0.5412, 0.2392], "hex": "#ff8a3d"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0155 · source_ref: none
+- reason: Space (owner's space-home-server): accent
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1843, 0.4196, 0.9373], "hex": "#2f6bef"}
+
+## D-0237 · overrides.dark:color.bg.accent.bold-hover = {"colorSpace": "srgb", "components": [1.0, 0.5961, 0.3216], "hex": "#ff9852"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0173 · source_ref: none
+- reason: Space (owner's space-home-server): accent hover
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1451, 0.349, 0.8392], "hex": "#2559d6"}
+
+## D-0238 · overrides.dark:color.bg.accent.bold-pressed = {"colorSpace": "srgb", "components": [0.9412, 0.4784, 0.1765], "hex": "#f07a2d"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0175 · source_ref: none
+- reason: Space (owner's space-home-server): accent pressed
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1216, 0.2941, 0.7216], "hex": "#1f4bb8"}
+
+## D-0239 · overrides.dark:color.bg.action.primary = {"colorSpace": "srgb", "components": [1.0, 0.5412, 0.2392], "hex": "#ff8a3d"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0154 · source_ref: none
+- reason: Space (owner's space-home-server): primary button
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1843, 0.4196, 0.9373], "hex": "#2f6bef"}
+
+## D-0240 · overrides.dark:color.bg.action.primary-hover = {"colorSpace": "srgb", "components": [1.0, 0.5961, 0.3216], "hex": "#ff9852"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0172 · source_ref: none
+- reason: Space (owner's space-home-server): primary hover
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1451, 0.349, 0.8392], "hex": "#2559d6"}
+
+## D-0241 · overrides.dark:color.bg.action.primary-pressed = {"colorSpace": "srgb", "components": [0.9412, 0.4784, 0.1765], "hex": "#f07a2d"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0174 · source_ref: none
+- reason: Space (owner's space-home-server): primary pressed
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1216, 0.2941, 0.7216], "hex": "#1f4bb8"}
+
+## D-0242 · overrides.dark:color.bg.brand = {"colorSpace": "srgb", "components": [1.0, 0.5412, 0.2392], "hex": "#ff8a3d"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0156 · source_ref: none
+- reason: Space (owner's space-home-server): brand
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1843, 0.4196, 0.9373], "hex": "#2f6bef"}
+
+## D-0243 · overrides.dark:color.bg.success.subtle = {"colorSpace": "srgb", "components": [0.0902, 0.2, 0.1529], "hex": "#173327"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ok 16%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0244 · overrides.dark:color.bg.success.bold = {"colorSpace": "srgb", "components": [0.2471, 0.8196, 0.5451], "hex": "#3fd18b"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ok
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0245 · overrides.dark:color.bg.success.bold-hover = {"colorSpace": "srgb", "components": [0.3216, 0.8471, 0.5961], "hex": "#52d898"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ok hover
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0246 · overrides.dark:color.bg.success.bold-pressed = {"colorSpace": "srgb", "components": [0.2, 0.7216, 0.4706], "hex": "#33b878"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ok pressed
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0247 · overrides.dark:color.bg.warning.subtle = {"colorSpace": "srgb", "components": [0.2275, 0.1686, 0.0941], "hex": "#3a2b18"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): warn 16%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0248 · overrides.dark:color.bg.warning.bold = {"colorSpace": "srgb", "components": [1.0, 0.7098, 0.2784], "hex": "#ffb547"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): warn
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0249 · overrides.dark:color.bg.warning.bold-hover = {"colorSpace": "srgb", "components": [1.0, 0.7529, 0.4], "hex": "#ffc066"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): warn hover
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0250 · overrides.dark:color.bg.warning.bold-pressed = {"colorSpace": "srgb", "components": [0.9176, 0.6353, 0.2], "hex": "#eaa233"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): warn pressed
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0251 · overrides.dark:color.bg.danger.subtle = {"colorSpace": "srgb", "components": [0.2275, 0.1098, 0.1176], "hex": "#3a1c1e"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): danger 16%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0252 · overrides.dark:color.bg.danger.bold = {"colorSpace": "srgb", "components": [1.0, 0.3922, 0.3922], "hex": "#ff6464"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): danger
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0253 · overrides.dark:color.bg.danger.bold-hover = {"colorSpace": "srgb", "components": [1.0, 0.4784, 0.4784], "hex": "#ff7a7a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): danger hover
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0254 · overrides.dark:color.bg.danger.bold-pressed = {"colorSpace": "srgb", "components": [0.9098, 0.3294, 0.3294], "hex": "#e85454"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): danger pressed
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0255 · overrides.dark:color.bg.info.subtle = {"colorSpace": "srgb", "components": [0.1137, 0.149, 0.2196], "hex": "#1d2638"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): blue 16%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0256 · overrides.dark:color.bg.info.bold = {"colorSpace": "srgb", "components": [0.4157, 0.6588, 1.0], "hex": "#6aa8ff"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): blue
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0257 · overrides.dark:color.bg.info.bold-hover = {"colorSpace": "srgb", "components": [0.502, 0.7137, 1.0], "hex": "#80b6ff"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): blue hover
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0258 · overrides.dark:color.bg.info.bold-pressed = {"colorSpace": "srgb", "components": [0.3333, 0.5804, 0.9176], "hex": "#5594ea"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): blue pressed
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0259 · overrides.dark:color.border.subtle = {"colorSpace": "srgb", "components": [0.1725, 0.1529, 0.1647], "hex": "#2c272a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0189 · source_ref: none
+- reason: Space (owner's space-home-server): line, white 9%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1804, 0.1804, 0.1804], "hex": "#2e2e2e"}
+
+## D-0260 · overrides.dark:color.border.separator = {"colorSpace": "srgb", "components": [0.1725, 0.1529, 0.1647], "hex": "#2c272a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0190 · source_ref: none
+- reason: Space (owner's space-home-server): line
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.1647, 0.1647, 0.1647], "hex": "#2a2a2a"}
+
+## D-0261 · overrides.dark:color.border.default = {"colorSpace": "srgb", "components": [0.2353, 0.2157, 0.2235], "hex": "#3c3739"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): line-strong, white 16%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0262 · overrides.dark:color.border.strong = {"colorSpace": "srgb", "components": [0.3529, 0.3333, 0.3412], "hex": "#5a5557"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): strong line
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0263 · overrides.dark:color.border.input = {"colorSpace": "srgb", "components": [0.4157, 0.3961, 0.4039], "hex": "#6a6567"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): field edge, kept at 3:1
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0264 · overrides.dark:color.border.focus = {"colorSpace": "srgb", "components": [1.0, 0.5412, 0.2392], "hex": "#ff8a3d"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0117 · source_ref: none
+- reason: Space (owner's space-home-server): focus ring
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.6627, 0.7647, 1.0], "hex": "#a9c3ff"}
+
+## D-0265 · overrides.dark:color.border.accent = {"colorSpace": "srgb", "components": [0.5373, 0.302, 0.1569], "hex": "#894d28"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0171 · source_ref: none
+- reason: Space (owner's space-home-server): accent-line, orange 50%
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.3098, 0.4275, 0.6902], "hex": "#4f6db0"}
+
+## D-0266 · overrides.dark:color.border.success = {"colorSpace": "srgb", "components": [0.1686, 0.4784, 0.3333], "hex": "#2b7a55"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ok line
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0267 · overrides.dark:color.border.warning = {"colorSpace": "srgb", "components": [0.5412, 0.3882, 0.1529], "hex": "#8a6327"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): warn line
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0268 · overrides.dark:color.border.danger = {"colorSpace": "srgb", "components": [0.5412, 0.2275, 0.2353], "hex": "#8a3a3c"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): danger line
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0269 · overrides.dark:color.border.info = {"colorSpace": "srgb", "components": [0.2392, 0.3725, 0.5608], "hex": "#3d5f8f"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): blue line
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0270 · overrides.dark:color.icon.default = {"colorSpace": "srgb", "components": [0.7216, 0.702, 0.6902], "hex": "#b8b3b0"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): icons take the muted text colour
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0271 · overrides.dark:color.icon.subtle = {"colorSpace": "srgb", "components": [0.5451, 0.5255, 0.5176], "hex": "#8b8684"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): faint icons
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0272 · overrides.dark:color.icon.accent = {"colorSpace": "srgb", "components": [1.0, 0.5412, 0.2392], "hex": "#ff8a3d"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0116 · source_ref: none
+- reason: Space (owner's space-home-server): accent icon
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.6627, 0.7647, 1.0], "hex": "#a9c3ff"}
+
+## D-0273 · overrides.dark:color.icon.on-accent = {"colorSpace": "srgb", "components": [0.1137, 0.0549, 0.0157], "hex": "#1d0e04"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0164 · source_ref: none
+- reason: Space (owner's space-home-server): on accent
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}
+
+## D-0274 · overrides.dark:color.overlay.scrim = {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000", "alpha": 0.45}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dialog scrim
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0275 · overrides.color.surface.glass = {"colorSpace": "srgb", "components": [0.0863, 0.0667, 0.0784], "hex": "#161114", "alpha": 0.64}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): glass widgets and pills on the wallpaper
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0276 · overrides.color.surface.glass-hover = {"colorSpace": "srgb", "components": [0.1333, 0.1059, 0.1216], "hex": "#221b1f", "alpha": 0.72}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): glass hover
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0277 · overrides.color.surface.glass-strong = {"colorSpace": "srgb", "components": [0.0863, 0.0667, 0.0824], "hex": "#161115", "alpha": 0.78}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): sign-in card glass
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0278 · overrides.color.surface.dock = {"colorSpace": "srgb", "components": [0.1176, 0.0902, 0.1098], "hex": "#1e171c", "alpha": 0.5}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dock glass
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0279 · overrides.color.surface.glass-line = {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff", "alpha": 0.09}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): hairline on glass
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0280 · overrides.color.surface.glass-line-strong = {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff", "alpha": 0.16}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): stronger hairline on glass
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0281 · overrides.color.surface.wallpaper-shade = {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000", "alpha": 0.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): vignette over the wallpaper
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0282 · overrides.color.surface.window-dim = {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000", "alpha": 0.18}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): veil over the home screen while a window is open
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0283 · overrides.color.surface.tone-home = {"colorSpace": "srgb", "components": [0.4157, 0.6157, 1.0], "hex": "#6a9dff"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Home icon top
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0284 · overrides.color.surface.tone-home-deep = {"colorSpace": "srgb", "components": [0.2667, 0.4471, 0.8902], "hex": "#4472e3"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Home icon bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0285 · overrides.color.surface.tone-files = {"colorSpace": "srgb", "components": [1.0, 0.6039, 0.302], "hex": "#ff9a4d"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Drive icon top
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0286 · overrides.color.surface.tone-files-deep = {"colorSpace": "srgb", "components": [0.9412, 0.4627, 0.1686], "hex": "#f0762b"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Drive icon bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0287 · overrides.color.surface.tone-photos = {"colorSpace": "srgb", "components": [0.8353, 0.4784, 0.902], "hex": "#d57ae6"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Photos icon top
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0288 · overrides.color.surface.tone-photos-deep = {"colorSpace": "srgb", "components": [0.6784, 0.3098, 0.7765], "hex": "#ad4fc6"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Photos icon bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0289 · overrides.color.surface.tone-usage = {"colorSpace": "srgb", "components": [0.2353, 0.8118, 0.5882], "hex": "#3ccf96"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Transfers icon top (Space Usage)
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0290 · overrides.color.surface.tone-usage-deep = {"colorSpace": "srgb", "components": [0.1059, 0.6471, 0.4549], "hex": "#1ba574"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Transfers icon bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0291 · overrides.color.surface.tone-settings = {"colorSpace": "srgb", "components": [0.6196, 0.6353, 0.6745], "hex": "#9ea2ac"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Settings icon top
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0292 · overrides.color.surface.tone-settings-deep = {"colorSpace": "srgb", "components": [0.4157, 0.4314, 0.4745], "hex": "#6a6e79"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Settings icon bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0293 · overrides.color.surface.tone-media = {"colorSpace": "srgb", "components": [1.0, 0.5608, 0.7216], "hex": "#ff8fb8"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Media icon top (Space music cover)
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0294 · overrides.color.surface.tone-media-deep = {"colorSpace": "srgb", "components": [0.6078, 0.3608, 1.0], "hex": "#9b5cff"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Media icon bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0295 · overrides.color.surface.tone-glass = {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff", "alpha": 0.14}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): Search icon in the dock
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0296 · overrides.color.surface.tone-icon = {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): glyph on app icons
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0297 · overrides.color.surface.folder-back = {"colorSpace": "srgb", "components": [0.8118, 0.4196, 0.1725], "hex": "#cf6b2c"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): folder icon back
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0298 · overrides.color.surface.folder-front = {"colorSpace": "srgb", "components": [1.0, 0.6118, 0.3098], "hex": "#ff9c4f"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): folder icon front
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0299 · overrides.color.surface.doc-page = {"colorSpace": "srgb", "components": [0.9529, 0.9373, 0.9216], "hex": "#f3efeb"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): file icon page
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0300 · overrides.color.surface.doc-fold = {"colorSpace": "srgb", "components": [0.8353, 0.8118, 0.7882], "hex": "#d5cfc9"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): file icon fold
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0301 · overrides.color.surface.wallpaper-ember-glow-a = {"colorSpace": "srgb", "components": [1.0, 0.4157, 0.1686], "hex": "#ff6a2b"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ember wallpaper glow-a
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0302 · overrides.color.surface.wallpaper-ember-glow-b = {"colorSpace": "srgb", "components": [0.5882, 0.2039, 0.8235], "hex": "#9634d2", "alpha": 0.75}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ember wallpaper glow-b
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0303 · overrides.color.surface.wallpaper-ember-glow-c = {"colorSpace": "srgb", "components": [0.7216, 0.0902, 0.3098], "hex": "#b8174f"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ember wallpaper glow-c
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0304 · overrides.color.surface.wallpaper-ember-glow-d = {"colorSpace": "srgb", "components": [1.0, 0.5882, 0.2353], "hex": "#ff963c", "alpha": 0.18}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ember wallpaper glow-d
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0305 · overrides.color.surface.wallpaper-ember-top = {"colorSpace": "srgb", "components": [0.1137, 0.0627, 0.0824], "hex": "#1d1015"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ember wallpaper top
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0306 · overrides.color.surface.wallpaper-ember-bottom = {"colorSpace": "srgb", "components": [0.0471, 0.0275, 0.0353], "hex": "#0c0709"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): ember wallpaper bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0307 · overrides.color.surface.wallpaper-dusk-glow-a = {"colorSpace": "srgb", "components": [1.0, 0.4784, 0.5412], "hex": "#ff7a8a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dusk wallpaper glow-a
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0308 · overrides.color.surface.wallpaper-dusk-glow-b = {"colorSpace": "srgb", "components": [1.0, 0.6275, 0.4314], "hex": "#ffa06e", "alpha": 0.55}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dusk wallpaper glow-b
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0309 · overrides.color.surface.wallpaper-dusk-glow-c = {"colorSpace": "srgb", "components": [0.3529, 0.2745, 0.8627], "hex": "#5a46dc", "alpha": 0.7}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dusk wallpaper glow-c
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0310 · overrides.color.surface.wallpaper-dusk-top = {"colorSpace": "srgb", "components": [0.051, 0.0431, 0.149], "hex": "#0d0b26"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dusk wallpaper top
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0311 · overrides.color.surface.wallpaper-dusk-bottom = {"colorSpace": "srgb", "components": [0.2941, 0.1451, 0.3216], "hex": "#4b2552"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dusk wallpaper bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0312 · overrides.color.surface.wallpaper-tide-glow-a = {"colorSpace": "srgb", "components": [0.0627, 0.7098, 0.651], "hex": "#10b5a6"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): tide wallpaper glow-a
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0313 · overrides.color.surface.wallpaper-tide-glow-b = {"colorSpace": "srgb", "components": [0.1569, 0.4314, 1.0], "hex": "#286eff", "alpha": 0.65}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): tide wallpaper glow-b
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0314 · overrides.color.surface.wallpaper-tide-glow-c = {"colorSpace": "srgb", "components": [0.4706, 0.902, 1.0], "hex": "#78e6ff", "alpha": 0.18}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): tide wallpaper glow-c
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0315 · overrides.color.surface.wallpaper-tide-top = {"colorSpace": "srgb", "components": [0.0157, 0.0706, 0.1216], "hex": "#04121f"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): tide wallpaper top
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0316 · overrides.color.surface.wallpaper-tide-bottom = {"colorSpace": "srgb", "components": [0.0118, 0.0863, 0.1137], "hex": "#03161d"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): tide wallpaper bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0317 · overrides.color.surface.wallpaper-moss-glow-a = {"colorSpace": "srgb", "components": [0.3608, 0.5608, 0.1804], "hex": "#5c8f2e"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): moss wallpaper glow-a
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0318 · overrides.color.surface.wallpaper-moss-glow-b = {"colorSpace": "srgb", "components": [0.8392, 0.6667, 0.2353], "hex": "#d6aa3c", "alpha": 0.6}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): moss wallpaper glow-b
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0319 · overrides.color.surface.wallpaper-moss-glow-c = {"colorSpace": "srgb", "components": [0.0784, 0.4314, 0.3137], "hex": "#146e50", "alpha": 0.8}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): moss wallpaper glow-c
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0320 · overrides.color.surface.wallpaper-moss-top = {"colorSpace": "srgb", "components": [0.0588, 0.0863, 0.0471], "hex": "#0f160c"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): moss wallpaper top
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0321 · overrides.color.surface.wallpaper-moss-bottom = {"colorSpace": "srgb", "components": [0.0275, 0.0627, 0.0353], "hex": "#071009"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): moss wallpaper bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0322 · overrides.color.surface.wallpaper-dune-glow-a = {"colorSpace": "srgb", "components": [0.7843, 0.3922, 0.2275], "hex": "#c8643a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dune wallpaper glow-a
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0323 · overrides.color.surface.wallpaper-dune-glow-b = {"colorSpace": "srgb", "components": [0.8902, 0.6275, 0.4157], "hex": "#e3a06a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dune wallpaper glow-b
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0324 · overrides.color.surface.wallpaper-dune-glow-c = {"colorSpace": "srgb", "components": [0.4706, 0.3137, 0.549], "hex": "#78508c", "alpha": 0.55}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dune wallpaper glow-c
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0325 · overrides.color.surface.wallpaper-dune-top = {"colorSpace": "srgb", "components": [0.1686, 0.1098, 0.1333], "hex": "#2b1c22"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dune wallpaper top
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0326 · overrides.color.surface.wallpaper-dune-bottom = {"colorSpace": "srgb", "components": [0.5608, 0.3216, 0.2118], "hex": "#8f5236"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): dune wallpaper bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0327 · overrides.color.surface.wallpaper-graphite-glow-a = {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff", "alpha": 0.13}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): graphite wallpaper glow-a
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0328 · overrides.color.surface.wallpaper-graphite-glow-b = {"colorSpace": "srgb", "components": [1.0, 0.549, 0.2745], "hex": "#ff8c46", "alpha": 0.14}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): graphite wallpaper glow-b
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0329 · overrides.color.surface.wallpaper-graphite-top = {"colorSpace": "srgb", "components": [0.149, 0.149, 0.1647], "hex": "#26262a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): graphite wallpaper top
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0330 · overrides.color.surface.wallpaper-graphite-bottom = {"colorSpace": "srgb", "components": [0.0706, 0.0706, 0.0784], "hex": "#121214"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): graphite wallpaper bottom
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0331 · overrides.dark:color.border.strong = {"colorSpace": "srgb", "components": [0.4667, 0.4471, 0.4549], "hex": "#777274"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0262 · source_ref: none
+- reason: Space (owner's space-home-server): strong line at 3:1 on every surface
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.3529, 0.3333, 0.3412], "hex": "#5a5557"}
+
+## D-0332 · overrides.dark:color.border.input = {"colorSpace": "srgb", "components": [0.4667, 0.4471, 0.4549], "hex": "#777274"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0263 · source_ref: none
+- reason: Space (owner's space-home-server): field edge at 3:1 (Space draws it fainter; the floor wins)
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.4157, 0.3961, 0.4039], "hex": "#6a6567"}
+
+## D-0333 · overrides.dark:color.border.danger = {"colorSpace": "srgb", "components": [0.7843, 0.3529, 0.3608], "hex": "#c85a5c"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0268 · source_ref: none
+- reason: Space (owner's space-home-server): danger line at 3:1
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.5412, 0.2275, 0.2353], "hex": "#8a3a3c"}
+
+## D-0334 · overrides.color.surface.glass-fallback = {"colorSpace": "srgb", "components": [0.102, 0.0824, 0.0941], "hex": "#1a1518"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space (owner's space-home-server): solid twin of glass for reduced transparency
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0335 · overrides.dark:color.bg.action.primary-hover = {"colorSpace": "srgb", "components": [1.0, 0.6431, 0.4], "hex": "#ffa466"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0240 · source_ref: none
+- reason: Space (owner's space-home-server): hover visible (1.15:1)
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [1.0, 0.5961, 0.3216], "hex": "#ff9852"}
+
+## D-0336 · overrides.dark:color.bg.accent.bold-hover = {"colorSpace": "srgb", "components": [1.0, 0.6431, 0.4], "hex": "#ffa466"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0237 · source_ref: none
+- reason: Space (owner's space-home-server): hover visible
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [1.0, 0.5961, 0.3216], "hex": "#ff9852"}
+
+## D-0337 · overrides.dark:color.bg.action.primary-pressed = {"colorSpace": "srgb", "components": [0.902, 0.4353, 0.1333], "hex": "#e66f22"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0241 · source_ref: none
+- reason: Space (owner's space-home-server): pressed visible (1.3:1)
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.9412, 0.4784, 0.1765], "hex": "#f07a2d"}
+
+## D-0338 · overrides.dark:color.bg.accent.bold-pressed = {"colorSpace": "srgb", "components": [0.902, 0.4353, 0.1333], "hex": "#e66f22"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0238 · source_ref: none
+- reason: Space (owner's space-home-server): pressed visible
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- previous value: {"colorSpace": "srgb", "components": [0.9412, 0.4784, 0.1765], "hex": "#f07a2d"}
+
+## D-0339 · overrides.radius.control = 10
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space radii
+- quote: "Copy the exact ui of it"
+
+## D-0340 · overrides.radius.container = 16
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space: windows 24, cards 16, controls and rows 10, small segments 8, buttons 36 tall
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0341 · overrides.radius.overlay = 24
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space: windows 24, cards 16, controls and rows 10, small segments 8, buttons 36 tall
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0342 · overrides.radius.nested = {"value": 10, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space: windows 24, cards 16, controls and rows 10, small segments 8, buttons 36 tall
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0343 · overrides.radius.control-sm = {"value": 8, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space: windows 24, cards 16, controls and rows 10, small segments 8, buttons 36 tall
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0344 · overrides.radius.focus = {"value": 12, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space: windows 24, cards 16, controls and rows 10, small segments 8, buttons 36 tall
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+
+## D-0345 · overrides.size.control.md = {"value": 36, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space: windows 24, cards 16, controls and rows 10, small segments 8, buttons 36 tall
+- quote: "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation"
+- changed the comfortable density only (the default); the other densities keep their values. Set one with a prefix, for example compact:size.control.md
+
+## D-0346 · removed.R-01 = "The app sidebar and tablet rail (D-035), and the phone floating footer (D-034)"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation
+- instead: Space's dock of app icons; each section opens as a window over Home
+- review cannot see it: check each screen by hand
+
+## D-0347 · removed.R-02 = "The blue storage card and Home's Recent, Starred and Offline tabs"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation
+- instead: Glass widgets on Home; Recent, Starred and Offline in Drive's sidebar
+- review cannot see it: check each screen by hand
+
+## D-0348 · overrides.text.display.md = {"fontFamily": "{font.family.text}", "fontSize": {"value": 54, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": -1.62, "unit": "px"}, "lineHeight": 1.05}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's greeting (.greeting)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0349 · overrides.text.headline.md = {"fontFamily": "{font.family.text}", "fontSize": {"value": 33, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": -0.99, "unit": "px"}, "lineHeight": 1.05}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0194 · source_ref: none
+- reason: Space's phone greeting
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.display}", "fontSize": "{font.size.35}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": -0.7, "unit": "px"}, "lineHeight": 1.2571}
+
+## D-0350 · overrides.text.headline.sm = {"fontFamily": "{font.family.text}", "fontSize": {"value": 27, "unit": "px"}, "fontWeight": 600, "letterSpacing": {"value": -0.54, "unit": "px"}, "lineHeight": 1.1}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0195 · source_ref: none
+- reason: Space's widget figure (.w-value)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.display}", "fontSize": "{font.size.29}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": -0.58, "unit": "px"}, "lineHeight": 1.2414}
+
+## D-0351 · overrides.text.title.lg = {"fontFamily": "{font.family.text}", "fontSize": {"value": 21, "unit": "px"}, "fontWeight": 600, "letterSpacing": {"value": -0.42, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0196 · source_ref: none
+- reason: Space's sidebar title (.side-title)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.20}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": -0.4, "unit": "px"}, "lineHeight": 1.4}
+
+## D-0352 · overrides.text.title.md = {"fontFamily": "{font.family.text}", "fontSize": {"value": 18, "unit": "px"}, "fontWeight": 600, "letterSpacing": {"value": -0.27, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0197 · source_ref: none
+- reason: Space's window head (.app-head h2)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.17}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": -0.34, "unit": "px"}, "lineHeight": 1.4118}
+
+## D-0353 · overrides.text.title.sm = {"fontFamily": "{font.family.text}", "fontSize": {"value": 15, "unit": "px"}, "fontWeight": 600, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.4}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0199 · source_ref: none
+- reason: Space's group and card heads
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.14}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": 0.0, "unit": "px"}, "lineHeight": 1.4286}
+
+## D-0354 · overrides.text.body.lg = {"fontFamily": "{font.family.text}", "fontSize": {"value": 15, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.45}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's body text (body: 15px / 1.45)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0355 · overrides.text.body.md = {"fontFamily": "{font.family.text}", "fontSize": {"value": 14, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.45}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's 14px text (rows, dialogs)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0356 · overrides.text.body.sm = {"fontFamily": "{font.family.text}", "fontSize": {"value": 13, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's small text (.small, tile names)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0357 · overrides.text.label.lg = {"fontFamily": "{font.family.text}", "fontSize": {"value": 14, "unit": "px"}, "fontWeight": 500, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.4}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's sidebar items and crumbs
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0358 · overrides.text.label.md = {"fontFamily": "{font.family.text}", "fontSize": {"value": 13, "unit": "px"}, "fontWeight": 500, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's labels (app names, widget labels)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0359 · overrides.text.label.sm = {"fontFamily": "{font.family.text}", "fontSize": {"value": 12, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's meta text (.f-meta)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0360 · overrides.text.label.cta = {"fontFamily": "{font.family.text}", "fontSize": {"value": 14, "unit": "px"}, "fontWeight": 600, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's buttons (.btn)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0361 · overrides.font.weight.body = 400
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0200 · source_ref: none
+- reason: Space's body is Regular
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: 300
+
+## D-0362 · overrides.font.weight.label = 500
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0201 · source_ref: none
+- reason: Space's labels are Medium
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: 300
+
+## D-0363 · raw.textFace = "system"
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0191 · source_ref: none
+- reason: Space uses the system font: SF Pro, Segoe UI, Roboto
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: "Host Grotesk"
+
+## D-0364 · overrides.font.size.54 = {"value": 54, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: a step of Space's type scale
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in primitives.tokens.json
+
+## D-0365 · overrides.font.size.33 = {"value": 33, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: a step of Space's type scale
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in primitives.tokens.json
+
+## D-0366 · overrides.font.size.27 = {"value": 27, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: a step of Space's type scale
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in primitives.tokens.json
+
+## D-0367 · overrides.font.size.21 = {"value": 21, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: a step of Space's type scale
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in primitives.tokens.json
+
+## D-0368 · overrides.font.size.18 = {"value": 18, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: a step of Space's type scale
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in primitives.tokens.json
+
+## D-0369 · overrides.font.size.15 = {"value": 15, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: a step of Space's type scale
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in primitives.tokens.json
+
+## D-0370 · overrides.font.size.14 = {"value": 14, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: a step of Space's type scale
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0371 · overrides.font.size.13 = {"value": 13, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: a step of Space's type scale
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in primitives.tokens.json
+
+## D-0372 · overrides.font.size.12 = {"value": 12, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: a step of Space's type scale
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0373 · overrides.text.display.md = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.54}", "fontWeight": 400, "letterSpacing": {"value": -1.62, "unit": "px"}, "lineHeight": 1.05}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0348 · source_ref: none
+- reason: Space's greeting (.greeting)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 54, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": -1.62, "unit": "px"}, "lineHeight": 1.05}
+
+## D-0374 · overrides.text.headline.md = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.33}", "fontWeight": 400, "letterSpacing": {"value": -0.99, "unit": "px"}, "lineHeight": 1.05}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0349 · source_ref: none
+- reason: Space's phone greeting
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 33, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": -0.99, "unit": "px"}, "lineHeight": 1.05}
+
+## D-0375 · overrides.text.headline.sm = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.27}", "fontWeight": 600, "letterSpacing": {"value": -0.54, "unit": "px"}, "lineHeight": 1.1}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0350 · source_ref: none
+- reason: Space's widget figure (.w-value)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 27, "unit": "px"}, "fontWeight": 600, "letterSpacing": {"value": -0.54, "unit": "px"}, "lineHeight": 1.1}
+
+## D-0376 · overrides.text.title.lg = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.21}", "fontWeight": 600, "letterSpacing": {"value": -0.42, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0351 · source_ref: none
+- reason: Space's sidebar title (.side-title)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 21, "unit": "px"}, "fontWeight": 600, "letterSpacing": {"value": -0.42, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0377 · overrides.text.title.md = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.18}", "fontWeight": 600, "letterSpacing": {"value": -0.27, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0352 · source_ref: none
+- reason: Space's window head (.app-head h2)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 18, "unit": "px"}, "fontWeight": 600, "letterSpacing": {"value": -0.27, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0378 · overrides.text.title.sm = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.15}", "fontWeight": 600, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.4}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0353 · source_ref: none
+- reason: Space's group and card heads
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 15, "unit": "px"}, "fontWeight": 600, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.4}
+
+## D-0379 · overrides.text.body.lg = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.15}", "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.45}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0354 · source_ref: none
+- reason: Space's body text (body: 15px / 1.45)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 15, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.45}
+
+## D-0380 · overrides.text.body.md = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.14}", "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.45}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0355 · source_ref: none
+- reason: Space's 14px text (rows, dialogs)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 14, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.45}
+
+## D-0381 · overrides.text.body.sm = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.13}", "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0356 · source_ref: none
+- reason: Space's small text (.small, tile names)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 13, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0382 · overrides.text.label.lg = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.14}", "fontWeight": 500, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.4}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0357 · source_ref: none
+- reason: Space's sidebar items and crumbs
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 14, "unit": "px"}, "fontWeight": 500, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.4}
+
+## D-0383 · overrides.text.label.md = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.13}", "fontWeight": 500, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0358 · source_ref: none
+- reason: Space's labels (app names, widget labels)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 13, "unit": "px"}, "fontWeight": 500, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0384 · overrides.text.label.sm = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.12}", "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0359 · source_ref: none
+- reason: Space's meta text (.f-meta)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 12, "unit": "px"}, "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0385 · overrides.text.label.cta = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.14}", "fontWeight": 600, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0360 · source_ref: none
+- reason: Space's buttons (.btn)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": {"value": 14, "unit": "px"}, "fontWeight": 600, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0386 · overrides.text.display.md = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.54}", "fontWeight": "{font.weight.body}", "letterSpacing": {"value": -1.62, "unit": "px"}, "lineHeight": 1.05}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0373 · source_ref: none
+- reason: Space's greeting (.greeting)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.54}", "fontWeight": 400, "letterSpacing": {"value": -1.62, "unit": "px"}, "lineHeight": 1.05}
+
+## D-0387 · overrides.text.headline.md = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.33}", "fontWeight": "{font.weight.body}", "letterSpacing": {"value": -0.99, "unit": "px"}, "lineHeight": 1.05}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0374 · source_ref: none
+- reason: Space's phone greeting
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.33}", "fontWeight": 400, "letterSpacing": {"value": -0.99, "unit": "px"}, "lineHeight": 1.05}
+
+## D-0388 · overrides.text.headline.sm = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.27}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": -0.54, "unit": "px"}, "lineHeight": 1.1}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0375 · source_ref: none
+- reason: Space's widget figure (.w-value)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.27}", "fontWeight": 600, "letterSpacing": {"value": -0.54, "unit": "px"}, "lineHeight": 1.1}
+
+## D-0389 · overrides.text.title.lg = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.21}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": -0.42, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0376 · source_ref: none
+- reason: Space's sidebar title (.side-title)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.21}", "fontWeight": 600, "letterSpacing": {"value": -0.42, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0390 · overrides.text.title.md = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.18}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": -0.27, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0377 · source_ref: none
+- reason: Space's window head (.app-head h2)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.18}", "fontWeight": 600, "letterSpacing": {"value": -0.27, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0391 · overrides.text.title.sm = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.15}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.4}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0378 · source_ref: none
+- reason: Space's group and card heads
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.15}", "fontWeight": 600, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.4}
+
+## D-0392 · overrides.text.body.lg = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.15}", "fontWeight": "{font.weight.body}", "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.45}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0379 · source_ref: none
+- reason: Space's body text (body: 15px / 1.45)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.15}", "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.45}
+
+## D-0393 · overrides.text.body.md = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.14}", "fontWeight": "{font.weight.body}", "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.45}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0380 · source_ref: none
+- reason: Space's 14px text (rows, dialogs)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.14}", "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.45}
+
+## D-0394 · overrides.text.body.sm = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.13}", "fontWeight": "{font.weight.body}", "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0381 · source_ref: none
+- reason: Space's small text (.small, tile names)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.13}", "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0395 · overrides.text.label.lg = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.14}", "fontWeight": "{font.weight.label}", "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.4}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0382 · source_ref: none
+- reason: Space's sidebar items and crumbs
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.14}", "fontWeight": 500, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.4}
+
+## D-0396 · overrides.text.label.md = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.13}", "fontWeight": "{font.weight.label}", "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0383 · source_ref: none
+- reason: Space's labels (app names, widget labels)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.13}", "fontWeight": 500, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0397 · overrides.text.label.sm = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.12}", "fontWeight": "{font.weight.body}", "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0384 · source_ref: none
+- reason: Space's meta text (.f-meta)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.12}", "fontWeight": 400, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0398 · overrides.text.label.cta = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.14}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0385 · source_ref: none
+- reason: Space's buttons (.btn)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- previous value: {"fontFamily": "{font.family.text}", "fontSize": "{font.size.14}", "fontWeight": 600, "letterSpacing": {"value": 0, "unit": "px"}, "lineHeight": 1.3}
+
+## D-0399 · overrides.size.window.head = {"value": 60, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's window header (.app-head)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0400 · overrides.size.sidebar.files = {"value": 228, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's Files sidebar (.files grid column)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0401 · overrides.size.sidebar.settings = {"value": 250, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's Settings sidebar (.settings grid column)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0402 · overrides.size.files.tile = {"value": 124, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's icon-view tile minimum width
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0403 · overrides.size.files.tile-phone = {"value": 100, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's icon-view tile on phones
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0404 · overrides.size.files.thumb-width = {"value": 92, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's tile picture box (.f-thumb)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0405 · overrides.size.files.thumb-height = {"value": 76, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's tile picture box (.f-thumb)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0406 · overrides.size.files.icon-width = {"value": 70, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file and folder art (.fi)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0407 · overrides.size.files.icon-height = {"value": 64, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file and folder art (.fi)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0408 · overrides.size.files.search = {"value": 210, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's search field in Files (.f-search)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0409 · overrides.size.files.col-date = {"value": 170, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's list view Modified column
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0410 · overrides.size.files.col-size = {"value": 90, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's list view Size column
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0411 · overrides.size.files.col-kind = {"value": 110, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's list view Kind column
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0412 · overrides.size.row.file = {"value": 46, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's list view row (.f-row)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0413 · overrides.size.row.file-head = {"value": 38, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's list view header row (.f-head)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0414 · overrides.size.photos.cell = {"value": 132, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's photo grid cell minimum (.p-grid)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0415 · overrides.size.photos.cell-phone = {"value": 88, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's photo grid cell on phones
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0416 · overrides.size.app.icon = {"value": 66, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's home app icon (.app-icon)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0417 · overrides.size.app.icon-phone = {"value": 60, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's home app icon on phones
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0418 · overrides.size.app.tile = {"value": 96, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's home app tile (.app)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0419 · overrides.size.widget.min = {"value": 178, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's widget minimum width
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0420 · overrides.size.widget.height = {"value": 146, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's widget minimum height
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0421 · overrides.size.content.max = {"value": 1040, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's home content width (.widgets, .apps)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0422 · overrides.size.window.max-width = {"value": 1240, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's window width
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0423 · overrides.size.window.max-height = {"value": 880, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's window height
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0424 · overrides.size.search.pill = {"value": 420, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's home search pill
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0425 · overrides.size.search.palette = {"value": 620, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's search palette
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0426 · overrides.size.menu.min = {"value": 210, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's menu minimum width
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0427 · overrides.size.dialog.max = {"value": 440, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's dialog width
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0428 · overrides.size.wallpaper.swatch = {"value": 136, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's wallpaper picker swatch
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0429 · overrides.size.settings.body = {"value": 760, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's settings column (.s-body)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in semantic.tokens.json
+
+## D-0430 · overrides.color.icon.kind-image = {"colorSpace": "srgb", "components": [0.2471, 0.749, 0.498], "hex": "#3fbf7f"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file-type tone (fileicons.js)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0431 · overrides.color.icon.kind-video = {"colorSpace": "srgb", "components": [0.8784, 0.3373, 0.4235], "hex": "#e0566c"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file-type tone (fileicons.js)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0432 · overrides.color.icon.kind-audio = {"colorSpace": "srgb", "components": [0.651, 0.4196, 1.0], "hex": "#a66bff"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file-type tone (fileicons.js)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0433 · overrides.color.icon.kind-pdf = {"colorSpace": "srgb", "components": [0.9373, 0.2941, 0.2471], "hex": "#ef4b3f"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file-type tone (fileicons.js)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0434 · overrides.color.icon.kind-archive = {"colorSpace": "srgb", "components": [0.7882, 0.5843, 0.2902], "hex": "#c9954a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file-type tone (fileicons.js)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0435 · overrides.color.icon.kind-text = {"colorSpace": "srgb", "components": [0.5412, 0.5804, 0.651], "hex": "#8a94a6"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file-type tone (fileicons.js)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0436 · overrides.color.icon.kind-doc = {"colorSpace": "srgb", "components": [0.3098, 0.549, 1.0], "hex": "#4f8cff"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file-type tone (fileicons.js)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0437 · overrides.motion.duration.window = {"value": 450, "unit": "ms"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's window open (.window transition 0.45s)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new duration token in primitives.tokens.json
+
+## D-0438 · overrides.motion.duration.layer = {"value": 300, "unit": "ms"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's window layer fade (0.3s)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new duration token in primitives.tokens.json
+
+## D-0439 · overrides.motion.duration.menu = {"value": 140, "unit": "ms"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's menu in (0.14s)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new duration token in primitives.tokens.json
+
+## D-0440 · overrides.motion.duration.rise = {"value": 450, "unit": "ms"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's home rise on load (0.45s)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new duration token in primitives.tokens.json
+
+## D-0441 · overrides.motion.duration.rise-step = {"value": 40, "unit": "ms"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's home rise stagger (0.04s)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new duration token in primitives.tokens.json
+
+## D-0442 · overrides.motion.scale.enter = 0.975
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: D-0007 · source_ref: none
+- reason: Owner: 'When I meant exact layout I meant exact. Just copy it' and 'Also the animations' (Space's window opens from 0.975)
+- house standard STD-enter-exit-origin-01: Never animate an element in from scale(0) or out to scale(0); start from scale(0.9–0.97) together with opacity: 0, and use scale(0.95) + opacity: 0 as the replacement.
+- why the house follows it: scale(0) looks like the element comes out of nowhere; nothing in the real world appears from nothing (or disappears and reappears completely), and a higher start scale is like a balloon, which keeps a visible shape even when deflated.
+- previous value of motion.scale.enter: 0.95
+- unlocked: motion.scale.enter
+- also taken back from STD-enter-exit-origin-08 (--all-holders)
+
+## D-0443 · overrides.color.bg.item-hover = {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "alpha": 0.045, "hex": "#ffffff"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's tile and row hover (white at 4.5%)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0444 · overrides.color.bg.item-alt = {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "alpha": 0.018, "hex": "#ffffff"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's even list rows (white at 1.8%)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0445 · overrides.font.size.10 = {"value": 10, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file extension badge (.fi-ext, 10px)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new dimension token in primitives.tokens.json
+
+## D-0446 · overrides.color.icon.kind-code = {"colorSpace": "srgb", "components": [0.2471, 0.6549, 0.8392], "hex": "#3fa7d6"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file-type tone (fileicons.js)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0447 · overrides.color.icon.kind-sheet = {"colorSpace": "srgb", "components": [0.1843, 0.6588, 0.4157], "hex": "#2fa86a"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file-type tone (fileicons.js)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0448 · overrides.color.icon.kind-slides = {"colorSpace": "srgb", "components": [0.9412, 0.549, 0.1804], "hex": "#f08c2e"}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file-type tone (fileicons.js)
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0449 · overrides.text.code.sm = {"fontFamily": "{font.family.text}", "fontSize": "{font.size.10}", "fontWeight": "{font.weight.heading}", "letterSpacing": {"value": 0.3, "unit": "px"}, "lineHeight": 1.2}
+- set_by: chosen · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Space's file extension badge (.fi-ext: 10px semibold, 0.03em); the small code style was unused
+- quote: "When I meant exact layout I meant exact. Just copy it, The file manager Ui, The photos Ui, The Font  etc."
+
+## D-0450 · removed.R-03 = "Drive's detail column beside the file list (D-022)"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: When I meant exact layout I meant exact. Just copy it, The file manager Ui
+- instead: Get info in the item menu opens the details dialog, as in Space's Files
+- review cannot see it: check each screen by hand
+
+## D-0451 · overrides.component.slideshow.duration = {"value": 5000, "unit": "ms"}
+- set_by: delegated · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Owner: 'Redesign the photos card by slideshowing photos'. One photo every 5 s on Home's Photos card; it stays still under reduced motion.
+- new duration token in semantic.tokens.json
+
+## D-0452 · removed.R-04 = "The Transfers card on Home while nothing is moving (\"All done\")"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Hide transfers all done card.
+- instead: The card appears only while files are moving
+- review cannot see it: check each screen by hand
+
+## D-0453 · removed.R-05 = "The big New folder tile in Home's folder shortcuts"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Move the homescreen shortcuts to centre align and a small + icon on the next to it to add a folder inside of consuming this much space.
+- instead: A small round + after the last folder, shortcuts centred
+- review cannot see it: check each screen by hand
+
+## D-0454 · removed.R-06 = "The separate player window on desktop, and its white title bar"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Don't play the movie as a seperate window. Play the movie in the medica page itself. Why the header bar is white? Blend it with the app color itself no need for extra header bar
+- instead: The player fills the main window; the Mac title bar is transparent over the app
+- review cannot see it: check each screen by hand
+
+## D-0455 · removed.R-07 = "Settings as one long scroll of cards"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: The settings page is a one large scroll as of now instead of adding proper setting.
+- instead: Categories on the left, one page at a time, rows in rounded groups
+- review cannot see it: check each screen by hand
+
+## D-0456 · removed.R-08 = "The small app mark beside the Mac traffic lights"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Not app icon like this. Show it as a proper icon with name under it like every app shows.
+- instead: The full icon with its name under it in Home's top-left corner
+- review cannot see it: check each screen by hand
+
+## D-0457 · removed.R-09 = "Settings rows Encrypted v1 files and Rename [TD] channels"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Remove Encrypted V1 Files and Rename TD to TG from settings.
+- instead: Import keeps Saved Messages and Import folders only
+- review cannot see it: check each screen by hand
+
+## D-0458 · removed.R-10 = "The blurred still behind Continue watching"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Redesign the Continue watching card like a continue watching widget, take references.
+- instead: A sharp still edge to edge with fades, a round Resume button and progress on the bottom edge
+- review cannot see it: check each screen by hand
+
+## D-0459 · removed.R-11 = "The Teragram icon with its name in Home's top-left corner (D-049)"
+- set_by: chosen · locked: yes · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Remove app icon from the top left
+- instead: Nothing in that corner; About stays in Settings, the Dock and window keep the app icon
+- review cannot see it: check each screen by hand
+
+## D-0460 · overrides.size.wordmark = {"value": 24, "unit": "px"}
+- set_by: asset · locked: no · date: 2026-12-15 · supersedes: none · source_ref: none
+- reason: Height of the owner's Teragram wordmark (brand/Wordmark.svg) where the app shows its name: sign-in and About
+- new dimension token in semantic.tokens.json
+
+## D-0461 · overrides.color.surface.media = {"colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff", "alpha": 0.2}
+- set_by: reference · locked: no · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Frosted light pill and round badge on a picture card (Continue watching, Photos), from the owner's media-card reference; it always sits on a darkened picture
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0462 · overrides.dark:color.surface.media = {"colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff", "alpha": 0.2}
+- set_by: reference · locked: no · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Frosted light pill and round badge on a picture card (Continue watching, Photos), from the owner's media-card reference; it always sits on a darkened picture
+
+## D-0463 · overrides.color.surface.media-hover = {"colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff", "alpha": 0.3}
+- set_by: reference · locked: no · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Hover of the frosted pill on a picture card
+- new color token in semantic.color.dark.tokens.json, semantic.color.light.tokens.json
+
+## D-0464 · overrides.dark:color.surface.media-hover = {"colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff", "alpha": 0.3}
+- set_by: reference · locked: no · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Hover of the frosted pill on a picture card
+
+## D-0465 · removed.R-12 = "Home's Now playing card: the \"Continue watching\" label and the time left under the title"
+- set_by: chosen · locked: yes · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: In the Now playing card remove the continue playing word, people eventually understands it. Remove the time code under that only keep the progressbar.
+- instead: The title (and S1 E3 for an episode); progress along the bottom edge
+- review cannot see it: check each screen by hand
+
+## D-0466 · removed.R-13 = "Home's Photos card: the separate \"Photos\" label over the count, and when the shown photo was added"
+- set_by: chosen · locked: yes · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: In the photos card instead of Photos then number of photos use a single title with "325 Photos". Remove the time under that
+- instead: One title: "325 Photos"
+- review cannot see it: check each screen by hand
+
+## D-0467 · removed.R-14 = "Home's separate Transfers card"
+- set_by: chosen · locked: yes · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Keep 4 card layouts as before. Merge the telegram and transfer card.
+- instead: The Telegram card shows moving files and their meter while anything moves, then Saved
+- review cannot see it: check each screen by hand
+
+## D-0468 · removed.R-15 = "Home cards: the label row (icon + Storage / Telegram) and the second line (file and folder counts, 'Every change is in Telegram', the moving file's name)"
+- set_by: chosen · locked: yes · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Instead of so many texts bigger texts sizes keep necessary stuffs, keep it low. Try to implement with colors of graphics or something rather than long paragraphs
+- instead: one big title with one small word after it; a large coloured ring carries the rest
+- review cannot see it: check each screen by hand
+
+## D-0469 · removed.R-16 = "Home picture cards: the round icon badge top left and the frosted Resume / See all pills"
+- set_by: chosen · locked: yes · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Instead of so many texts bigger texts sizes keep necessary stuffs, keep it low. Try to implement with colors of graphics or something rather than long paragraphs
+- instead: a solid round play button on Now playing only; the whole card is the button
+- review cannot see it: check each screen by hand
+
+## D-0470 · removed.R-17 = "The big corner rings on the Home Storage and Telegram cards"
+- set_by: chosen · locked: yes · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: I didn't like them. Keep that translucent effect
+- instead: Glass tinted with the section's dock colour, its dock icon, and one slim bar
+- review cannot see it: check each screen by hand
+
+## D-0471 · removed.R-18 = "Tinted glass and the dock-icon tile on the Home Storage and Telegram cards"
+- set_by: chosen · locked: yes · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: This is actually looking shit. With a plain color.
+- instead: Clear glass with a graphic of the data: the storage mosaic and the grid of days
+- review cannot see it: check each screen by hand
+
+## D-0472 · removed.R-19 = "Home Storage mosaic and Telegram grid of days"
+- set_by: chosen · locked: yes · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Owner: Design storage card like this (rings), Use the marked style widget for the Telegram card
+- instead: Storage rings around a total disc; Telegram stock-style card with a line of daily saves (D-059)
+- review cannot see it: check each screen by hand
+
+## D-0473 · removed.R-17 = null
+- set_by: chosen · locked: no · date: 2026-12-16 · supersedes: D-0470 · source_ref: none
+- reason: Owner: Use the Storage and telegram card from the old one from the begining. I didn't like the changes
+- brought back: The big corner rings on the Home Storage and Telegram cards
+
+## D-0474 · removed.R-20 = "Home Storage rings around a total disc and the stock-style Telegram card with a line of daily saves (D-059)"
+- set_by: chosen · locked: yes · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Owner: Use the Storage and telegram card from the old one from the begining. I didn't like the changes
+- instead: The original D-055 cards: glass lit in the section colour with a big corner ring (D-060)
+- review cannot see it: check each screen by hand
+
+## D-0475 · overrides.size.text.widget.label = {"value": 12, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Storage card reference: label, legend names and sizes at 12
+- quote: "Use this card for storage, with translucent glass background. use the exact font size from the reference"
+- new dimension token in semantic.tokens.json
+
+## D-0476 · overrides.size.text.widget.figure = {"value": 22, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Storage card reference: the total at 22
+- quote: "Use this card for storage, with translucent glass background. use the exact font size from the reference"
+- new dimension token in semantic.tokens.json
+
+## D-0477 · overrides.size.text.widget.total = {"value": 16, "unit": "px"}
+- set_by: chosen · locked: no · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Storage card reference: the count beside the total at 16
+- quote: "Use this card for storage, with translucent glass background. use the exact font size from the reference"
+- new dimension token in semantic.tokens.json
+
+## D-0478 · overrides.size.text.widget.hero = {"value": 36, "unit": "px"}
+- set_by: reference · locked: no · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: Home Storage card's total, measured from the owner's 2026-12-16 reference (72 px on a 482 px card, scaled to our 250 dp card)
+- new dimension token in semantic.tokens.json
+
+## D-0479 · overrides.size.text.widget.unit = {"value": 18, "unit": "px"}
+- set_by: reference · locked: no · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: The unit after the Storage card's total (GB), from the same reference
+- new dimension token in semantic.tokens.json
+
+## D-0480 · removed.R-15 = null
+- set_by: chosen · locked: no · date: 2026-12-16 · supersedes: D-0468 · source_ref: none
+- reason: Use this design for the storage and telegram card. Keep the translucent behavior of the background. But the current translucent on the telegram card is cheap take references to make it better (reference shows a Telegram label over Saved and a 'Synced with Telegram' line)
+- brought back: Home cards: the label row (icon + Storage / Telegram) and the second line (file and folder counts, 'Every change is in Telegram', the moving file's name)
+
+## D-0481 · removed.R-18 = null
+- set_by: chosen · locked: no · date: 2026-12-16 · supersedes: D-0471 · source_ref: none
+- reason: Use this design for the storage and telegram card. Keep the translucent behavior of the background. But the current translucent on the telegram card is cheap take references to make it better (reference Telegram card is green-tinted glass)
+- brought back: Tinted glass and the dock-icon tile on the Home Storage and Telegram cards
+
+## D-0482 · removed.R-21 = "The dock-icon tile on Home's Storage and Telegram cards"
+- set_by: chosen · locked: yes · date: 2026-12-16 · supersedes: none · source_ref: none
+- reason: This is actually looking shit. With a plain color.
+- instead: The reference's big corner ring with a check disc (D-066)
+- review cannot see it: check each screen by hand

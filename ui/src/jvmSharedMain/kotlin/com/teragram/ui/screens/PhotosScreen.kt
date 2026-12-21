@@ -1,5 +1,30 @@
 package com.teragram.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.key
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import com.composables.icons.lucide.Image
+import com.composables.icons.lucide.Play
+import com.composables.icons.lucide.RefreshCw
+import com.composables.icons.lucide.Video
+import com.teragram.ui.app.AppHead
+import com.teragram.ui.app.CountFooter
+import com.teragram.ui.app.Segmented
+import com.teragram.ui.app.SpaceEmpty
+import com.teragram.ui.components.ButtonKind
+import com.teragram.ui.components.TgButton
+import com.teragram.ui.theme.spaceTween
+import ds.tokens.DsMotion
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -50,6 +75,11 @@ import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Images
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Pin
+import com.composables.icons.lucide.PinOff
+import androidx.compose.ui.draw.blur
+import com.teragram.ui.app.rotated
+import com.composables.icons.lucide.RotateCw
 import com.composables.icons.lucide.X
 import com.teragram.core.drive.Node
 import com.teragram.core.media.FileKind
@@ -79,50 +109,191 @@ import java.time.format.DateTimeFormatter
 
 private val monthFormat = DateTimeFormatter.ofPattern("MMMM yyyy").withZone(ZoneId.systemDefault())
 
-/** Photos (PHO-1): every photo in the Drive as a timeline grouped by month. */
+/** Space draws 240 cells, then 480 more each time "Show more" is pressed. */
+private const val FIRST_PAGE = 240
+private const val NEXT_PAGE = 480
+
+/** Space's photo cells zoom in a little on hover. */
+private const val HOVER_ZOOM = 1.04f // od-ignore: Space's .p-cell:hover scale, no scale token fits
+
+/**
+ * Photos (PHO-1), laid out as Space's Photos app (D-038): a 60 dp bar with Photos and Videos, then
+ * every picture (or video) in the Drive, newest first, grouped by month under sticky headings, in a
+ * grid of square cells, with the count at the end.
+ */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun PhotosScreen(ctx: ScreenContext) {
     val state by ctx.drive.state.collectAsState()
-    val photos = remember(state) { MediaLibrary.from(state).photos }
+    var videos by rememberSaveable { mutableStateOf(false) }
+    val settings by ctx.app.settings.collectAsState()
+    val library = remember(state) { MediaLibrary.from(state) }
+    val items = remember(library, videos, settings.photoHiddenFolders) {
+        if (videos) library.videos.sortedByDescending { it.addedAt } else MediaLibrary.shownPhotos(state, library.photos, settings.photoHiddenFolders)
+    }
     var open by remember { mutableStateOf<Node?>(null) }
-    Column(Modifier.fillMaxSize().padding(horizontal = Tg.space.spaceInsetXl)) {
-        PageHeader(stringResource(Res.string.nav_photos), subtitle = if (photos.isEmpty()) null else pluralStringResource(Res.plurals.photos_count, photos.size, formatCount(photos.size)), modifier = Modifier.padding(top = Tg.space.spaceStackLg))
-        if (photos.isEmpty()) {
-            EmptyState(Lucide.Images, stringResource(Res.string.photos_empty_title), stringResource(Res.string.photos_empty_body))
-            return@Column
-        }
-        val earlier = stringResource(Res.string.photos_earlier)
-        val byMonth = photos.groupBy { if (it.addedAt > 0) monthFormat.format(Instant.ofEpochMilli(it.addedAt)) else earlier }
-        val openLabel = stringResource(Res.string.photos_open)
-        LazyVerticalGrid(
-            GridCells.Adaptive(Tg.space.space96 + Tg.space.space32), Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = Tg.space.spaceSectionSm),
-            horizontalArrangement = Arrangement.spacedBy(Tg.space.space4), verticalArrangement = Arrangement.spacedBy(Tg.space.space4),
-        ) {
-            byMonth.forEach { (month, items) ->
-                item(key = "h:$month", span = { GridItemSpan(maxLineSpan) }) {
-                    Text(month, style = Tg.type.titleMd, color = Tg.colors.textPrimary, modifier = Modifier.padding(top = Tg.space.spaceStackLg, bottom = Tg.space.spaceStackSm))
+    var limit by remember(videos) { mutableStateOf(FIRST_PAGE) }
+    var refreshes by remember { mutableStateOf(0) }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val phone = maxWidth < Tg.space.sizeBreakpointExpanded - Tg.space.space80
+        Column(Modifier.fillMaxSize()) {
+            AppHead(stringResource(Res.string.nav_photos), start = if (phone) Tg.space.spaceInsetSm + Tg.space.space2 else Tg.space.spaceInsetLg + Tg.space.space4) {
+                Segmented(
+                    listOf(Lucide.Image to stringResource(Res.string.photos_tab_photos), Lucide.Video to stringResource(Res.string.photos_tab_videos)),
+                    if (videos) 1 else 0, labels = !phone, modifier = Modifier.padding(end = Tg.space.space4),
+                ) { videos = it == 1 }
+                TgIconButton(Lucide.RefreshCw, stringResource(Res.string.photos_refresh), { refreshes++ })
+            }
+            if (items.isEmpty()) {
+                SpaceEmpty(
+                    if (videos) Lucide.Video else Lucide.Image,
+                    stringResource(if (videos) Res.string.photos_none_title_videos else Res.string.photos_none_title_photos),
+                    stringResource(Res.string.photos_none_body),
+                )
+                return@Column
+            }
+            val earlier = stringResource(Res.string.photos_earlier)
+            val shown = items.take(limit)
+            val byMonth = shown.groupBy { if (it.addedAt > 0) monthFormat.format(Instant.ofEpochMilli(it.addedAt)) else earlier }
+            val openLabel = stringResource(Res.string.photos_open)
+            if (!videos) key(refreshes) {
+                // Photos as a masonry wall (owner, D-044): each picture at its own shape, no headings.
+                val gap = if (phone) Tg.space.space2 else Tg.space.space6
+                androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid(
+                    androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells.Adaptive(if (phone) Tg.space.sizePhotosCellPhone else Tg.space.sizePhotosCell + Tg.space.space48),
+                    Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        start = if (phone) Tg.space.space6 else Tg.space.spaceInsetLg + Tg.space.space4,
+                        end = if (phone) Tg.space.space6 else Tg.space.spaceInsetLg + Tg.space.space4,
+                        top = Tg.space.space4, bottom = Tg.space.spaceInsetLg + Tg.space.space4,
+                    ),
+                    horizontalArrangement = Arrangement.spacedBy(gap),
+                    verticalItemSpacing = gap,
+                ) {
+                    items(shown.size, key = { shown[it].id }) { i -> val p = shown[i]; MasonryCell(ctx, p, phone, openLabel) { open = p } }
+                    item(key = "footer", span = androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan.FullLine) {
+                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                            if (items.size > limit) TgButton(
+                                stringResource(Res.string.photos_show_more, formatCount(items.size - limit)), { limit += NEXT_PAGE },
+                                kind = ButtonKind.Ghost, modifier = Modifier.padding(top = Tg.space.spaceInsetLg),
+                            )
+                            CountFooter(pluralStringResource(Res.plurals.photos_count_photos, items.size, formatCount(items.size)))
+                        }
+                    }
                 }
-                items(items, key = { it.id }) { p ->
-                    NodeThumbnail(
-                        ctx.drive, p,
-                        Modifier.aspectRatio(1f).clip(RoundedCornerShape(Tg.space.radiusNested)).background(Tg.colors.surfaceSunken)
-                            // APP-5: a photo tile is a button named after its photo.
-                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = openLabel) { open = p }
-                            .semantics { contentDescription = p.name },
-                    ) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { FileGlyph(FileKind.Image, Tg.space.sizeControlMd) } }
+            } else key(refreshes) {
+                LazyVerticalGrid(
+                    GridCells.Adaptive(if (phone) Tg.space.sizePhotosCellPhone else Tg.space.sizePhotosCell), Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        start = if (phone) Tg.space.space6 else Tg.space.spaceInsetLg + Tg.space.space4,
+                        end = if (phone) Tg.space.space6 else Tg.space.spaceInsetLg + Tg.space.space4,
+                        bottom = Tg.space.spaceInsetLg + Tg.space.space4,
+                    ),
+                    horizontalArrangement = Arrangement.spacedBy(if (phone) Tg.space.space2 else Tg.space.space4),
+                    verticalArrangement = Arrangement.spacedBy(if (phone) Tg.space.space2 else Tg.space.space4),
+                ) {
+                    byMonth.forEach { (month, group) ->
+                        stickyHeader(key = "h:$month") { MonthHeading(month, group.size, phone) }
+                        items(group, key = { it.id }) { p ->
+                            PhotoCell(ctx, p, video = videos, phone = phone, label = openLabel) { if (videos) ctx.platform.play(p) else open = p }
+                        }
+                    }
+                    item(key = "footer", span = { GridItemSpan(maxLineSpan) }) {
+                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                            if (items.size > limit) TgButton(
+                                stringResource(Res.string.photos_show_more, formatCount(items.size - limit)), { limit += NEXT_PAGE },
+                                kind = ButtonKind.Ghost, modifier = Modifier.padding(top = Tg.space.spaceInsetLg),
+                            )
+                            CountFooter(pluralStringResource(if (videos) Res.plurals.photos_count_videos else Res.plurals.photos_count_photos, items.size, formatCount(items.size)))
+                        }
+                    }
                 }
             }
         }
     }
-    open?.let { PhotoViewer(ctx, photos, it) { open = null } }
+    // Photos open in the preview window, like every file (owner, 2026-12-16).
+    LaunchedEffect(open) { open?.let { ctx.preview(it, items); open = null } }
 }
+
+/** Space's month heading: 15 px semibold with the count in 13 px muted, pinned while its photos scroll. */
+@Composable
+private fun MonthHeading(month: String, count: Int, phone: Boolean) {
+    Row(
+        Modifier.fillMaxWidth().background(Tg.colors.surfaceBase)
+            .padding(start = if (phone) Tg.space.space8 else Tg.space.space2, end = Tg.space.space2, top = Tg.space.spaceInsetLg, bottom = Tg.space.spaceInsetSm + Tg.space.space2)
+            .semantics { heading() },
+        verticalAlignment = Alignment.Bottom,
+        horizontalArrangement = Arrangement.spacedBy(Tg.space.space4 + Tg.space.space2),
+    ) {
+        Text(month, style = Tg.type.titleSm, color = Tg.colors.textPrimary)
+        Text(formatCount(count), style = Tg.type.labelMd, color = Tg.colors.textSecondary)
+    }
+}
+
+/** Space's `.p-cell`: a square on a faint fill, 6 dp corners (2 on phones), the picture zooming 4% on hover. */
+@Composable
+private fun PhotoCell(ctx: ScreenContext, p: Node, video: Boolean, phone: Boolean, label: String, onOpen: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredAsState()
+    val zoom by animateFloatAsState(if (hovered) HOVER_ZOOM else 1f, spaceTween(DsMotion.durationLayerMs))
+    Box(
+        Modifier.aspectRatio(1f).clip(RoundedCornerShape(if (phone) Tg.space.radius2 else Tg.space.radius6)).background(Tg.colors.bgItemHover)
+            // APP-5: a photo tile is a button named after its photo.
+            .clickable(interaction, indication = null, role = Role.Button, onClickLabel = label, onClick = onOpen).hoverable(interaction)
+            .semantics { contentDescription = p.name },
+        contentAlignment = Alignment.Center,
+    ) {
+        NodeThumbnail(ctx.drive, p, Modifier.fillMaxSize().graphicsLayer { scaleX = zoom; scaleY = zoom }) { Box(Modifier.fillMaxSize()) }
+        if (video) Box(Modifier.size(Tg.space.space24 + Tg.space.space2).clip(CircleShape).background(Tg.colors.overlayScrim), contentAlignment = Alignment.Center) {
+            Icon(Lucide.Play, null, tint = Tg.colors.surfaceToneIcon, modifier = Modifier.size(Tg.space.space12))
+        }
+    }
+}
+
+/** Each picture's shape once seen, so the wall doesn't jump when it scrolls back. */
+private val photoShapes = java.util.concurrent.ConcurrentHashMap<String, Float>()
+
+/** A masonry cell: the picture at its own shape (turned as the user set it), zooming 4% on hover. */
+@Composable
+private fun MasonryCell(ctx: ScreenContext, p: Node, phone: Boolean, label: String, onOpen: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredAsState()
+    val zoom by animateFloatAsState(if (hovered) HOVER_ZOOM else 1f, spaceTween(DsMotion.durationLayerMs))
+    val shapeKey = "${p.id}:${p.rotation}"
+    var image by remember(p.id, p.rotation) { mutableStateOf(ThumbnailCache.peek("t:${p.id}:480")?.rotated(p.rotation)) }
+    var mini by remember(p.id, p.rotation) { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(p.id, p.rotation) {
+        if (image == null) {
+            mini = runCatching { ThumbnailCache.mini(ctx.drive, p) }.getOrNull()?.rotated(p.rotation)
+            image = runCatching { ThumbnailCache.full(ctx.drive, p, 480) }.getOrNull()?.rotated(p.rotation)
+        }
+    }
+    val shown = image ?: mini
+    if (shown != null && shown.height > 0) photoShapes[shapeKey] = (shown.width.toFloat() / shown.height).coerceIn(MIN_SHAPE, MAX_SHAPE)
+    val ratio = photoShapes[shapeKey] ?: 1f
+    Box(
+        Modifier.fillMaxWidth().aspectRatio(ratio).clip(RoundedCornerShape(if (phone) Tg.space.radius2 else Tg.space.radius8)).background(Tg.colors.bgItemHover)
+            .clickable(interaction, indication = null, role = Role.Button, onClickLabel = label, onClick = onOpen).hoverable(interaction)
+            .semantics { contentDescription = p.name },
+    ) {
+        val m = Modifier.fillMaxSize().graphicsLayer { scaleX = zoom; scaleY = zoom }
+        when {
+            image != null -> Image(image!!, null, contentScale = ContentScale.Crop, modifier = m)
+            mini != null -> Image(mini!!, null, contentScale = ContentScale.Crop, modifier = m.blur(Tg.space.space8))
+        }
+    }
+}
+
+/** Very tall or wide pictures are cropped a little so one can't take over the wall. */
+private const val MIN_SHAPE = 0.4f
+private const val MAX_SHAPE = 2.6f
 
 /** The lightbox (PHO-2): full photo, previous/next by button or arrow keys, download. */
 @Composable
-fun PhotoViewer(ctx: ScreenContext, photos: List<Node>, start: Node, onClose: () -> Unit) {
+fun PhotoViewer(ctx: ScreenContext, photos: List<Node>, start: Node, chrome: ViewerChrome, onClose: () -> Unit) {
     var index by remember { mutableStateOf(photos.indexOfFirst { it.id == start.id }.coerceAtLeast(0)) }
     val node = photos.getOrNull(index) ?: start
+    val settings by ctx.app.settings.collectAsState()
     var image by remember(node.id) { mutableStateOf<ImageBitmap?>(null) }
     var loading by remember(node.id) { mutableStateOf(true) }
     LaunchedEffect(node.id) {
@@ -137,7 +308,7 @@ fun PhotoViewer(ctx: ScreenContext, photos: List<Node>, start: Node, onClose: ()
         loading = false
     }
     val focus = remember { FocusRequester() }
-    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    run {
         TheatreTheme {
             Box(
                 Modifier.fillMaxSize().background(Tg.colors.surfaceSunken).focusRequester(focus).focusable().onKeyEvent { e ->
@@ -146,27 +317,42 @@ fun PhotoViewer(ctx: ScreenContext, photos: List<Node>, start: Node, onClose: ()
                         Key.DirectionLeft -> { if (index > 0) index--; true }
                         Key.DirectionRight -> { if (index < photos.lastIndex) index++; true }
                         Key.Escape -> { onClose(); true }
+                        Key.R -> { ctx.scope.launch { ctx.drive.submit(com.teragram.core.drive.Op.Rotate(node.id, node.rotation + 90)) }; true }
                         else -> false
                     }
                 },
             ) {
                 LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-                image?.let { Image(it, node.name, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(Tg.space.spaceSectionSm)) }
+                val turned = remember(image, node.rotation) { image?.rotated(node.rotation) }
+                turned?.let { Image(it, node.name, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(Tg.space.spaceSectionSm)) }
                 if (image == null && loading) CircularProgressIndicator(color = Tg.colors.textPrimary, modifier = Modifier.align(Alignment.Center))
                 if (image == null && !loading) Text(stringResource(Res.string.photos_cant_preview), style = Tg.type.bodyMd, color = Tg.colors.textSecondary, modifier = Modifier.align(Alignment.Center))
-                Row(
-                    Modifier.fillMaxWidth().align(Alignment.TopCenter).background(Tg.colors.overlayScrim).padding(Tg.space.spaceInsetSm),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f).padding(horizontal = Tg.space.spaceInsetSm)) {
-                        MiddleText(node.name, style = Tg.type.titleSm, color = Tg.colors.textPrimary)
-                        Text(stringResource(Res.string.photos_position, formatCount(index + 1), formatCount(photos.size), node.facts()), style = Tg.type.bodySm, color = Tg.colors.textSecondary)
-                    }
+                Box(Modifier.fillMaxWidth().align(Alignment.TopCenter)) {
+                    ViewerBar(
+                        node.name, stringResource(Res.string.photos_position, formatCount(index + 1), formatCount(photos.size), node.facts()),
+                        chrome, onClose, background = Tg.colors.overlayScrim,
+                    ) {
+                    // D-044: turn a sideways photo; it stays turned everywhere, on every device.
+                    TgIconButton(Lucide.RotateCw, stringResource(Res.string.photos_rotate), {
+                        ctx.scope.launch { ctx.drive.submit(com.teragram.core.drive.Op.Rotate(node.id, node.rotation + 90)) }
+                    }, tint = Tg.colors.iconDefault)
                     TgIconButton(Lucide.Download, stringResource(Res.string.common_download), { ctx.scope.launch { ctx.transfers.download(node); ctx.say(Res.string.preview_downloading, node.name) } }, tint = Tg.colors.iconDefault)
-                    TgIconButton(Lucide.X, stringResource(Res.string.common_close), onClose, tint = Tg.colors.iconDefault)
+                    // The Home Photos card shows this one photo instead of the slideshow (owner, 2026-12-16).
+                    val onHome = settings.homePhoto == node.id
+                    TgIconButton(
+                        if (onHome) Lucide.PinOff else Lucide.Pin, stringResource(if (onHome) Res.string.photos_unpin_home else Res.string.photos_pin_home),
+                        { ctx.app.updateSettings { it.copy(homePhoto = if (onHome) "" else node.id) } }, tint = if (onHome) Tg.colors.textPrimary else Tg.colors.iconDefault,
+                    )
+                    }
                 }
-                if (index > 0) TgIconButton(Lucide.ChevronLeft, stringResource(Res.string.photos_previous), { index-- }, Modifier.align(Alignment.CenterStart).padding(Tg.space.spaceInsetSm))
-                if (index < photos.lastIndex) TgIconButton(Lucide.ChevronRight, stringResource(Res.string.photos_next), { index++ }, Modifier.align(Alignment.CenterEnd).padding(Tg.space.spaceInsetSm))
+                // Each arrow sits in its own aligned Box: TgIconButton's tooltip wrapper doesn't pass an
+                // align() through, and both arrows landed on the title in the top-left corner (owner, 2026-12-16).
+                if (index > 0) Box(Modifier.align(Alignment.CenterStart).padding(Tg.space.spaceInsetSm)) {
+                    TgIconButton(Lucide.ChevronLeft, stringResource(Res.string.photos_previous), { index-- }, tint = Tg.colors.textPrimary)
+                }
+                if (index < photos.lastIndex) Box(Modifier.align(Alignment.CenterEnd).padding(Tg.space.spaceInsetSm)) {
+                    TgIconButton(Lucide.ChevronRight, stringResource(Res.string.photos_next), { index++ }, tint = Tg.colors.textPrimary)
+                }
             }
         }
     }
@@ -176,7 +362,7 @@ private const val FULL_LIMIT = 40L * 1024 * 1024
 
 /** The text reader (PRV-2): small text and code files, read-only, monospace, with download. */
 @Composable
-fun TextPreview(ctx: ScreenContext, node: Node, onClose: () -> Unit) {
+fun TextPreview(ctx: ScreenContext, node: Node, chrome: ViewerChrome, onClose: () -> Unit) {
     var text by remember(node.id) { mutableStateOf<String?>(null) }
     var failed by remember(node.id) { mutableStateOf(false) }
     LaunchedEffect(node.id) {
@@ -184,15 +370,10 @@ fun TextPreview(ctx: ScreenContext, node: Node, onClose: () -> Unit) {
         text = ctx.drive.readSmall(node, TEXT_PREVIEW_LIMIT)?.let { b -> withContext(Dispatchers.Default) { b.decodeToString().take(200_000) } }
         failed = text == null
     }
-    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    run {
         Column(Modifier.fillMaxSize().background(Tg.colors.surfaceBase)) {
-            Row(Modifier.fillMaxWidth().background(Tg.colors.surfaceNav).padding(Tg.space.spaceInsetSm), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).padding(horizontal = Tg.space.spaceInsetSm)) {
-                    MiddleText(node.name, style = Tg.type.titleSm, color = Tg.colors.textPrimary)
-                    Text(node.facts(), style = Tg.type.bodySm, color = Tg.colors.textSecondary)
-                }
+            ViewerBar(node.name, node.facts(), chrome, onClose, background = Tg.colors.surfaceNav) {
                 TgIconButton(Lucide.Download, stringResource(Res.string.common_download), { ctx.scope.launch { ctx.transfers.download(node); ctx.say(Res.string.preview_downloading, node.name) } })
-                TgIconButton(Lucide.X, stringResource(Res.string.common_close), onClose)
             }
             when {
                 text != null -> androidx.compose.foundation.text.selection.SelectionContainer {

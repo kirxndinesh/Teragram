@@ -43,6 +43,7 @@ object EpisodeParser {
         val base = fileName.substringBeforeLast('.')
         val cut = Regex("""[\s._(\[]+(19[2-9]\d|20[0-4]\d|2160p|1080p|720p|480p|4k|bluray|web-?dl|webrip|hdtv|x264|x265|h264|h265|hevc)\b""", RegexOption.IGNORE_CASE)
             .find(base)?.range?.first ?: base.length
-        return cleanShow(base.substring(0, cut)).ifEmpty { base }
+        // Leading dashes and dots ("- Anchakkallakokkan") are left over from uploaders' prefixes.
+        return cleanShow(base.substring(0, cut)).trimStart('-', '–', '.', '_', ' ').ifEmpty { base }
     }
 }

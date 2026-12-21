@@ -1,13 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- APP-6: bringing Teragram v1's encrypted files across (IMP-4), Settings › Import. -->
 <resources>
-    <string name="v1_decrypt_button">Encrypted v1 files</string>
-    <string name="v1_decrypt_title">Decrypt Teragram v1 files</string>
-    <string name="v1_decrypt_body">Enter the passphrase you used in Teragram v1. Each encrypted file is downloaded, decrypted on this device, checked, and uploaded again as a normal file into Drive › Teragram v1. The v1 originals stay as they are.</string>
-    <string name="v1_decrypt_passphrase">v1 passphrase</string>
-    <string name="v1_decrypt_start">Decrypt</string>
-    <string name="v1_decrypt_running">Decrypting %1$s of %2$s…</string>
-    <string name="v1_decrypt_result">%1$s decrypted, %2$s didn’t open with that passphrase, %3$s couldn’t be read, %4$s done before</string>
-    <string name="v1_decrypt_none">No encrypted v1 files found</string>
-    <string name="v1_decrypt_beta">This reader follows v1’s published format and hasn’t been checked against real v1 files yet. Originals are never changed, so nothing is lost if a file doesn’t open.</string>
 </resources>

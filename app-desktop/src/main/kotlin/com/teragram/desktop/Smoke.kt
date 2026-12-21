@@ -32,8 +32,16 @@ fun main(args: Array<String>): Unit = runBlocking(Dispatchers.Main) {
         println("[smoke] mpv: skipped (no media file given)")
         exitProcess(0)
     }
-    print("[smoke] mpv on $os: ")
+    // D-054: what the start-up warm-up takes, and what a player then takes to make (off the UI thread).
+    // The libraries are copied once into a fixed folder (build/smoke-data here) and loaded in place after that.
+    val w0 = System.currentTimeMillis()
+    MpvRuntime.warmUp(java.io.File("build/smoke-data").apply { mkdirs() })
+    MpvRuntime.awaitReady()
+    println("[smoke] mpv warm-up: ${System.currentTimeMillis() - w0} ms")
+    val m0 = System.currentTimeMillis()
     val player = MediampPlayer(Unit, coroutineContext)
+    println("[smoke] player made after warm-up: ${System.currentTimeMillis() - m0} ms")
+    print("[smoke] mpv on $os: ")
     val started = System.currentTimeMillis()
     player.playUri(java.io.File(media).absolutePath)
     val local = awaitPlaying(player)

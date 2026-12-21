@@ -54,12 +54,20 @@ tasks.register<JavaExec>("screens") {
     jvmArgs("-Djava.awt.headless=true")
 }
 
-// Renders icons/teragram.svg to the installer icons; run after changing the SVG, then `iconutil -c icns icons/teragram.iconset`.
+// Makes every app icon from the brand masters in ../brand/masters (brand/render-masters.sh draws
+// them from the owner's SVGs). Run after changing the brand art, then `iconutil -c icns icons/teragram.iconset`.
 tasks.register<JavaExec>("icons") {
     group = "build"
     mainClass.set("com.teragram.desktop.RenderIcons")
     classpath = sourceSets["main"].runtimeClasspath
-    args(file("icons").absolutePath, file("src/main/resources/teragram-icon.png").absolutePath)
+    args(
+        rootProject.file("brand/masters").absolutePath,
+        file("icons").absolutePath,
+        file("src/main/resources").absolutePath,
+        rootProject.file("app-android/src/main/res").absolutePath,
+        rootProject.file("webapp/public").absolutePath,
+        rootProject.file("ui/src/commonMain/composeResources/drawable").absolutePath,
+    )
     jvmArgs("-Djava.awt.headless=true")
 }
 

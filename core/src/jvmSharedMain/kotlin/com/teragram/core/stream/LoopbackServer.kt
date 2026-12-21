@@ -110,6 +110,8 @@ class LoopbackServer(
             val range = ByteRange.parse(rangeHeader, size)
                 ?: return respond(out, 416, "Range Not Satisfiable", "Content-Range: bytes */$size\r\n")
             val partial = rangeHeader != null
+            // D-045: where the player reads, to see what a film's start waits for. Offsets only.
+            com.teragram.core.log.AppLog.info("stream", "read from ${range.first * 1000 / size / 10.0}% (${range.first} of $size)")
             val head = buildString {
                 append(if (partial) "HTTP/1.1 206 Partial Content\r\n" else "HTTP/1.1 200 OK\r\n")
                 append("Content-Type: $mime\r\n")

@@ -8,7 +8,7 @@
 - **Decided:** 2 answers you gave, 7 picked for you; everything else uses sourced defaults
 - **Standards:** 314 house standards followed (locked, house standards v4); see the Standards section
 - **Next:** zoom into Colors, Typography, Layout, or stop here: each level works
-- **Licence risks:** Host Grotesk: confirm the web licence (record it with engine.py set raw.fontLicence).
+- **Licence risks:** none found
 
 > Generated from `opendesigner/state.json` and `opendesigner/decisions.md`. Made with OpenDesigner 0.3.1. `opendesigner/tokens/` is the source of truth. Change the system with `engine.py set ...` and `engine.py build`, not by editing this file (notes inside `<!-- od:keep -->` blocks survive). Each section opens with one plain sentence; open **More** for the designer and engineer detail.
 
@@ -43,7 +43,7 @@ No principles recorded yet (Q-brand-07). Until they are, the dials act as the ti
 - **Brand presence 30/100** (native to brand-led: native): typeface suggestion: open-neutral-face, brand color placement: accent-only+content-layer, native component share about 88%, voice guidance: none.
 - **Density 50/100** (spacious to compact: balanced): body 14px on the web, default control 40px, density mode comfortable, icons 20px; hit areas never shrink.
 - **Energy 15/100** (calm to energetic: calm): standard easing [0.77, 0, 0.175, 1], duration multiplier 0.86, spring damping 1.0, heading weight 600, navigation: recessive.
-- **Roundness 100/100** (sharp to soft: soft): control radius full, icon corners rounded, caps round.
+- **Roundness 100/100** (sharp to soft: soft): control radius 10px, icon corners rounded, caps round.
 - **Depth 30/100** (flat to deep: flat): depth model: ring+faint-shadow.
 - **Colorfulness 36/100** (monochrome to vivid: leaning monochrome): scheme tonalSpot, accent chroma 68.5 (HCT), 1 accent(s), surfaces: neutral+one-accent.
 - **Warmth 25/100** (cool/formal to warm/friendly: cool/formal): neutral tint chroma 0.027 at hue 264, borders: strong-rules, title-case, contractions none.
@@ -78,7 +78,7 @@ Designers: style brief, mood in words · Code: `taste.brief, taste.never`
 |---|---|---|
 | In your words | Not given yet. Describe the look as a picture, not adjectives (for example, "a quiet library at night"). | not asked yet |
 | Color | One accent color: your brand color `#2f6bef` (exactly) marks buttons, links and focus. Everything else stays neutral. Keep the accent to small areas, about 15% of a screen at most (a rule of thumb, DC-L15-03). | brand color; colorfulness 36/100 |
-| Shape | Buttons and fields have fully round corners; cards have 28px corners. Cards get a faint outline and a very soft shadow. | roundness 100/100, depth 30/100 |
+| Shape | Buttons and fields have 10px corners; cards have 16px corners. Cards get a faint outline and a very soft shadow. | roundness 100/100, depth 30/100 |
 | Motion | Calm. Most movements take 200ms. They turn into fades when a person asks for less motion. | energy 15/100 |
 | Never | Nothing yet. Say what it should never look like, or rate real screens in the taste poll. | not asked yet |
 
@@ -129,59 +129,76 @@ Designers: primary or brand accent · Code: `color.bg.accent`
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `color.bg.accent.bold` | `#2f6bef` | `#2f6bef` | Solid accent fill. |
-| `color.bg.accent.bold-hover` | `#2559d6` | `#2559d6` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
-| `color.bg.accent.bold-pressed` | `#1f4bb8` | `#1f4bb8` | Pressed: at least 1.3:1 from the solid. |
-| `color.bg.accent.subtle` | `#e2ecff` | `#2b2b2b` | Selected rows, accent badges. |
-| `color.bg.accent.subtle-hover` | `#d5e4ff` | `#313131` | Hover on accent subtle fills. |
-| `color.bg.accent.subtle-pressed` | `#c8dbff` | `#383838` | Pressed accent subtle fills. |
-| `color.bg.action.primary` | `#2f6bef` | `#2f6bef` | Primary action. One per view (DC-L15-03, L15 P08). |
-| `color.bg.action.primary-hover` | `#2559d6` | `#2559d6` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
-| `color.bg.action.primary-pressed` | `#1f4bb8` | `#1f4bb8` | Pressed: at least 1.3:1 from the solid. |
-| `color.bg.brand` | `#2f6bef` | `#2f6bef` | Brand fill for signature surfaces; carries text.on-brand (brandAnchor rule, DC-L01-09). |
-| `color.bg.danger.bold` | `#d93834` | `#ed6d62` | Danger solid fill. |
-| `color.bg.danger.bold-hover` | `#c72f2c` | `#fd7b6f` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
-| `color.bg.danger.bold-pressed` | `#bc2323` | `#ff8c80` | Pressed: at least 1.3:1 from the solid. |
-| `color.bg.danger.subtle` | `#ffe6e3` | `#49302d` | Danger banner and badge background. |
-| `color.bg.disabled` | `#e8ecf3` | `#242424` | Disabled control fill. |
-| `color.bg.field` | `#ffffff` | `#1f1f1f` | Text field fill: outlined fields sit on the raised surface (Q-form-01). |
-| `color.bg.info.bold` | `#007cb7` | `#009de6` | Info solid fill. |
-| `color.bg.info.bold-hover` | `#0070a6` | `#00abfb` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
-| `color.bg.info.bold-pressed` | `#006799` | `#3cb6ff` | Pressed: at least 1.3:1 from the solid. |
-| `color.bg.info.subtle` | `#d9efff` | `#173a50` | Info banner and badge background. |
-| `color.bg.inverse` | `#222428` | `#fefefe` | Tooltips and toasts: the inverted surface. |
-| `color.bg.neutral.subtle` | `#e8ecf3` | `#2a2a2a` | Secondary buttons, chips, hovered rows. |
-| `color.bg.neutral.subtle-hover` | `#dee3ec` | `#313131` | Hover: +1 step (DC-L01-17). |
-| `color.bg.neutral.subtle-pressed` | `#d5dbe6` | `#383838` | Pressed or selected: +2 steps (DC-L01-17). |
-| `color.bg.success.bold` | `#00883d` | `#07ab4f` | Success solid fill. |
-| `color.bg.success.bold-hover` | `#007b36` | `#29b95d` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
-| `color.bg.success.bold-pressed` | `#007132` | `#39c467` | Pressed: at least 1.3:1 from the solid. |
-| `color.bg.success.subtle` | `#d9f1dd` | `#263b2a` | Success banner and badge background. |
-| `color.bg.warning.bold` | `#efb239` | `#e6b55d` | Warning solid fill. |
-| `color.bg.warning.bold-hover` | `#dda331` | `#f7c56e` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
-| `color.bg.warning.bold-pressed` | `#d29921` | `#ffd388` | Pressed: at least 1.3:1 from the solid. |
-| `color.bg.warning.subtle` | `#f5ead9` | `#3e3526` | Warning banner and badge background. |
-| `color.border.accent` | `#5383e6` | `#4f6db0` | Selected card or accent outline. |
-| `color.border.danger` | `#d76258` | `#e07167` | Danger boundary, for example an invalid field (3:1). |
-| `color.border.default` | `#7f8796` | `#919191` | Outlines (strong rules). |
-| `color.border.focus` | `#2f6bef` | `#a9c3ff` | Focus ring (3:1 against every surface, DC-L04-09). |
-| `color.border.info` | `#008ed1` | `#009ae1` | Info boundary, for example an invalid field (3:1). |
-| `color.border.input` | `#7f8796` | `#919191` | Text field and select borders (3:1, DC-L01-16). |
-| `color.border.separator` | `#d5dbe6` | `#2a2a2a` | Hairlines between table rows and list items, lighter than border.subtle; decorative, so never the only cue (DC-L23-05). |
-| `color.border.strong` | `#7f8796` | `#919191` | Boundaries that are the only cue: inputs, checkboxes, switches (3:1, WCAG 1.4.11). |
-| `color.border.subtle` | `#c2cad8` | `#2e2e2e` | Dividers (strong rules: Warmth 0-33, S-L06-067 inverse). |
-| `color.border.success` | `#089a47` | `#32a657` | Success boundary, for example an invalid field (3:1). |
-| `color.border.warning` | `#aa7f2c` | `#b48b40` | Warning boundary, for example an invalid field (3:1). |
-| `color.icon.accent` | `#1f4fbb` | `#a9c3ff` | Selected and interactive icons. |
-| `color.icon.default` | `#505765` | `#bdbdbd` | Icons beside text; same color as secondary text (DC-L05-08). |
-| `color.icon.on-accent` | `#ffffff` | `#ffffff` | Icons on solid accent fills. |
-| `color.icon.subtle` | `#5c6474` | `#a8a8a8` | Decorative icons. |
+| `color.bg.accent.bold` | `#2f6bef` | `#ff8a3d` | Solid accent fill. |
+| `color.bg.accent.bold-hover` | `#2559d6` | `#ffa466` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
+| `color.bg.accent.bold-pressed` | `#1f4bb8` | `#e66f22` | Pressed: at least 1.3:1 from the solid. |
+| `color.bg.accent.subtle` | `#e2ecff` | `#3a241a` | Selected rows, accent badges. |
+| `color.bg.accent.subtle-hover` | `#d5e4ff` | `#482b1c` | Hover on accent subtle fills. |
+| `color.bg.accent.subtle-pressed` | `#c8dbff` | `#56321f` | Pressed accent subtle fills. |
+| `color.bg.action.primary` | `#2f6bef` | `#ff8a3d` | Primary action. One per view (DC-L15-03, L15 P08). |
+| `color.bg.action.primary-hover` | `#2559d6` | `#ffa466` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
+| `color.bg.action.primary-pressed` | `#1f4bb8` | `#e66f22` | Pressed: at least 1.3:1 from the solid. |
+| `color.bg.brand` | `#2f6bef` | `#ff8a3d` | Brand fill for signature surfaces; carries text.on-brand (brandAnchor rule, DC-L01-09). |
+| `color.bg.danger.bold` | `#d93834` | `#ff6464` | Danger solid fill. |
+| `color.bg.danger.bold-hover` | `#c72f2c` | `#ff7a7a` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
+| `color.bg.danger.bold-pressed` | `#bc2323` | `#e85454` | Pressed: at least 1.3:1 from the solid. |
+| `color.bg.danger.subtle` | `#ffe6e3` | `#3a1c1e` | Danger banner and badge background. |
+| `color.bg.disabled` | `#e8ecf3` | `#1c181b` | Disabled control fill. |
+| `color.bg.field` | `#ffffff` | `#221e21` | Text field fill: outlined fields sit on the raised surface (Q-form-01). |
+| `color.bg.info.bold` | `#007cb7` | `#6aa8ff` | Info solid fill. |
+| `color.bg.info.bold-hover` | `#0070a6` | `#80b6ff` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
+| `color.bg.info.bold-pressed` | `#006799` | `#5594ea` | Pressed: at least 1.3:1 from the solid. |
+| `color.bg.info.subtle` | `#d9efff` | `#1d2638` | Info banner and badge background. |
+| `color.bg.inverse` | `#222428` | `#f6f1ec` | Tooltips and toasts: the inverted surface. |
+| `color.bg.item-alt` | `#ffffff @0.018` | `#ffffff` | Added by a person (engine.py set). |
+| `color.bg.item-hover` | `#ffffff @0.045` | `#ffffff` | Added by a person (engine.py set). |
+| `color.bg.neutral.subtle` | `#e8ecf3` | `#221e21` | Secondary buttons, chips, hovered rows. |
+| `color.bg.neutral.subtle-hover` | `#dee3ec` | `#2e2a2d` | Hover: +1 step (DC-L01-17). |
+| `color.bg.neutral.subtle-pressed` | `#d5dbe6` | `#3a3639` | Pressed or selected: +2 steps (DC-L01-17). |
+| `color.bg.success.bold` | `#00883d` | `#3fd18b` | Success solid fill. |
+| `color.bg.success.bold-hover` | `#007b36` | `#52d898` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
+| `color.bg.success.bold-pressed` | `#007132` | `#33b878` | Pressed: at least 1.3:1 from the solid. |
+| `color.bg.success.subtle` | `#d9f1dd` | `#173327` | Success banner and badge background. |
+| `color.bg.warning.bold` | `#efb239` | `#ffb547` | Warning solid fill. |
+| `color.bg.warning.bold-hover` | `#dda331` | `#ffc066` | Hover: one step, at least 1.15:1 from the solid (DC-L01-17). |
+| `color.bg.warning.bold-pressed` | `#d29921` | `#eaa233` | Pressed: at least 1.3:1 from the solid. |
+| `color.bg.warning.subtle` | `#f5ead9` | `#3a2b18` | Warning banner and badge background. |
+| `color.border.accent` | `#5383e6` | `#894d28` | Selected card or accent outline. |
+| `color.border.danger` | `#d76258` | `#c85a5c` | Danger boundary, for example an invalid field (3:1). |
+| `color.border.default` | `#7f8796` | `#3c3739` | Outlines (strong rules). |
+| `color.border.focus` | `#2f6bef` | `#ff8a3d` | Focus ring (3:1 against every surface, DC-L04-09). |
+| `color.border.info` | `#008ed1` | `#3d5f8f` | Info boundary, for example an invalid field (3:1). |
+| `color.border.input` | `#7f8796` | `#777274` | Text field and select borders (3:1, DC-L01-16). |
+| `color.border.separator` | `#d5dbe6` | `#2c272a` | Hairlines between table rows and list items, lighter than border.subtle; decorative, so never the only cue (DC-L23-05). |
+| `color.border.strong` | `#7f8796` | `#777274` | Boundaries that are the only cue: inputs, checkboxes, switches (3:1, WCAG 1.4.11). |
+| `color.border.subtle` | `#c2cad8` | `#2c272a` | Dividers (strong rules: Warmth 0-33, S-L06-067 inverse). |
+| `color.border.success` | `#089a47` | `#2b7a55` | Success boundary, for example an invalid field (3:1). |
+| `color.border.warning` | `#aa7f2c` | `#8a6327` | Warning boundary, for example an invalid field (3:1). |
+| `color.icon.accent` | `#1f4fbb` | `#ff8a3d` | Selected and interactive icons. |
+| `color.icon.default` | `#505765` | `#b8b3b0` | Icons beside text; same color as secondary text (DC-L05-08). |
+| `color.icon.kind-archive` | `#c9954a` | `#c9954a` | Added by a person (engine.py set). |
+| `color.icon.kind-audio` | `#a66bff` | `#a66bff` | Added by a person (engine.py set). |
+| `color.icon.kind-code` | `#3fa7d6` | `#3fa7d6` | Added by a person (engine.py set). |
+| `color.icon.kind-doc` | `#4f8cff` | `#4f8cff` | Added by a person (engine.py set). |
+| `color.icon.kind-image` | `#3fbf7f` | `#3fbf7f` | Added by a person (engine.py set). |
+| `color.icon.kind-pdf` | `#ef4b3f` | `#ef4b3f` | Added by a person (engine.py set). |
+| `color.icon.kind-sheet` | `#2fa86a` | `#2fa86a` | Added by a person (engine.py set). |
+| `color.icon.kind-slides` | `#f08c2e` | `#f08c2e` | Added by a person (engine.py set). |
+| `color.icon.kind-text` | `#8a94a6` | `#8a94a6` | Added by a person (engine.py set). |
+| `color.icon.kind-video` | `#e0566c` | `#e0566c` | Added by a person (engine.py set). |
+| `color.icon.on-accent` | `#ffffff` | `#1d0e04` | Icons on solid accent fills. |
+| `color.icon.subtle` | `#5c6474` | `#8b8684` | Decorative icons. |
 | `color.overlay.scrim` | `#222428 @0.45` | `#000000` | Modal backdrop (DC-L04-18; Q-depth-06). |
-| `color.surface.backdrop` | `#eef2f8` | `#161616` | Added by a person (engine.py set). |
-| `color.surface.backdrop-warm` | `#eef2f8` | `#161616` | Added by a person (engine.py set). |
-| `color.surface.base` | `#fcfdff` | `#181818` | The page background. |
+| `color.surface.backdrop` | `#eef2f8` | `#0d0a0c` | Added by a person (engine.py set). |
+| `color.surface.backdrop-warm` | `#eef2f8` | `#0d0a0c` | Added by a person (engine.py set). |
+| `color.surface.base` | `#fcfdff` | `#141013` | The page background. |
+| `color.surface.doc-fold` | `#d5cfc9` | `#d5cfc9` | Added by a person (engine.py set). |
+| `color.surface.doc-page` | `#f3efeb` | `#f3efeb` | Added by a person (engine.py set). |
+| `color.surface.dock` | `#1e171c @0.5` | `#1e171c` | Added by a person (engine.py set). |
+| `color.surface.folder-back` | `#cf6b2c` | `#cf6b2c` | Added by a person (engine.py set). |
 | `color.surface.folder-blue` | `#7fa8f5` | `#6e93e6` | Added by a person (engine.py set). |
 | `color.surface.folder-blue-deep` | `#3e73e8` | `#3b6ad6` | Added by a person (engine.py set). |
+| `color.surface.folder-front` | `#ff9c4f` | `#ff9c4f` | Added by a person (engine.py set). |
 | `color.surface.folder-lilac` | `#b09bf2` | `#937cdb` | Added by a person (engine.py set). |
 | `color.surface.folder-lilac-deep` | `#7a5be0` | `#6b50c8` | Added by a person (engine.py set). |
 | `color.surface.folder-mint` | `#7ed3a8` | `#5cb98c` | Added by a person (engine.py set). |
@@ -190,28 +207,49 @@ Designers: primary or brand accent · Code: `color.bg.accent`
 | `color.surface.folder-peach-deep` | `#e0694f` | `#c45c45` | Added by a person (engine.py set). |
 | `color.surface.folder-sand` | `#f5c877` | `#ddae5c` | Added by a person (engine.py set). |
 | `color.surface.folder-sand-deep` | `#e39a2e` | `#c98827` | Added by a person (engine.py set). |
-| `color.surface.nav` | `#f1f4fa` | `#141414` | Recessive navigation, dimmer than content (Linear 2026, S-L06-067). |
-| `color.surface.overlay` | `#ffffff` | `#242424` | Menus, popovers, dialogs; always with elevation.floating or elevation.overlay. |
-| `color.surface.raised` | `#ffffff` | `#212121` | Cards and panels on the page. |
-| `color.surface.sunken` | `#f1f4fa` | `#141414` | Wells, code blocks, page gutters. |
-| `color.text.accent` | `#1f4fbb` | `#a9c3ff` | Accent text and selected labels. |
-| `color.text.danger` | `#a82321` | `#ffa89e` | Danger text and icons; pair with an icon or label (DC-L01-15). |
-| `color.text.disabled` | `#7f8796` | `#919191` | Disabled labels; exempt from contrast minimums (WCAG 1.4.3 exception). |
-| `color.text.info` | `#005c8a` | `#73c6ff` | Info text and icons; pair with an icon or label (DC-L01-15). |
-| `color.text.inverse` | `#ffffff` | `#141414` | Text on color.bg.inverse (tooltips, toasts). |
-| `color.text.link` | `#1f4fbb` | `#a9c3ff` | Links. Underline them in running text so color is not the only cue. |
-| `color.text.on-accent` | `#ffffff` | `#ffffff` | Text and icons on color.bg.accent.bold* (auto-picked light or dark, S-L06-094). |
-| `color.text.on-action` | `#ffffff` | `#ffffff` | Text on the primary action fill. |
-| `color.text.on-brand` | `#ffffff` | `#ffffff` | Text on color.bg.brand. |
-| `color.text.on-danger` | `#ffffff` | `#141414` | Text on bg.danger.bold. |
-| `color.text.on-info` | `#ffffff` | `#141414` | Text on bg.info.bold. |
-| `color.text.on-success` | `#ffffff` | `#141414` | Text on bg.success.bold. |
-| `color.text.on-warning` | `#222428` | `#141414` | Text on bg.warning.bold. |
-| `color.text.primary` | `#222428` | `#fefefe` | Body copy, headings, labels (guaranteed >= 7:1 on steps 1-5). |
-| `color.text.secondary` | `#505765` | `#bdbdbd` | Supporting text (guaranteed >= the text minimum on surfaces and neutral fills 1-4). |
-| `color.text.success` | `#00652c` | `#5cd57d` | Success text and icons; pair with an icon or label (DC-L01-15). |
-| `color.text.tertiary` | `#505765` | `#bdbdbd` | Captions and placeholders: the same grey as secondary, so text keeps three greys (primary, secondary, disabled; owner, 2026-11-05). |
-| `color.text.warning` | `#845d00` | `#fecf7f` | Warning text and icons; pair with an icon or label (DC-L01-15). |
+| `color.surface.glass` | `#161114 @0.64` | `#161114` | Added by a person (engine.py set). |
+| `color.surface.glass-fallback` | `#1a1518` | `#1a1518` | Added by a person (engine.py set). |
+| `color.surface.glass-hover` | `#221b1f @0.72` | `#221b1f` | Added by a person (engine.py set). |
+| `color.surface.glass-line` | `#ffffff @0.09` | `#ffffff` | Added by a person (engine.py set). |
+| `color.surface.glass-line-strong` | `#ffffff @0.16` | `#ffffff` | Added by a person (engine.py set). |
+| `color.surface.glass-strong` | `#161115 @0.78` | `#161115` | Added by a person (engine.py set). |
+| `color.surface.nav` | `#f1f4fa` | `#181416` | Recessive navigation, dimmer than content (Linear 2026, S-L06-067). |
+| `color.surface.overlay` | `#ffffff` | `#241e22` | Menus, popovers, dialogs; always with elevation.floating or elevation.overlay. |
+| `color.surface.raised` | `#ffffff` | `#1c181b` | Cards and panels on the page. |
+| `color.surface.sunken` | `#f1f4fa` | `#0f0c0e` | Wells, code blocks, page gutters. |
+| `color.surface.tone-files` | `#ff9a4d` | `#ff9a4d` | Added by a person (engine.py set). |
+| `color.surface.tone-files-deep` | `#f0762b` | `#f0762b` | Added by a person (engine.py set). |
+| `color.surface.tone-glass` | `#ffffff @0.14` | `#ffffff` | Added by a person (engine.py set). |
+| `color.surface.tone-home` | `#6a9dff` | `#6a9dff` | Added by a person (engine.py set). |
+| `color.surface.tone-home-deep` | `#4472e3` | `#4472e3` | Added by a person (engine.py set). |
+| `color.surface.tone-icon` | `#ffffff` | `#ffffff` | Added by a person (engine.py set). |
+| `color.surface.tone-media` | `#ff8fb8` | `#ff8fb8` | Added by a person (engine.py set). |
+| `color.surface.tone-media-deep` | `#9b5cff` | `#9b5cff` | Added by a person (engine.py set). |
+| `color.surface.tone-photos` | `#d57ae6` | `#d57ae6` | Added by a person (engine.py set). |
+| `color.surface.tone-photos-deep` | `#ad4fc6` | `#ad4fc6` | Added by a person (engine.py set). |
+| `color.surface.tone-settings` | `#9ea2ac` | `#9ea2ac` | Added by a person (engine.py set). |
+| `color.surface.tone-settings-deep` | `#6a6e79` | `#6a6e79` | Added by a person (engine.py set). |
+| `color.surface.tone-usage` | `#3ccf96` | `#3ccf96` | Added by a person (engine.py set). |
+| `color.surface.tone-usage-deep` | `#1ba574` | `#1ba574` | Added by a person (engine.py set). |
+| `color.surface.window-dim` | `#000000 @0.18` | `#000000` | Added by a person (engine.py set). |
+| `color.text.accent` | `#1f4fbb` | `#ff9a55` | Accent text and selected labels. |
+| `color.text.danger` | `#a82321` | `#ff8a8a` | Danger text and icons; pair with an icon or label (DC-L01-15). |
+| `color.text.disabled` | `#7f8796` | `#6b6765` | Disabled labels; exempt from contrast minimums (WCAG 1.4.3 exception). |
+| `color.text.info` | `#005c8a` | `#6aa8ff` | Info text and icons; pair with an icon or label (DC-L01-15). |
+| `color.text.inverse` | `#ffffff` | `#141013` | Text on color.bg.inverse (tooltips, toasts). |
+| `color.text.link` | `#1f4fbb` | `#ffb35c` | Links. Underline them in running text so color is not the only cue. |
+| `color.text.on-accent` | `#ffffff` | `#1d0e04` | Text and icons on color.bg.accent.bold* (auto-picked light or dark, S-L06-094). |
+| `color.text.on-action` | `#ffffff` | `#1d0e04` | Text on the primary action fill. |
+| `color.text.on-brand` | `#ffffff` | `#1d0e04` | Text on color.bg.brand. |
+| `color.text.on-danger` | `#ffffff` | `#2a0505` | Text on bg.danger.bold. |
+| `color.text.on-info` | `#ffffff` | `#04142a` | Text on bg.info.bold. |
+| `color.text.on-success` | `#ffffff` | `#06210f` | Text on bg.success.bold. |
+| `color.text.on-warning` | `#222428` | `#2a1a02` | Text on bg.warning.bold. |
+| `color.text.primary` | `#222428` | `#f6f1ec` | Body copy, headings, labels (guaranteed >= 7:1 on steps 1-5). |
+| `color.text.secondary` | `#505765` | `#b8b3b0` | Supporting text (guaranteed >= the text minimum on surfaces and neutral fills 1-4). |
+| `color.text.success` | `#00652c` | `#3fd18b` | Success text and icons; pair with an icon or label (DC-L01-15). |
+| `color.text.tertiary` | `#505765` | `#8b8684` | Captions and placeholders: the same grey as secondary, so text keeps three greys (primary, secondary, disabled; owner, 2026-11-05). |
+| `color.text.warning` | `#845d00` | `#ffb547` | Warning text and icons; pair with an icon or label (DC-L01-15). |
 
 **Use / avoid.**
 - Use one solid accent fill per view for the primary action; spend chroma on small, meaningful elements.
@@ -237,8 +275,8 @@ Designers: type scale: base size and ratio · Code: `font.size.14`
 
 **Intent.** Body text is 14px; sizes follow `round(14 x 1.2^n)` for n from -2 to 5, reaching about 2.5x body (marketing surfaces in scope). Sizes: 12, 14, 17, 20, 29, 35px.
 
-- Text face: Host Grotesk, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif. Licence status (hook H-type): **pending**.
-- Licence by platform: text: Host Grotesk: licensed for apps; not recorded for web, self-hosting.
+- Text face: system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif. Licence status (hook H-type): **pending**. A system font needs no licence; it must not be embedded in apps.
+- Licence by platform: text: system (open licence or system font: web, apps and self-hosting).
 - Compose uses sp, which follows the Android font scale.
 - Weights: body 400, label 400, heading 600 (two or three distinct weights per view).
 - Emphasized variants: off (they turn on at Expression 67 and up, DC-L02-11).
@@ -252,24 +290,24 @@ Designers: type scale: base size and ratio · Code: `font.size.14`
 
 | Style | Size/line (px) | Weight | Tracking | Use |
 |---|---|---|---|---|
-| `text.body.lg` | 17/24 | 300 | 0em | Long-form reading, onboarding copy. |
-| `text.body.md` | 14/20 | 300 | 0em | Default UI text: forms, tables, descriptions. |
-| `text.body.sm` | 12/16 | 300 | 0.02em | Helper text, timestamps, captions. |
-| `text.code.md` | 14/20 | 300 | 0em | Code blocks, token names. |
-| `text.code.sm` | 12/16 | 300 | 0.02em | Inline values, dense code rows. |
+| `text.body.lg` | 15/24 | 400 | 0em | Long-form reading, onboarding copy. |
+| `text.body.md` | 14/20 | 400 | 0em | Default UI text: forms, tables, descriptions. |
+| `text.body.sm` | 13/16 | 400 | 0.02em | Helper text, timestamps, captions. |
+| `text.code.md` | 14/20 | 400 | 0em | Code blocks, token names. |
+| `text.code.sm` | 10/16 | 600 | 0.02em | Inline values, dense code rows. |
 | `text.display.lg` | 96/108 | 600 | -0.02em | The hero line: one per page, at most two lines. |
-| `text.display.md` | 48/52 | 600 | -0.02em | Section titles on marketing pages; one per section. |
-| `text.headline.md` | 35/44 | 600 | -0.01em | Page and section titles. |
-| `text.headline.sm` | 29/36 | 600 | 0em | Page and section titles. |
-| `text.label.cta` | 17/24 | 300 | 0em | Call-to-action buttons: sentence case, one filled per view. |
-| `text.label.lg` | 14/20 | 300 | 0em | Button and control labels. |
-| `text.label.md` | 12/16 | 300 | 0.02em | Small control labels, badges, dense tabs. |
-| `text.label.sm` | 12/16 | 300 | 0.06em caps | Overlines in capitals with wide tracking (DC-L02-18). |
+| `text.display.md` | 54/52 | 400 | -0.02em | Section titles on marketing pages; one per section. |
+| `text.headline.md` | 33/44 | 400 | -0.01em | Page and section titles. |
+| `text.headline.sm` | 27/36 | 600 | 0em | Page and section titles. |
+| `text.label.cta` | 14/24 | 600 | 0em | Call-to-action buttons: sentence case, one filled per view. |
+| `text.label.lg` | 14/20 | 500 | 0em | Button and control labels. |
+| `text.label.md` | 13/16 | 500 | 0.02em | Small control labels, badges, dense tabs. |
+| `text.label.sm` | 12/16 | 400 | 0.06em caps | Overlines in capitals with wide tracking (DC-L02-18). |
 | `text.numeric.lg` | 20/28 | 600 | 0em | Key numbers: balances, KPIs. |
-| `text.numeric.md` | 14/20 | 300 | 0em | Amounts and table figures: tabular digits line up in columns; right-align numeric columns. |
-| `text.title.lg` | 20/28 | 600 | 0em | Card, panel and group titles. |
-| `text.title.md` | 17/24 | 600 | 0em | Card, panel and group titles. |
-| `text.title.sm` | 14/20 | 600 | 0em | Table headers, field-group titles. |
+| `text.numeric.md` | 14/20 | 400 | 0em | Amounts and table figures: tabular digits line up in columns; right-align numeric columns. |
+| `text.title.lg` | 21/28 | 600 | 0em | Card, panel and group titles. |
+| `text.title.md` | 18/24 | 600 | 0em | Card, panel and group titles. |
+| `text.title.sm` | 15/20 | 600 | 0em | Table headers, field-group titles. |
 
 **Use / avoid.**
 - Use at most three sizes and two weights in one view; let color and weight carry hierarchy before size.
@@ -277,7 +315,7 @@ Designers: type scale: base size and ratio · Code: `font.size.14`
 
 **Tailwind classes:** `text-body-md`, `text-label-lg`, `text-title-md`, `text-headline-md`.
 
-Decisions: D-0191 (raw.textFace).
+Decisions: D-0363 (raw.textFace).
 
 </details>
 
@@ -340,25 +378,25 @@ Decisions: none recorded yet; values are defaults from references/levers.json.
 
 ## Shapes
 
-> Zoom: sketch (0 of 3), 1 decision in this area. To zoom in, answer Q-shape-01.
+> Zoom: sketch (0 of 3), 7 decisions in this area. To zoom in, answer Q-shape-01.
 <!-- od:zoom area=shape level=0 -->
 
-**Buttons and fields have fully round corners; cards have 28px corners.**
+**Buttons and fields have 10px corners; cards have 16px corners.**
 Designers: corner radius, sharp to pill · Code: `radius.control, CSS border-radius`
 
 <details><summary>More</summary>
 
-**Intent.** Roundness 100/100 gives controls a **full** radius; details 4px, containers 28px, overlays 32px, people full. Controls under 32px tall use `radius.control-sm` (full).
-Buttons are **pill**; square and pill corners are a choice (Q-shape-01), never a default.
+**Intent.** Roundness 100/100 gives controls a **10** radius; details 4px, containers 16px, overlays 24px, people full. Controls under 32px tall use `radius.control-sm` (8).
+Buttons are **rounded** (your choice).
 
 - One corner per kind of thing: `radius.control` for buttons and CTAs, inputs, selects, chips, toggles, tabs, carousel arrows; `radius.container` for cards, panels, photos and media; `radius.overlay` for dialogs, sheets, popovers; `radius.detail` for checkboxes, tags, small badges; `radius.person` for avatars, dots and status pips only.
-- Nested radius: inner = max(outer - padding, smallest step). Here it is 12px inside a container with `space.inset.lg` padding. Equal radii on nested shapes look uneven (DC-L04-05).
-- Focus ring: 2px, 2px offset, radius = control radius + offset (full).
+- Nested radius: inner = max(outer - padding, smallest step). Here it is 2px inside a container with `space.inset.lg` padding. Equal radii on nested shapes look uneven (DC-L04-05).
+- Focus ring: 2px, 2px offset, radius = control radius + offset (12).
 - Icons: rounded corners, round caps.
 - Corners (Q-shape-04, DC-L04-04): the radii are the same everywhere; iOS draws them continuous (`DS.Radius.shape(...)`, `.continuous`), Android circular (`RoundedCornerShape`), the web and Figma circular.
 - Signature shapes: none generated; a brand shape library is a designer asset (hook H-motif).
 
-Decisions: D-0020 (dials.roundness).
+Decisions: D-0020 (dials.roundness), D-0339 (overrides.radius.control), D-0340 (overrides.radius.container), D-0341 (overrides.radius.overlay), D-0342 (overrides.radius.nested), D-0343 (overrides.radius.control-sm), D-0344 (overrides.radius.focus).
 
 </details>
 
@@ -372,7 +410,7 @@ Designers: core set of about 25 components · Code: `button.* (proposed), APG pa
 
 <details><summary>More</summary>
 
-**Intent.** v1 components use the semantic tokens only. Base: not chosen yet (Q-comp-01). Buttons are 40px tall (comfortable), full radius, `text.label.lg`; one primary action per view. Calls to action on marketing pages: `size.control.cta` (48px), `text.label.cta` in sentence case, one filled per view; the others outline or text.
+**Intent.** v1 components use the semantic tokens only. Base: not chosen yet (Q-comp-01). Buttons are 40px tall (comfortable), 10 radius, `text.label.lg`; one primary action per view. Calls to action on marketing pages: `size.control.cta` (48px), `text.label.cta` in sentence case, one filled per view; the others outline or text.
 
 | Component | Status |
 |---|---|
@@ -473,7 +511,7 @@ Designers: guardrails and design linting · Code: `engine.py validate, engine.py
 - Don't use motion as the only signal, or flash more than three times a second.
 - Don't copy another brand's identity from a reference (colors, typeface, logo, imagery, copy).
 
-**Current validation findings:** warn: 16 text styles; 12 to 15 is the usual range
+**Current validation findings:** warn: in dark mode, danger bold pressed background (#e85454) is only 1.25:1 from danger bold background (#ff6464); people may not see the pressed state. 1.3:1 or more is needed, warn: in dark mode, info bold pressed background (#5594ea) is only 1.27:1 from info bold background (#6aa8ff); people may not see the pressed state. 1.3:1 or more is needed, warn: in dark mode, success bold hover background (#52d898) is only 1.09:1 from success bold background (#3fd18b); people may not see the hover state. 1.15:1 or more is needed, warn: in dark mode, success bold pressed background (#33b878) is only 1.29:1 from success bold background (#3fd18b); people may not see the pressed state. 1.3:1 or more is needed, warn: in dark mode, warning bold hover background (#ffc066) is only 1.09:1 from warning bold background (#ffb547); people may not see the hover state. 1.15:1 or more is needed, warn: in dark mode, warning bold pressed background (#eaa233) is only 1.23:1 from warning bold background (#ffb547); people may not see the pressed state. 1.3:1 or more is needed, warn: 17 text sizes; 8 to 10 is the usual range, warn: the smallest text size, 10px, is under 11px, warn: 16 text styles; 12 to 15 is the usual range
 
 **Waivers:** od-ignore: owner's typography rule, the export drops it: approved by the owner: "Headings: Host Grotesk, weight 600, letter-spacing -0.02em. Body text: Host Grotesk, weight 400, 17px, line-height 1.5"
 
@@ -492,11 +530,15 @@ House standards v4: 314 rules followed in this project.
 - Never use transition: all (STD-performance-properties-06).
 - Never disable pinch zoom (STD-accessibility-motion-27).
 
+**Where another rule wins in this project**
+- Never enter from scale(0) (STD-enter-exit-origin-01). The person took `motion.scale.enter` back (D-0442): "Owner: 'When I meant exact layout I meant exact. Just copy it' and 'Also the animations' (Space's window opens from 0.975)"; it is `0.975`.
+- Dropdowns and popovers: scale 0.95, 200ms (STD-enter-exit-origin-08). The person took `motion.scale.enter` back (D-0442): "Owner: 'When I meant exact layout I meant exact. Just copy it' and 'Also the animations' (Space's window opens from 0.975)"; it is `0.975`.
+
 <details><summary>Every theme (250 rules)</summary>
 
 - **When to animate** (15 rules, 13 must): Decide whether to animate first; Name a valid purpose for every animation; Scale motion down as frequency rises; No motion on 100+ times-a-day actions; Never animate keyboard-initiated actions; Remove or shrink motion seen tens-of-times daily; Spend delight only on rare moments; Explanatory motion only in marketing, onboarding; and 5 more must rules. Locks `motion.duration.instant` 0ms.
 - **Easing and duration** (12 rules, 10 must): Pick easing by the motion's job; Strong custom curves, not built-in keywords; Never use ease-in on UI; UI motion under 300ms unless justified; Duration budget for each element; Nothing over 1s unless illustrative; Duration grows with size and distance; Slow deliberate phase, snappy response; and 2 more must rules. Locks `motion.easing.linear` [0, 0, 1, 1], `motion.easing.hover` [0.25, 0.1, 0.25, 1], `motion.easing.enter` [0.23, 1, 0.32, 1], `motion.easing.exit` [0.23, 1, 0.32, 1], `motion.easing.standard` [0.77, 0, 0.175, 1], `motion.duration.micro` 100ms, `motion.duration.short` 150ms, `motion.duration.medium` 200ms, `motion.duration.long` 250ms.
-- **Enter, exit and origin** (31 rules, 18 must): Never enter from scale(0); No opacity-only fade entrances; Scale popovers from their trigger; Keep modals scaling from center; Exit the way it entered; Dropdowns and popovers: scale 0.95, 200ms; Tooltips: scale 0.97, 125ms; Delay only the first tooltip; and 10 more must rules. Locks `motion.scale.enter` 0.95, `motion.duration.medium` 200ms (STD-easing-duration-07 wins), `motion.duration.tooltip` 125ms, `motion.scale.enter-tooltip` 0.97, `motion.duration.instant` 0ms (STD-when-to-animate-05 wins), `motion.duration.modal` 250ms, `motion.scale.enter-modal` 0.96, `motion.duration.stagger` 50ms, `motion.duration.reveal` 600ms, `motion.blur.crossfade` 2px, `motion.easing.drawer` [0.32, 0.72, 0, 1], `motion.duration.drawer` 500ms.
+- **Enter, exit and origin** (31 rules, 18 must): Never enter from scale(0); No opacity-only fade entrances; Scale popovers from their trigger; Keep modals scaling from center; Exit the way it entered; Dropdowns and popovers: scale 0.95, 200ms; Tooltips: scale 0.97, 125ms; Delay only the first tooltip; and 10 more must rules. Locks `motion.duration.medium` 200ms (STD-easing-duration-07 wins), `motion.duration.tooltip` 125ms, `motion.scale.enter-tooltip` 0.97, `motion.duration.instant` 0ms (STD-when-to-animate-05 wins), `motion.duration.modal` 250ms, `motion.scale.enter-modal` 0.96, `motion.duration.stagger` 50ms, `motion.duration.reveal` 600ms, `motion.blur.crossfade` 2px, `motion.easing.drawer` [0.32, 0.72, 0, 1], `motion.duration.drawer` 500ms.
 - **Springs and gestures** (32 rules, 21 must): Springs for anything a finger drives; Default springs are critically damped; Bounce only after a momentum gesture; Keep bounce subtle, 0.1 to 0.3; Sheet and drawer spring values; Every animation can be grabbed mid-flight; Never block input during transitions; Start from the on-screen value; and 13 more must rules. Locks `motion.spring.spatial.dampingRatio` 1.0, `motion.spring.spatial.stiffness` 246.7, `motion.spring.momentum` a composite value (see standards.md), `motion.spring.sheet` a composite value (see standards.md), `motion.spring.rotation` a composite value (see standards.md), `motion.gesture.deceleration-rate` 0.998, `motion.gesture.dismiss-velocity` 0.11, `motion.gesture.rubberband-constant` 0.55, `motion.gesture.direction-threshold` 10px.
 - **Performance and properties** (17 rules, 11 must): Animate only transform and opacity; Only clip-path, accordion height, childless width; Never use transition: all; Motion: animate the full transform string; Keep per-frame values out of React state; Set drag transforms on the moving element; Pick the cheapest animation tool; Treat dropped frames as a regression; and 3 more must rules.
 - **Accessibility in motion** (18 rules, 11 must): Ship reduced motion with the animation; Reduced motion is gentler, never zero; Check reduced motion by toggling it; Reduced transparency makes surfaces solid; Increased contrast gets solid, bordered surfaces; Scale layout with the user's text size; Gate hover motion to fine pointers; Build overlays on accessible primitives; and 3 more must rules. Locks `raw.reducedMotion` "replace", `motion.duration.reduced-fade` 200ms, `reduced:motion.transition.enter` a composite value (see standards.md), `reduced:motion.transition.exit` a composite value (see standards.md), `reduced:motion.transition.expand` a composite value (see standards.md).
@@ -509,9 +551,42 @@ House standards v4: 314 rules followed in this project.
 
 Every rule, with its values, reasons and sources: `opendesigner/standards.md` (it also has the 64 rules this file leaves out). Read the themes you touch before you build.
 
+## Removed on Purpose
+
+**19 things were removed on purpose. Don't bring them back.**
+
+| Id | Removed | Instead | Why | Since | Checked by |
+|---|---|---|---|---|---|
+| R-01 | The app sidebar and tablet rail (D-035), and the phone floating footer (D-034) | Space's dock of app icons; each section opens as a window over Home | Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation | 2026-12-15 | by hand, on each screen |
+| R-02 | The blue storage card and Home's Recent, Starred and Offline tabs | Glass widgets on Home; Recent, Starred and Offline in Drive's sidebar | Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation | 2026-12-15 | by hand, on each screen |
+| R-03 | Drive's detail column beside the file list (D-022) | Get info in the item menu opens the details dialog, as in Space's Files | When I meant exact layout I meant exact. Just copy it, The file manager Ui | 2026-12-15 | by hand, on each screen |
+| R-04 | The Transfers card on Home while nothing is moving ("All done") | The card appears only while files are moving | Hide transfers all done card. | 2026-12-15 | by hand, on each screen |
+| R-05 | The big New folder tile in Home's folder shortcuts | A small round + after the last folder, shortcuts centred | Move the homescreen shortcuts to centre align and a small + icon on the next to it to add a folder inside of consuming this much space. | 2026-12-15 | by hand, on each screen |
+| R-06 | The separate player window on desktop, and its white title bar | The player fills the main window; the Mac title bar is transparent over the app | Don't play the movie as a seperate window. Play the movie in the medica page itself. Why the header bar is white? Blend it with the app color itself no need for extra header bar | 2026-12-15 | by hand, on each screen |
+| R-07 | Settings as one long scroll of cards | Categories on the left, one page at a time, rows in rounded groups | The settings page is a one large scroll as of now instead of adding proper setting. | 2026-12-15 | by hand, on each screen |
+| R-08 | The small app mark beside the Mac traffic lights | The full icon with its name under it in Home's top-left corner | Not app icon like this. Show it as a proper icon with name under it like every app shows. | 2026-12-15 | by hand, on each screen |
+| R-09 | Settings rows Encrypted v1 files and Rename [TD] channels | Import keeps Saved Messages and Import folders only | Remove Encrypted V1 Files and Rename TD to TG from settings. | 2026-12-15 | by hand, on each screen |
+| R-10 | The blurred still behind Continue watching | A sharp still edge to edge with fades, a round Resume button and progress on the bottom edge | Redesign the Continue watching card like a continue watching widget, take references. | 2026-12-15 | by hand, on each screen |
+| R-11 | The Teragram icon with its name in Home's top-left corner (D-049) | Nothing in that corner; About stays in Settings, the Dock and window keep the app icon | Remove app icon from the top left | 2026-12-15 | by hand, on each screen |
+| R-12 | Home's Now playing card: the "Continue watching" label and the time left under the title | The title (and S1 E3 for an episode); progress along the bottom edge | In the Now playing card remove the continue playing word, people eventually understands it. Remove the time code under that only keep the progressbar. | 2026-12-16 | by hand, on each screen |
+| R-13 | Home's Photos card: the separate "Photos" label over the count, and when the shown photo was added | One title: "325 Photos" | In the photos card instead of Photos then number of photos use a single title with "325 Photos". Remove the time under that | 2026-12-16 | by hand, on each screen |
+| R-14 | Home's separate Transfers card | The Telegram card shows moving files and their meter while anything moves, then Saved | Keep 4 card layouts as before. Merge the telegram and transfer card. | 2026-12-16 | by hand, on each screen |
+| R-15 | Home cards: the label row (icon + Storage / Telegram) and the second line (file and folder counts, 'Every change is in Telegram', the moving file's name) | one big title with one small word after it; a large coloured ring carries the rest | Instead of so many texts bigger texts sizes keep necessary stuffs, keep it low. Try to implement with colors of graphics or something rather than long paragraphs | 2026-12-16 | by hand, on each screen |
+| R-16 | Home picture cards: the round icon badge top left and the frosted Resume / See all pills | a solid round play button on Now playing only; the whole card is the button | Instead of so many texts bigger texts sizes keep necessary stuffs, keep it low. Try to implement with colors of graphics or something rather than long paragraphs | 2026-12-16 | by hand, on each screen |
+| R-18 | Tinted glass and the dock-icon tile on the Home Storage and Telegram cards | Clear glass with a graphic of the data: the storage mosaic and the grid of days | This is actually looking shit. With a plain color. | 2026-12-16 | by hand, on each screen |
+| R-19 | Home Storage mosaic and Telegram grid of days | Storage rings around a total disc; Telegram stock-style card with a line of daily saves (D-059) | Owner: Design storage card like this (rings), Use the marked style widget for the Telegram card | 2026-12-16 | by hand, on each screen |
+| R-20 | Home Storage rings around a total disc and the stock-style Telegram card with a line of daily saves (D-059) | The original D-055 cards: glass lit in the section colour with a big corner ring (D-060) | Owner: Use the Storage and telegram card from the old one from the begining. I didn't like the changes | 2026-12-16 | by hand, on each screen |
+
+- Before you add a control, label, line, color treatment, flow or component, compare it with this table. A match means stop and ask the owner.
+- An audit, research note or reference product that shows a removed thing is out of date on that point: keep what replaced it.
+- No row takes away an accessibility floor, whatever it is called: focus rings, labels, alt text, reduced motion, contrast and target sizes stay.
+- Record a new removal the day it happens: `engine.py removed add "<what>" --why "<their words>" --instead "..." --pattern "<regex>"`.
+
+Brought back on purpose: R-17 The big corner rings on the Home Storage and Telegram cards (2026-12-16).
+
 ## Motion
 
-> Zoom: sketch (0 of 3), 0 decisions in this area. To zoom in, answer Q-motion-01.
+> Zoom: sketch (0 of 3), 6 decisions in this area. To zoom in, answer Q-motion-01.
 <!-- od:zoom area=motion level=0 -->
 
 **Most movements take 200ms.** They turn into fades when a person asks for less motion.
@@ -532,19 +607,24 @@ Designers: motion system: duration, easing, springs · Code: `motion.duration.*,
 | `motion.duration.medium-exit` | 160ms | derived: about 0.8 x medium |
 | `motion.duration.long-exit` | 200ms | derived: about 0.8 x long |
 | `motion.duration.drawer` | 500ms | set by house standard STD-enter-exit-origin-41 |
+| `motion.duration.layer` | 300ms | your value |
+| `motion.duration.menu` | 140ms | your value |
 | `motion.duration.modal` | 250ms | set by house standard STD-enter-exit-origin-11 |
 | `motion.duration.reduced-fade` | 200ms | set by house standard STD-accessibility-motion-02 |
 | `motion.duration.reveal` | 600ms | set by house standard STD-enter-exit-origin-26 |
+| `motion.duration.rise` | 450ms | your value |
+| `motion.duration.rise-step` | 40ms | your value |
 | `motion.duration.stagger` | 50ms | set by house standard STD-enter-exit-origin-13 |
 | `motion.duration.toast` | 400ms | set by house standard STD-components-toasts-drawers-07 |
 | `motion.duration.tooltip` | 125ms | set by house standard STD-enter-exit-origin-09 |
+| `motion.duration.window` | 450ms | your value |
 
 - Exits are derived, not set on their own: each is about 20% shorter than the entrance in force (medium-exit 160ms from medium 200ms, long-exit 200ms from long 250ms; STD-easing-duration-11). Change an entrance and its exit follows. Linear easing only for spinners and progress.
 - Reduced motion (`prefers-reduced-motion` or `data-motion="reduced"`): travel becomes opacity, feedback stays, `motion.transition.move` is 0ms.
 - Springs are stored as damping and stiffness in `$extensions.opendesigner.spring` because DTCG 2025.10 has no spring type.
 - Haptics: light intensity where the platform has them; sound: hook H-sound is pending.
 
-Decisions: D-0007 (34 values, standards).
+Decisions: D-0007 (33 values, standards), D-0437 (overrides.motion.duration.window), D-0438 (overrides.motion.duration.layer), D-0439 (overrides.motion.duration.menu), D-0440 (overrides.motion.duration.rise), D-0441 (overrides.motion.duration.rise-step), D-0442 (overrides.motion.scale.enter).
 
 </details>
 
@@ -680,7 +760,7 @@ Designers: target platforms · Code: `raw.platforms; size.target.min`
 
 - Navigation, back, sheets and pickers stay native on every platform (DC-L10-02).
 - Code files in `opendesigner/build/`: css, tailwind, compose (each uses the same token names, and Figma code syntax matches them). Not written for these platforms: swift (`engine.py export --format <name>` writes one).
-- Fonts by platform: text: Host Grotesk: licensed for apps; not recorded for web, self-hosting.
+- Fonts by platform: text: system (open licence or system font: web, apps and self-hosting).
 
 Decisions: D-0011 (answers.Q-plat-01).
 
@@ -688,7 +768,7 @@ Decisions: D-0011 (answers.Q-plat-01).
 
 ## Decisions
 
-**201 decisions so far.** Each one says who set it and why.
+**479 decisions so far.** Each one says who set it and why.
 Designers: decision history with reasons · Code: `opendesigner/decisions.md`
 
 <details><summary>More</summary>
@@ -730,15 +810,15 @@ Your own decisions first (the newest value per path), then your changes to stand
 | D-0104 | `color.bg.accent.bold-hover` | {"colorSpace": "srgb", "components": [0.1451, 0.349, 0.8392], "hex": "#2559d6"} | delegated | Style 5 (owner: '5 soft blue cloud'): blue accent replaces the near-black one; hover and pressed are darker steps in light, lighter steps in dark |
 | D-0105 | `color.bg.action.primary-pressed` | {"colorSpace": "srgb", "components": [0.1216, 0.2941, 0.7216], "hex": "#1f4bb8"} | delegated | Style 5 (owner: '5 soft blue cloud'): blue accent replaces the near-black one; hover and pressed are darker steps in light, lighter steps in dark |
 | D-0106 | `color.bg.accent.bold-pressed` | {"colorSpace": "srgb", "components": [0.1216, 0.2941, 0.7216], "hex": "#1f4bb8"} | delegated | Style 5 (owner: '5 soft blue cloud'): blue accent replaces the near-black one; hover and pressed are darker steps in light, lighter steps in dark |
-| D-0114 | `dark:color.text.accent` | {"colorSpace": "srgb", "components": [0.6627, 0.7647, 1.0], "hex": "#a9c3ff"} | delegated | Style 5 (owner: '5 soft blue cloud'): blue accent replaces the near-black one; hover and pressed are darker steps in light, lighter steps in dark |
-| D-0115 | `dark:color.text.link` | {"colorSpace": "srgb", "components": [0.6627, 0.7647, 1.0], "hex": "#a9c3ff"} | delegated | Style 5 (owner: '5 soft blue cloud'): blue accent replaces the near-black one; hover and pressed are darker steps in light, lighter steps in dark |
-| D-0116 | `dark:color.icon.accent` | {"colorSpace": "srgb", "components": [0.6627, 0.7647, 1.0], "hex": "#a9c3ff"} | delegated | Style 5 (owner: '5 soft blue cloud'): blue accent replaces the near-black one; hover and pressed are darker steps in light, lighter steps in dark |
-| D-0117 | `dark:color.border.focus` | {"colorSpace": "srgb", "components": [0.6627, 0.7647, 1.0], "hex": "#a9c3ff"} | delegated | Style 5 (owner: '5 soft blue cloud'): blue accent replaces the near-black one; hover and pressed are darker steps in light, lighter steps in dark |
 | D-0119 | `color.surface.backdrop` | {"colorSpace": "srgb", "components": [0.9333, 0.949, 0.9725], "hex": "#eef2f8"} | delegated | Style 5 (owner: '5 soft blue cloud'): one flat pale-blue ground behind white cards, no warm wash |
 | D-0120 | `color.surface.backdrop-warm` | {"colorSpace": "srgb", "components": [0.9333, 0.949, 0.9725], "hex": "#eef2f8"} | delegated | Style 5 (owner: '5 soft blue cloud'): one flat pale-blue ground behind white cards, no warm wash |
 | D-0121 | `color.surface.folder-blue` | {"colorSpace": "srgb", "components": [0.498, 0.6588, 0.9608], "hex": "#7fa8f5"} | delegated | Style 5 (owner: '5 soft blue cloud'): folders become small two-tone icons on white cards; top is the lighter front, deep is the back and tab. No text sits... |
+| D-0122 | `color.surface.folder-blue-deep` | {"colorSpace": "srgb", "components": [0.2431, 0.451, 0.9098], "hex": "#3e73e8"} | delegated | Style 5 (owner: '5 soft blue cloud'): folders become small two-tone icons on white cards; top is the lighter front, deep is the back and tab. No text sits... |
+| D-0123 | `color.surface.folder-lilac` | {"colorSpace": "srgb", "components": [0.6902, 0.6078, 0.949], "hex": "#b09bf2"} | delegated | Style 5 (owner: '5 soft blue cloud'): folders become small two-tone icons on white cards; top is the lighter front, deep is the back and tab. No text sits... |
+| D-0124 | `color.surface.folder-lilac-deep` | {"colorSpace": "srgb", "components": [0.4784, 0.3569, 0.8784], "hex": "#7a5be0"} | delegated | Style 5 (owner: '5 soft blue cloud'): folders become small two-tone icons on white cards; top is the lighter front, deep is the back and tab. No text sits... |
+| D-0125 | `color.surface.folder-peach` | {"colorSpace": "srgb", "components": [0.9608, 0.6588, 0.5765], "hex": "#f5a893"} | delegated | Style 5 (owner: '5 soft blue cloud'): folders become small two-tone icons on white cards; top is the lighter front, deep is the back and tab. No text sits... |
 
-63 more in the full log.
+275 more in the full log.
 
 </details>
 
@@ -748,10 +828,10 @@ Your own decisions first (the newest value per path), then your changes to stand
 
 - Still defaults (zoom 0, sketch): Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Motion, Modes and Themes, Iconography and Imagery, Content and Voice, Accessibility, Platforms and Devices
 - Assets not final: Logo, wordmark, symbol, lockups (H-logo): pending; App icon (H-appicon): pending; Favicon set (H-favicon): pending; Custom icons, pictograms, spot icons (H-icons): pending; Illustration, characters, empty-state art (H-illus): pending; Photography and art direction (H-photo): pending; Brand typeface files (H-type): pending; Fixed brand colors (H-color): pending; Motion signature and rich media (H-motion): pending; Graphic devices, patterns, textures, brand gradients, signature shape (H-motif): pending; UI sounds and sonic logo (H-sound): pending; Custom haptic patterns (H-haptic): pending; Voice and tone guide (H-voice): pending; Brand guidelines PDF (H-brandbook): pending
-- Answers taken on assumption or delegated: context.product (assumed), answers.Q-plat-01 (delegated), answers.Q-theme-01 (delegated), answers.Q-scope-07 (assumed), answers.Q-aud-01 (delegated), context.audience (delegated), macros (delegated), taste.feelWords (delegated), answers.Q-scope-06 (delegated), dials.brandPresence (delegated), dials.roundness (delegated), overrides.color.surface.backdrop (delegated), overrides.color.surface.backdrop-warm (delegated), overrides.size.elevation.panel (delegated), overrides.size.elevation.card (delegated), overrides.dark:color.text.accent (delegated), overrides.dark:color.text.link (delegated), overrides.dark:color.icon.accent (delegated), overrides.dark:color.border.focus (delegated), overrides.color.bg.action.primary-pressed (delegated), overrides.color.bg.accent.bold-pressed (delegated), overrides.color.bg.action.primary-hover (delegated), overrides.color.bg.accent.bold-hover (delegated), overrides.size.breakpoint.expanded (delegated), overrides.size.breakpoint.detail (delegated), overrides.size.breakpoint.medium (delegated), overrides.color.folder.blue (delegated), overrides.dark:color.folder.blue (delegated), overrides.color.folder.lilac (delegated), overrides.dark:color.folder.lilac (delegated), overrides.color.folder.peach (delegated), overrides.dark:color.folder.peach (delegated), overrides.color.folder.mint (delegated), overrides.dark:color.folder.mint (delegated), overrides.color.folder.sand (delegated), overrides.dark:color.folder.sand (delegated), overrides.color.surface.folder-blue (delegated), overrides.dark:color.surface.folder-blue (delegated), overrides.color.surface.folder-lilac (delegated), overrides.dark:color.surface.folder-lilac (delegated), overrides.color.surface.folder-peach (delegated), overrides.dark:color.surface.folder-peach (delegated), overrides.color.surface.folder-mint (delegated), overrides.dark:color.surface.folder-mint (delegated), overrides.color.surface.folder-sand (delegated), overrides.dark:color.surface.folder-sand (delegated), overrides.color.surface.folder-blue-deep (delegated), overrides.dark:color.surface.folder-blue-deep (delegated), overrides.color.surface.folder-lilac-deep (delegated), overrides.dark:color.surface.folder-lilac-deep (delegated), overrides.color.surface.folder-peach-deep (delegated), overrides.dark:color.surface.folder-peach-deep (delegated), overrides.color.surface.folder-mint-deep (delegated), overrides.dark:color.surface.folder-mint-deep (delegated), overrides.color.surface.folder-sand-deep (delegated), overrides.dark:color.surface.folder-sand-deep (delegated), overrides.text.title.sm (delegated)
+- Answers taken on assumption or delegated: context.product (assumed), answers.Q-plat-01 (delegated), answers.Q-theme-01 (delegated), answers.Q-scope-07 (assumed), answers.Q-aud-01 (delegated), context.audience (delegated), macros (delegated), taste.feelWords (delegated), answers.Q-scope-06 (delegated), dials.brandPresence (delegated), dials.roundness (delegated), overrides.color.surface.backdrop (delegated), overrides.color.surface.backdrop-warm (delegated), overrides.size.elevation.panel (delegated), overrides.size.elevation.card (delegated), overrides.color.bg.action.primary-pressed (delegated), overrides.color.bg.accent.bold-pressed (delegated), overrides.color.bg.action.primary-hover (delegated), overrides.color.bg.accent.bold-hover (delegated), overrides.size.breakpoint.expanded (delegated), overrides.size.breakpoint.detail (delegated), overrides.size.breakpoint.medium (delegated), overrides.color.folder.blue (delegated), overrides.dark:color.folder.blue (delegated), overrides.color.folder.lilac (delegated), overrides.dark:color.folder.lilac (delegated), overrides.color.folder.peach (delegated), overrides.dark:color.folder.peach (delegated), overrides.color.folder.mint (delegated), overrides.dark:color.folder.mint (delegated), overrides.color.folder.sand (delegated), overrides.dark:color.folder.sand (delegated), overrides.color.surface.folder-blue (delegated), overrides.dark:color.surface.folder-blue (delegated), overrides.color.surface.folder-lilac (delegated), overrides.dark:color.surface.folder-lilac (delegated), overrides.color.surface.folder-peach (delegated), overrides.dark:color.surface.folder-peach (delegated), overrides.color.surface.folder-mint (delegated), overrides.dark:color.surface.folder-mint (delegated), overrides.color.surface.folder-sand (delegated), overrides.dark:color.surface.folder-sand (delegated), overrides.color.surface.folder-blue-deep (delegated), overrides.dark:color.surface.folder-blue-deep (delegated), overrides.color.surface.folder-lilac-deep (delegated), overrides.dark:color.surface.folder-lilac-deep (delegated), overrides.color.surface.folder-peach-deep (delegated), overrides.dark:color.surface.folder-peach-deep (delegated), overrides.color.surface.folder-mint-deep (delegated), overrides.dark:color.surface.folder-mint-deep (delegated), overrides.color.surface.folder-sand-deep (delegated), overrides.dark:color.surface.folder-sand-deep (delegated), overrides.component.slideshow.duration (delegated)
 - Waivers: od-ignore: owner's typography rule, the export drops it: approved by the owner: "Headings: Host Grotesk, weight 600, letter-spacing -0.02em. Body text: Host Grotesk, weight 400, 17px, line-height 1.5"
-- Licence risks: Host Grotesk: confirm the web licence (record it with engine.py set raw.fontLicence).
-- Validation: 0 errors, 1 warnings.
+- Licence risks: none found.
+- Validation: 0 errors, 9 warnings.
 
 ## Audit Ledger
 
@@ -783,6 +863,7 @@ Every item is done or skipped on purpose.
 6. Every build: open a round (`engine.py ledger start "<what>" --items ...`), build from the tokens, run `engine.py review`, check the rendered page with opendesigner-review and show screenshots at phone and desktop width, mark each ledger item done or waived (with the owner's words), then re-read this file.
 7. Status colours (success, warning, danger, info) carry one meaning each and never alone: follow Status and Feedback above (`opendesigner/build/status.json` holds the same map). After every action, show what happened as it says.
 8. Follow the Standards section. Change a standard only when the person explicitly asks: `engine.py standard override <id> --why "<their words>"`.
+9. Never bring back anything in Removed on Purpose. Only the owner can: `engine.py removed restore <id> --why "<their words>"`.
 
 **Tailwind v4 classes** (one import: `@import "tailwindcss"; @import "<path>/opendesigner/build/tailwind/theme.css";`; Tailwind's default colors, text sizes, radii and shadows are switched off, so only these exist). They need a Tailwind build that imports that file. In plain HTML with no build step, use the CSS name beside each class from `opendesigner/build/css/tokens.css`; never load Tailwind from a CDN script. Each row is one token under its two names:
 

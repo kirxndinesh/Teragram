@@ -105,16 +105,20 @@ private fun statusText(t: Transfer): String = when (t.status) {
 @Composable
 fun TransfersScreen(ctx: ScreenContext) {
     val items by ctx.transfers.items.collectAsState()
-    Column(Modifier.fillMaxSize().padding(horizontal = Tg.space.spaceInsetXl)) {
+    Column(Modifier.fillMaxSize()) {
         val activeCount = items.count { it.active }
-        PageHeader(stringResource(Res.string.nav_transfers), Modifier.padding(top = Tg.space.spaceStackLg), subtitle = pluralStringResource(Res.plurals.transfers_subtitle, activeCount, formatCount(activeCount))) {
-            if (items.any { !it.active && it.status != TransferStatus.Paused }) TgButton(stringResource(Res.string.transfers_clear_finished), { ctx.scope.launch { ctx.transfers.clearFinished() } }, kind = ButtonKind.Ghost)
+        com.teragram.ui.app.AppHead(stringResource(Res.string.nav_transfers)) {
+            if (items.any { !it.active && it.status != TransferStatus.Paused }) TgButton(stringResource(Res.string.transfers_clear_finished), { ctx.scope.launch { ctx.transfers.clearFinished() } }, kind = ButtonKind.Ghost, small = true)
         }
         if (items.isEmpty()) {
-            EmptyState(Lucide.Upload, stringResource(Res.string.transfers_empty_title), stringResource(Res.string.transfers_empty_body))
+            com.teragram.ui.app.SpaceEmpty(Lucide.Upload, stringResource(Res.string.transfers_empty_title), stringResource(Res.string.transfers_empty_body))
             return@Column
         }
-        LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Tg.space.spaceStackMd), contentPadding = PaddingValues(bottom = Tg.space.spaceSectionSm)) {
+        Text(
+            pluralStringResource(Res.plurals.transfers_subtitle, activeCount, formatCount(activeCount)), style = Tg.type.bodySm, color = Tg.colors.textSecondary,
+            modifier = Modifier.padding(horizontal = Tg.space.spaceInsetLg + Tg.space.space4, vertical = Tg.space.spaceInsetMd),
+        )
+        LazyColumn(Modifier.fillMaxSize().padding(horizontal = Tg.space.spaceInsetLg + Tg.space.space4), verticalArrangement = Arrangement.spacedBy(Tg.space.spaceStackMd), contentPadding = PaddingValues(bottom = Tg.space.spaceSectionSm)) {
             items(items.sortedWith(compareByDescending<Transfer> { it.active }.thenByDescending { it.createdAt }), key = { it.id }) { t ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     androidx.compose.material3.Icon(
@@ -153,15 +157,19 @@ fun TrashScreen(ctx: ScreenContext) {
     val state by ctx.drive.state.collectAsState()
     val trashed = state.trash()
     var confirm by remember { mutableStateOf<List<Node>?>(null) }
-    Column(Modifier.fillMaxSize().padding(horizontal = Tg.space.spaceInsetXl)) {
-        PageHeader(stringResource(Res.string.nav_trash), Modifier.padding(top = Tg.space.spaceStackLg), subtitle = stringResource(Res.string.trash_subtitle)) {
-            if (trashed.isNotEmpty()) TgButton(stringResource(Res.string.trash_empty_trash), { confirm = trashed }, kind = ButtonKind.Secondary, icon = Lucide.Trash2)
+    Column(Modifier.fillMaxSize()) {
+        com.teragram.ui.app.AppHead(stringResource(Res.string.nav_trash)) {
+            if (trashed.isNotEmpty()) TgButton(stringResource(Res.string.trash_empty_trash), { confirm = trashed }, kind = ButtonKind.Secondary, icon = Lucide.Trash2, small = true)
         }
         if (trashed.isEmpty()) {
-            EmptyState(Lucide.Trash2, stringResource(Res.string.trash_empty_title), stringResource(Res.string.trash_empty_body))
+            com.teragram.ui.app.SpaceEmpty(Lucide.Trash2, stringResource(Res.string.trash_empty_title), stringResource(Res.string.trash_empty_body))
             return@Column
         }
-        LazyColumn(Modifier.fillMaxSize()) {
+        Text(
+            stringResource(Res.string.trash_subtitle), style = Tg.type.bodySm, color = Tg.colors.textSecondary,
+            modifier = Modifier.padding(horizontal = Tg.space.spaceInsetLg + Tg.space.space4, vertical = Tg.space.spaceInsetMd),
+        )
+        LazyColumn(Modifier.fillMaxSize().padding(horizontal = Tg.space.spaceInsetMd)) {
             items(trashed, key = { it.id }) { n ->
                 FileRow(ctx, n, subtitle = stringResource(Res.string.trash_row_subtitle, folderLabel(state, n.parent), formatDate(n.trashedAt ?: 0)), onClick = {}) { dismiss ->
                     MenuItem(stringResource(Res.string.trash_restore), Lucide.RotateCcw) { dismiss(); ctx.scope.launch { ctx.drive.submit(Op.Restore(n.id)); ctx.say(Res.string.trash_restored, n.name) } }
@@ -201,7 +209,6 @@ fun SearchResults(ctx: ScreenContext, query: String, onDone: () -> Unit) {
     val state by ctx.drive.state.collectAsState()
     var kind by remember { mutableStateOf<FileKind?>(null) }
     val hits = remember(state, query, kind) { DriveSearch.search(state, query, kind) }
-    var photo by remember { mutableStateOf<Node?>(null) }
     Column(Modifier.fillMaxSize().padding(horizontal = Tg.space.spaceInsetXl)) {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(Tg.space.spaceInlineSm), modifier = Modifier.padding(vertical = Tg.space.spaceStackSm)) {
             val kinds = listOf<Pair<FileKind?, StringResource>>(
@@ -219,12 +226,11 @@ fun SearchResults(ctx: ScreenContext, query: String, onDone: () -> Unit) {
         LazyColumn(Modifier.fillMaxSize()) {
             items(hits, key = { it.node.id }) { h ->
                 FileRow(ctx, h.node, subtitle = "/" + h.path.substringBeforeLast('/', "") + ", " + h.node.facts(), onClick = {
-                    if (h.node.folder) { onDone(); ctx.openFolder(h.node.id) } else ctx.open(h.node) { photo = it }
+                    if (h.node.folder) { onDone(); ctx.openFolder(h.node.id) } else ctx.open(h.node) { ctx.preview(it, hits.map { h -> h.node }.filter { n -> n.kind() == FileKind.Image }) }
                 })
             }
         }
     }
-    photo?.let { p -> Preview(ctx, p, hits.map { it.node }.filter { it.kind() == FileKind.Image }) { photo = null } }
 }
 
 @Composable

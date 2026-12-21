@@ -10,11 +10,14 @@ import kotlin.test.assertNull
 
 class MediaLibraryTest {
     private var msg = 0L
-    private fun put(id: String, name: String, at: Long = 0, parent: String = "root") =
+    private fun put(id: String, name: String, at: Long = 0, parent: String = "lib") =
         Op.CreateFile(id, parent, name, 100, "", parts = listOf(PartRef(1, ++msg, 1, 100)), at = at)
 
     private val state = DriveState.replay(
         listOf(
+            // Media shows the library's folders only (D-040); "root" can't be one, so the root's files stay out.
+            Op.CreateFolder("lib", "root", "Movies", lib = true),
+            put("outside", "Outside.Film.mkv", parent = "root"),
             put("e2", "Dark.S01E02.mkv", at = 3),
             put("e1", "Dark.S01E01.mkv", at = 2),
             put("e3", "Dark.S02E01.mkv", at = 4),

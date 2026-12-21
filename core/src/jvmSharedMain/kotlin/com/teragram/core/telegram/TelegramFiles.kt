@@ -185,6 +185,45 @@ class TelegramFiles(private val session: TelegramSession, scope: CoroutineScope)
         td.deleteMessages(chatId = chatId, messageIds = longArrayOf(tempMessageId), revoke = true)
     }
 
+    /**
+     * A chat's whole history, oldest first, or null if any page failed. TDLib may answer with fewer
+     * messages than asked (often one, or only what it has cached), so it pages until a call comes back empty.
+     */
+    suspend fun history(chatId: Long, maxPages: Int = 2_000): List<Message>? {
+        val out = ArrayList<Message>()
+        var from = 0L
+        repeat(maxPages) {
+            val page = (td.getChatHistory(chatId = chatId, fromMessageId = from, offset = 0, limit = 100, onlyLocal = false) as? TdlResult.Success)
+                ?.result?.messages?.filterNotNull() ?: return null
+            val older = if (from == 0L) page else page.filter { it.id < from }
+            if (older.isEmpty()) return out.sortedBy { it.id }
+            out += older
+            from = older.minOf { it.id }
+        }
+        return null
+    }
+
+    /**
+     * Forwards [messageIds] from [fromChat] to [toChat] (the same files, never re-encoded), 100 at a
+     * time, and waits for each to land. Returns false if any message wasn't forwarded.
+     */
+    suspend fun forward(toChat: Long, fromChat: Long, messageIds: List<Long>, onBatch: suspend (List<Long>) -> Unit = {}): Boolean {
+        for (batch in messageIds.chunked(100)) {
+            val r = td.forwardMessages(
+                chatId = toChat, topicId = null, fromChatId = fromChat, messageIds = batch.toLongArray(),
+                options = null, sendCopy = false, removeCaption = false,
+            )
+            val sent = (r as? TdlResult.Success)?.result?.messages ?: return false
+            if (sent.size != batch.size || sent.any { it == null }) return false
+            for (m in sent.filterNotNull()) {
+                if (m.sendingState == null) continue
+                awaitSent(m.id, timeoutMs = 30 * 60_000L) ?: return false
+            }
+            onBatch(batch)
+        }
+        return true
+    }
+
     /** Deletes messages for good (used only by explicit user actions: Delete forever, RULES.md §2). */
     suspend fun deleteMessages(chatId: Long, messageIds: List<Long>): Boolean {
         if (messageIds.isEmpty()) return true
@@ -193,14 +232,24 @@ class TelegramFiles(private val session: TelegramSession, scope: CoroutineScope)
         }
     }
 
+    /** Telegram's own notices (channel created, title changed, a pin) rather than something someone posted. */
+    fun isService(m: Message): Boolean = m.content.let {
+        it is dev.g000sha256.tdl.dto.MessageSupergroupChatCreate || it is dev.g000sha256.tdl.dto.MessageChatChangeTitle ||
+            it is dev.g000sha256.tdl.dto.MessageChatChangePhoto || it is dev.g000sha256.tdl.dto.MessageChatDeletePhoto ||
+            it is dev.g000sha256.tdl.dto.MessagePinMessage
+    }
+
     /** Messages in [chatId] whose text or caption contains [query] (finds parts by their #tgr1 tag). */
     suspend fun search(chatId: Long, query: String, filter: SearchMessagesFilter? = null, limit: Int = 100): List<Message> {
         val r = td.searchChatMessages(chatId = chatId, topicId = null, query = query, senderId = null, fromMessageId = 0, offset = 0, limit = limit, filter = filter)
         return (r as? TdlResult.Success)?.result?.messages?.toList().orEmpty()
     }
 
-    /** Every message in [chatId] matching [filter], newest first, paging through the whole history. */
-    suspend fun searchAll(chatId: Long, filter: SearchMessagesFilter, max: Int = 100_000): List<Message> {
+    /**
+     * Every message in [chatId] matching [filter], newest first, paging through the history.
+     * With [after], paging stops at messages at or below that ID (only newer ones are wanted).
+     */
+    suspend fun searchAll(chatId: Long, filter: SearchMessagesFilter, max: Int = 100_000, after: Long = 0): List<Message> {
         val out = ArrayList<Message>()
         var from = 0L
         while (out.size < max) {
@@ -208,6 +257,7 @@ class TelegramFiles(private val session: TelegramSession, scope: CoroutineScope)
             val page = (r as? TdlResult.Success)?.result ?: break
             if (page.messages.isEmpty()) break
             out += page.messages
+            if (after > 0 && page.messages.minOf { it.id } <= after) break
             if (page.nextFromMessageId == 0L || page.nextFromMessageId == from) break
             from = page.nextFromMessageId
         }

@@ -16,6 +16,7 @@ env:
   # Optional: builds work without them (the apps show "credentials missing").
   TG_API_ID: ${{ secrets.TG_API_ID }}
   TG_API_HASH: ${{ secrets.TG_API_HASH }}
+  TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
 
 jobs:
   android:

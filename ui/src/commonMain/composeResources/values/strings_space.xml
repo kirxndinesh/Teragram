@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Space look (D-037): home screen, dock, windows, wallpapers. -->
+<resources>
+    <string name="home_greeting_night">Night</string>
+    <string name="home_greeting_morning">Morning</string>
+    <string name="home_greeting_afternoon">Afternoon</string>
+    <string name="home_greeting_evening">Evening</string>
+    <string name="home_greeting_named">%1$s, %2$s</string>
+    <string name="home_date_time">%1$s, %2$s</string>
+    <string name="home_search_hint">Search your Drive</string>
+    <string name="home_search_key_mac">⌘K</string>
+    <string name="home_search_key_other">Ctrl K</string>
+    <string name="home_search_key_esc">esc</string>
+    <string name="home_dock">Dock</string>
+    <string name="search_prompt_title">Search your Drive</string>
+    <string name="search_prompt_body">Type part of a name. Search looks in every folder.</string>
+    <string name="home_folders_label">Folders</string>
+    <string name="widget_storage_unit">stored</string>
+    <string name="widget_storage">Storage</string>
+    <string name="widget_transfers_unit">moving</string>
+    <string name="widget_sync">Telegram</string>
+    <string name="widget_sync_saved">Saved</string>
+    <string name="widget_sync_waiting_unit">waiting</string>
+    <string name="widget_sync_status_saved">Synced with Telegram</string>
+    <string name="widget_sync_status_moving">Syncing now</string>
+    <string name="widget_sync_status_waiting">Waiting to sync</string>
+    <string name="widget_left_unit">left</string>
+    <string name="widget_photos_none">No photos yet</string>
+    <plurals name="widget_photos_count">
+        <item quantity="one">%1$s Photo</item>
+        <item quantity="other">%1$s Photos</item>
+    </plurals>
+    <string name="drive_view_recents_empty">Files you add show up here, newest first.</string>
+    <string name="drive_view_starred_empty">Star a file or folder from its menu to keep it here.</string>
+    <string name="drive_view_offline_empty">Files you keep on this device show up here.</string>
+    <string name="drive_view_empty_title">Nothing here yet</string>
+    <string name="settings_wallpaper">Wallpaper</string>
+    <string name="settings_wallpaper_body">The picture behind your home screen.</string>
+    <string name="wallpaper_ember">Ember</string>
+    <string name="wallpaper_dusk">Dusk</string>
+    <string name="wallpaper_tide">Tide</string>
+    <string name="wallpaper_moss">Moss</string>
+    <string name="wallpaper_dune">Dune</string>
+    <string name="wallpaper_graphite">Graphite</string>
+    <!-- Space's Files window (D-038) -->
+    <string name="files_up">Enclosing folder</string>
+    <string name="files_locations">Locations</string>
+    <string name="files_search_hint">Search</string>
+    <string name="files_search_label">Search in this folder</string>
+    <string name="files_view">View</string>
+    <string name="files_view_icons">Icons</string>
+    <string name="files_view_list">List</string>
+    <string name="files_sort">Sort</string>
+    <string name="files_sort_name">Name</string>
+    <string name="files_sort_date">Date added</string>
+    <string name="files_sort_size">Size</string>
+    <string name="files_sort_kind">Kind</string>
+    <string name="files_folders">Folders</string>
+    <string name="files_upload_files">Upload files</string>
+    <string name="files_upload_folder">Upload a folder</string>
+    <string name="files_more">More</string>
+    <string name="files_open_side">Show locations</string>
+    <string name="files_download_n">Download %1$s items</string>
+    <string name="files_get_info">Get info</string>
+    <string name="files_new">New</string>
+    <string name="files_col_name">Name</string>
+    <string name="files_col_added">Added</string>
+    <string name="files_col_size">Size</string>
+    <string name="files_col_kind">Kind</string>
+    <plurals name="files_items">
+        <item quantity="one">%1$s item</item>
+        <item quantity="other">%1$s items</item>
+    </plurals>
+    <string name="files_no_results_title">No results</string>
+    <string name="files_no_results_body">Nothing named “%1$s” in this folder.</string>
+    <string name="files_meta">%1$s, %2$s</string>
+    <string name="files_sel_move">Move</string>
+    <string name="files_sel_trash">Trash</string>
+    <string name="files_select_item">Select %1$s</string>
+    <string name="files_show_all">Show all %1$s items</string>
+    <string name="files_empty_hint_drag">Drag files here or use Upload.</string>
+    <string name="files_empty_hint_tap">Tap Upload to add files from this device.</string>
+    <string name="files_drop">Drop to upload</string>
+    <!-- Space's Photos window -->
+    <string name="photos_tab_photos">Photos</string>
+    <string name="photos_tab_videos">Videos</string>
+    <string name="photos_refresh">Refresh</string>
+    <string name="photos_none_title_photos">No photos found</string>
+    <string name="photos_none_title_videos">No videos found</string>
+    <string name="photos_none_body">Upload pictures and videos to your Drive and they show up here, newest first.</string>
+    <plurals name="photos_count_photos">
+        <item quantity="one">%1$s photo</item>
+        <item quantity="other">%1$s photos</item>
+    </plurals>
+    <plurals name="photos_count_videos">
+        <item quantity="one">%1$s video</item>
+        <item quantity="other">%1$s videos</item>
+    </plurals>
+    <string name="photos_show_more">Show more (%1$s left)</string>
+    <string name="when_just_now">Just now</string>
+    <plurals name="when_minutes_ago">
+        <item quantity="one">%1$d min. ago</item>
+        <item quantity="other">%1$d min. ago</item>
+    </plurals>
+    <string name="when_today">Today, %1$s</string>
+    <string name="when_yesterday">Yesterday, %1$s</string>
+    <string name="media_episodes_open">Episodes</string>
+    <string name="media_new">New</string>
+    <string name="media_up_next">Up next, S%1$s E%2$s</string>
+    <string name="media_row_back">Scroll back</string>
+    <string name="media_row_on">Scroll on</string>
+    <string name="media_feature_n">Show feature %1$s</string>
+    <string name="media_play_title">Play %1$s</string>
+    <!-- Channel folders and the Media library (D-040) -->
+    <string name="channel_link">Link a channel</string>
+    <string name="channel_link_media">Add a channel to Media</string>
+    <string name="channel_link_body">Its files show as a folder, linked in place. Nothing is copied, and the posts stay in the channel.</string>
+    <string name="channel_link_media_body">Its videos show in Media and its files as a folder, linked in place. Nothing is copied.</string>
+    <string name="channel_search">Search channels</string>
+    <string name="channel_loading">Looking for your channels</string>
+    <string name="channel_none">You aren’t in any channels yet</string>
+    <string name="channel_none_match">No channel matches “%1$s”</string>
+    <string name="channel_failed">Teragram couldn’t list your channels. Check the connection and try again.</string>
+    <string name="channel_retry">Try again</string>
+    <string name="channel_yours">Yours</string>
+    <string name="channel_already">Already a folder</string>
+    <string name="channel_linked_snack">%1$s is now a folder. Its files are coming in.</string>
+    <string name="channel_link_failed">Teragram couldn’t link that channel.</string>
+    <string name="channel_folder_fact">Telegram channel</string>
+    <string name="media_show">Show in Media</string>
+    <string name="media_hide">Remove from Media</string>
+    <string name="media_shown_snack">%1$s’s videos now show in Media</string>
+    <string name="media_hidden_snack">%1$s’s videos no longer show in Media</string>
+    <string name="media_library_empty_title">Your Movies channel is empty</string>
+    <string name="media_library_empty_body">Forward films and episodes to the Movies [TG] channel in Telegram, or upload them to the Movies folder. You can also add a channel you already have.</string>
+    <plurals name="channel_members">
+        <item quantity="one">%1$s subscriber</item>
+        <item quantity="other">%1$s subscribers</item>
+    </plurals>
+    <!-- Import folders and folder delete (D-041) -->
+    <string name="import_folders">Import folders</string>
+    <string name="import_folders_body">Pick the channels to bring in as folders. Their files are linked in place: nothing is copied, and new posts keep arriving.</string>
+    <string name="import_folders_v1">Teragram v1</string>
+    <string name="import_folders_none_picked">Import</string>
+    <plurals name="import_folders_confirm">
+        <item quantity="one">Import %1$s folder</item>
+        <item quantity="other">Import %1$s folders</item>
+    </plurals>
+    <plurals name="import_folders_done">
+        <item quantity="one">%1$s folder imported. Its files are coming in.</item>
+        <item quantity="other">%1$s folders imported. Their files are coming in.</item>
+    </plurals>
+    <string name="folder_delete">Delete folder…</string>
+    <string name="folder_delete_title">Delete “%1$s”?</string>
+    <string name="folder_delete_body">The folder leaves your Drive on every device, and files Teragram uploaded are deleted from Telegram. Files linked from other chats and channels stay there. This can’t be undone.</string>
+    <plurals name="folder_delete_body_count">
+        <item quantity="one">The folder and the %1$s item in it leave your Drive on every device, and files Teragram uploaded are deleted from Telegram. Files linked from other chats and channels stay there. This can’t be undone.</item>
+        <item quantity="other">The folder and the %1$s items in it leave your Drive on every device, and files Teragram uploaded are deleted from Telegram. Files linked from other chats and channels stay there. This can’t be undone.</item>
+    </plurals>
+    <string name="folder_delete_sure_channel">Its channel, %1$s, is deleted too. Everything in it is forwarded to the Teragram Recycle Bin channel first.</string>
+    <string name="folder_delete_confirm">Delete</string>
+    <string name="folder_deleted_snack">“%1$s” deleted</string>
+    <string name="folder_delete_failed">Teragram couldn’t delete “%1$s”. Check the connection and try again.</string>
+    <!-- TMDB posters (D-043) -->
+    <string name="settings_tmdb">Posters from TMDB</string>
+    <string name="settings_tmdb_show">Show posters</string>
+    <string name="settings_tmdb_show_hint">Only each film’s or show’s title and year go to TMDB, nothing else from your Drive.</string>
+    <string name="drop_to_upload">Drop to upload to the open folder</string>
+    <string name="photos_rotate">Rotate</string>
+    <string name="settings_photos">Photos</string>
+    <string name="settings_photos_body">Pictures in these folders show in Photos. Turn a folder off to keep its pictures out of Photos; they stay in your Drive.</string>
+    <string name="settings_import_run">Import</string>
+    <string name="settings_import_choose">Choose…</string>
+    <string name="settings_import_saved_hint">Files you sent to yourself</string>
+    <string name="settings_import_folders_hint">Show your channels as folders, v1 folders included</string>
+    <string name="widget_storage_total">Total storage</string>
+    <plurals name="widget_storage_files">
+        <item quantity="one">%1$s file</item>
+        <item quantity="other">%1$s files</item>
+    </plurals>
+    <string name="storage_kind_videos">Videos</string>
+    <string name="storage_kind_photos">Photos</string>
+    <string name="storage_kind_documents">Documents</string>
+    <string name="storage_kind_other">Other files</string>
+</resources>

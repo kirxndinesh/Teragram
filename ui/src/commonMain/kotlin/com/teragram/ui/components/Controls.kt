@@ -1,5 +1,11 @@
 package com.teragram.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -84,48 +90,45 @@ fun TgButton(
     enabled: Boolean = true,
     /** Ghost buttons that sit under text: no side padding, so their label lines up with it. */
     inline: Boolean = false,
+    /** Space's `.btn.small`: 32 tall, 12 a side, 13 px. */
+    small: Boolean = false,
 ) {
+    // Space's .btn (D-038): 36 tall, 16 a side, 10 corners, 14 px semibold; pressing shrinks it to 0.97.
     val shape = RoundedCornerShape(Tg.space.radiusControl)
-    val padding = PaddingValues(horizontal = if (inline) Tg.space.space0 else Tg.space.spaceInsetLg, vertical = Tg.space.spaceInsetSm)
-    val content: @Composable RowScope.() -> Unit = {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(Tg.space.sizeIconSm))
-            Box(Modifier.size(Tg.space.spaceInlineSm))
-        }
-        // With a near-black accent, link-like text no longer stands apart by colour: inline ghosts
-        // are underlined, and the rest sit on a quiet neutral pill (D-022).
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredAsState()
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (pressed && enabled) ds.tokens.DsMotion.scalePress else 1f, tween(ds.tokens.DsMotion.durationMicroMs))
+    val (fill, ink, line) = when (kind) {
+        ButtonKind.Primary -> Triple(if (hovered) Tg.colors.bgActionPrimaryHover else Tg.colors.bgActionPrimary, Tg.colors.textOnAction, Color.Transparent)
+        ButtonKind.Danger -> Triple(Tg.colors.bgDangerBold, Tg.colors.textOnDanger, Color.Transparent)
+        ButtonKind.Secondary, ButtonKind.Ghost ->
+            if (inline) Triple(Color.Transparent, Tg.colors.textPrimary, Color.Transparent)
+            else Triple(if (hovered) Tg.colors.bgNeutralSubtleHover else Tg.colors.bgField, Tg.colors.textPrimary, Tg.colors.borderSubtle)
+    }
+    Row(
+        modifier.graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (enabled) 1f else DISABLED_ALPHA }
+            .heightIn(min = if (small) Tg.space.sizeControlSm else Tg.space.sizeControlMd)
+            .clip(shape).background(fill).border(Tg.space.borderWidth1, line, shape)
+            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+            .hoverable(interaction)
+            .padding(horizontal = if (inline) Tg.space.space0 else if (small) Tg.space.spaceInsetMd else Tg.space.spaceInsetLg),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Tg.space.spaceInlineSm, Alignment.CenterHorizontally),
+    ) {
+        if (icon != null) Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(Tg.space.sizeIconSm))
         Text(
             // Two lines, so a long label at 200% text wraps instead of losing its end (WCAG 1.4.4, break-ui).
-            text, style = if (inline) Tg.type.labelLg.copy(textDecoration = TextDecoration.Underline) else Tg.type.labelLg,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
-        )
-    }
-    val m = modifier.heightIn(min = Tg.space.sizeControlMd)
-    when (kind) {
-        ButtonKind.Primary -> Button(onClick, m, enabled, shape, contentPadding = padding, content = content)
-        ButtonKind.Danger -> Button(
-            onClick, m, enabled, shape,
-            colors = ButtonDefaults.buttonColors(containerColor = Tg.colors.bgDangerBold, contentColor = Tg.colors.textOnDanger),
-            contentPadding = padding, content = content,
-        )
-        ButtonKind.Secondary -> OutlinedButton(
-            onClick, m, enabled, shape,
-            colors = ButtonDefaults.outlinedButtonColors(containerColor = Tg.colors.surfaceRaised, contentColor = Tg.colors.textPrimary),
-            border = BorderStroke(Tg.space.borderWidthDefault, Tg.colors.borderSeparator),
-            contentPadding = padding, content = content,
-        )
-        ButtonKind.Ghost -> TextButton(
-            onClick, m, enabled, shape,
-            colors = ButtonDefaults.textButtonColors(
-                containerColor = if (inline) Color.Transparent else Tg.colors.bgNeutralSubtle,
-                contentColor = Tg.colors.textPrimary,
-            ),
-            contentPadding = padding, content = content,
+            text, style = (if (small) Tg.type.labelMd else Tg.type.labelCta).let { if (inline) it.copy(textDecoration = TextDecoration.Underline) else it },
+            color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
         )
     }
 }
 
-/** An icon-only button with a tooltip and an accessible label. 44 dp target (size.target.min). */
+/** Space's disabled controls fade to 45%. */
+private const val DISABLED_ALPHA = 0.45f // od-ignore: Space's .btn:disabled opacity
+
+/** Space's icon button (.icon-btn): 36 square, 10 corners, a muted icon that brightens on hover. With a tooltip and a label. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TgIconButton(
@@ -133,16 +136,31 @@ fun TgIconButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = Tg.colors.iconDefault,
+    tint: Color = Tg.colors.textSecondary,
     enabled: Boolean = true,
 ) {
     TooltipBox(
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
         tooltip = { PlainTooltip { Text(label, style = Tg.type.labelMd) } },
         state = rememberTooltipState(),
+        // The caller's modifier goes on the outermost node: an align() or weight() on the inner Box
+        // was read by TooltipBox, not the caller's layout, so the button fell to the top-left corner.
+        modifier = modifier,
     ) {
-        IconButton(onClick = onClick, enabled = enabled, modifier = modifier.size(Tg.space.sizeTargetMin)) {
-            Icon(icon, contentDescription = label, tint = if (enabled) tint else Tg.colors.textDisabled, modifier = Modifier.size(Tg.space.sizeIconMd))
+        val interaction = remember { MutableInteractionSource() }
+        val hovered by interaction.collectIsHoveredAsState()
+        Box(
+            Modifier.size(Tg.space.sizeControlMd).clip(RoundedCornerShape(Tg.space.radiusControl))
+                .background(if (hovered && enabled) Tg.colors.bgNeutralSubtle else Color.Transparent)
+                .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+                .hoverable(interaction).semantics { contentDescription = label },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                icon, contentDescription = null,
+                tint = if (!enabled) Tg.colors.textDisabled else if (hovered) Tg.colors.textPrimary else tint,
+                modifier = Modifier.size(Tg.space.sizeIconMd),
+            )
         }
     }
 }
@@ -188,9 +206,14 @@ fun TgTextField(
 }
 
 /** Page title row: title, optional subtitle, actions on the right. */
+/** True inside a Space window (D-037): page headers leave room for the window's close button. */
+val LocalInWindow = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 @Composable
 fun PageHeader(title: String, modifier: Modifier = Modifier, subtitle: String? = null, actions: @Composable RowScope.() -> Unit = {}) {
-    Row(modifier.fillMaxWidth().padding(bottom = Tg.space.spaceStackLg), verticalAlignment = Alignment.CenterVertically) {
+    // In a Space window (D-037) the round close button sits in the top-right corner: keep the actions clear of it.
+    val clearClose = if (LocalInWindow.current) Tg.space.sizeControlMd else Tg.space.space0
+    Row(modifier.fillMaxWidth().padding(end = clearClose, bottom = Tg.space.spaceStackLg), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             // APP-5: titles are headings, so screen readers can jump between them.
             Text(title, style = Tg.type.headlineSm, color = Tg.colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })

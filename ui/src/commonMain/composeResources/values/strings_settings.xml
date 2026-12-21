@@ -50,6 +50,21 @@
     <string name="settings_offline_remove">Remove offline copies</string>
     <string name="settings_offline_removed">Offline copies removed. Your files are still in Telegram.</string>
 
+    <!-- Settings: Teragram in the menu bar only, without a Dock icon (D-067). -->
+    <string name="settings_menu_bar">Menu bar</string>
+    <string name="settings_hide_dock">Hide from the Dock</string>
+    <string name="settings_hide_dock_hint">Teragram stays in the menu bar only. Closing its window keeps it running there: open it again or quit from the menu bar icon.</string>
+
+    <!-- Settings: the Drive in Finder as a network drive (D-050). -->
+    <string name="settings_network_drive">Teragram in Finder</string>
+    <string name="settings_network_drive_switch">Show the Drive in Finder</string>
+    <string name="settings_network_drive_hint">A Teragram folder in your home folder, there while the app runs. Drag it into Finder’s sidebar to keep it close. Files you copy in are kept on this Mac until each has uploaded, one at a time, then the local copy is removed. Deleted items go to Teragram’s Trash.</string>
+    <string name="settings_network_drive_open">Show in Finder</string>
+    <plurals name="settings_network_drive_waiting">
+        <item quantity="one">%1$s file copied from Finder is waiting to upload.</item>
+        <item quantity="other">%1$s files copied from Finder are waiting to upload.</item>
+    </plurals>
+
     <!-- Settings: folder backup (SYN-1, SYN-3). %1$s is a folder name. -->
     <string name="settings_backup">Folder backup</string>
     <string name="settings_backup_body">Teragram watches these folders and uploads new and changed files into Drive › Backups. Files you delete here move to the Drive’s Trash; if more than half disappear at once, the backup pauses and asks first.</string>
@@ -94,7 +109,7 @@
 
     <!-- Settings: about. %1$s is the app version. -->
     <string name="settings_about">About</string>
-    <string name="settings_version">Teragram %1$s</string>
+    <string name="settings_version">Version %1$s</string>
     <string name="settings_about_body">Independent; not an official Telegram app. No Teragram servers, no analytics. Storage is subject to Telegram’s terms; keep a second copy of anything you can’t afford to lose.</string>
     <string name="settings_terms">Telegram’s terms of service</string>
     <string name="settings_export_logs">Export logs</string>

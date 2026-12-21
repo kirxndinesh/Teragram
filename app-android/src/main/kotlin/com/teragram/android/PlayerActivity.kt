@@ -29,7 +29,8 @@ class PlayerActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val id = intent.getStringExtra(EXTRA_NODE) ?: return finish()
         node = core.account.value?.drive?.state?.value?.get(id) ?: return finish()
-        val view = PlayerView(this).apply { keepScreenOn = true }
+        // The spinner shows from the first moment until the film plays, and while it buffers (D-054).
+        val view = PlayerView(this).apply { keepScreenOn = true; setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS) }
         setContentView(view)
         val p = ExoPlayer.Builder(this).setSeekBackIncrementMs(10_000).setSeekForwardIncrementMs(10_000).build()
         player = p

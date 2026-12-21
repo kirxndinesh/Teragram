@@ -8,10 +8,6 @@
         <item quantity="other">%1$s files, %2$s in your Telegram</item>
     </plurals>
     <string name="home_storage_title">In your Telegram</string>
-    <plurals name="home_storage_files">
-        <item quantity="one">%1$s file</item>
-        <item quantity="other">%1$s files</item>
-    </plurals>
     <string name="home_storage_other">Other</string>
     <string name="home_uploading_one">Uploading %1$s to Drive</string>
     <plurals name="home_uploading_count">
@@ -73,7 +69,7 @@
         <item quantity="one">Deleted %1$s item</item>
         <item quantity="other">Deleted %1$s items</item>
     </plurals>
-    <string name="trash_delete_linked_body">They’re removed from your Drive. The original messages in Saved Messages stay.</string>
+    <string name="trash_delete_linked_body">They’re removed from your Drive. The original messages stay where they are in Telegram.</string>
     <string name="trash_delete_body">This deletes the files from your Telegram storage on every device. It can’t be undone.</string>
 
     <!-- Search results -->
@@ -139,5 +135,32 @@
     <string name="media_episode">Episode %1$s</string>
     <string name="media_watched">Watched</string>
     <string name="media_episode_title">%1$s, S%2$s E%3$s</string>
+    <string name="media_episode_short">S%1$d E%2$d</string>
     <string name="media_time_left">%1$s left</string>
+    <string name="viewer_maximize">Maximize</string>
+    <string name="viewer_restore">Restore size</string>
+    <plurals name="files_copied">
+        <item quantity="one">%1$s item copied</item>
+        <item quantity="other">%1$s items copied</item>
+    </plurals>
+    <plurals name="files_cut">
+        <item quantity="one">%1$s item cut</item>
+        <item quantity="other">%1$s items cut</item>
+    </plurals>
+    <plurals name="files_pasted">
+        <item quantity="one">%1$s item pasted</item>
+        <item quantity="other">%1$s items pasted</item>
+    </plurals>
+    <string name="files_cant_move_here">Those items can't move into this folder</string>
+    <string name="files_copy_skipped">Folders and Vault files can't be copied yet. Cut and paste moves them</string>
+    <string name="file_copy_word">copy</string>
+    <string name="wallpaper_custom">Your picture</string>
+    <string name="wallpaper_choose">Choose…</string>
+    <string name="wallpaper_not_picture">That file isn't a picture Teragram can use</string>
+    <string name="settings_home_photo">Photos card on Home</string>
+    <string name="settings_home_photo_slideshow">Slideshow of your newest photos</string>
+    <string name="settings_home_photo_hint">To show one photo instead, open it and choose Show on Home.</string>
+    <string name="settings_home_photo_use_slideshow">Use slideshow</string>
+    <string name="photos_pin_home">Show on Home</string>
+    <string name="photos_unpin_home">Use slideshow on Home</string>
 </resources>

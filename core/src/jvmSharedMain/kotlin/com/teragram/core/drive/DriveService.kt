@@ -7,6 +7,8 @@ import com.teragram.core.stream.ByteSource
 import com.teragram.core.stream.DownloadOwners
 import com.teragram.core.stream.PartedSource
 import com.teragram.core.stream.TdFileStream
+import com.teragram.core.telegram.ChannelInfo
+import com.teragram.core.telegram.ChannelNames
 import com.teragram.core.telegram.DriveChannelKind
 import com.teragram.core.telegram.DriveChannels
 import com.teragram.core.telegram.MessageMedia
@@ -28,6 +30,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
@@ -37,7 +44,21 @@ import java.io.IOException
 
 /** Where the Drive lives in Telegram for this account. */
 @Serializable
-data class DriveLocation(val indexChatId: Long = 0, val storageChatId: Long = 0, val remoteSnapshotOpId: Long = 0, val opsSinceRemoteSnapshot: Int = 0)
+data class DriveLocation(
+    val indexChatId: Long = 0,
+    val storageChatId: Long = 0,
+    val remoteSnapshotOpId: Long = 0,
+    val opsSinceRemoteSnapshot: Int = 0,
+    /** The Movies channel, once this device has made sure the Drive has its folder (D-040). */
+    val moviesChatId: Long = 0,
+    /** Per channel folder: the newest message already brought in, so a file deleted for good stays gone. */
+    val channelMarks: Map<Long, Long> = emptyMap(),
+    /**
+     * Folder channels being emptied into the Recycle Bin, with when that started (epoch seconds), so a
+     * restart picks the job up without forwarding anything twice (D-042, RULES.md §2).
+     */
+    val recycling: Map<Long, Long> = emptyMap(),
+)
 
 /** Whether this account has a Drive yet (ONB-1). */
 sealed interface DriveStatus {
@@ -309,6 +330,7 @@ class DriveService(
             }
             startSync()
             _status.value = DriveStatus.Ready
+            syncJobs += scope.launch { setUpChannels() }
             com.teragram.core.log.AppLog.info("drive", "ready, ${_plain.value.nodes.size} nodes, ${_pending.value} pending")
         } catch (e: kotlinx.coroutines.CancellationException) {
             if (_status.value == DriveStatus.Looking) _status.value = DriveStatus.Unknown
@@ -367,7 +389,160 @@ class DriveService(
         }
         val ok = s.submit(wire)
         maybeWriteRemoteSnapshot(s)
+        // A channel Teragram made follows its folder's name (D-040).
+        if (op is Op.Rename) state.value[op.id]?.takeIf { it.folder && it.chat != 0L }?.let { folder ->
+            scope.launch { runCatching { DriveChannels(session).renameFolderChannel(folder.chat, op.name) } }
+        }
         return ok
+    }
+
+    // ---- Channel folders (D-040) ----
+
+    /**
+     * Makes a folder. A top-level folder gets its own "Name [TG]" channel, and uploads into it go
+     * there; folders inside it use the same channel. If Telegram won't make the channel (offline,
+     * too many channels), it becomes an ordinary folder in the Storage channel.
+     */
+    override suspend fun createFolder(parentId: String, name: String): String? {
+        val id = NodeIds.new()
+        val chat = if (parentId == DriveState.ROOT && state.value.vaultOf(parentId) == null) {
+            runCatching { DriveChannels(session).createFolderChannel(name) }.getOrNull()
+        } else null
+        submit(Op.CreateFolder(id, parentId, name, chat = chat ?: 0, post = chat != null))
+        // The sync engine applies the folder at once, but [state] follows a step later. Finder asks
+        // for a new folder the moment it has made it, and copies files into it: if the send failed
+        // fast (it waits in the outbox), the folder could look missing and Finder stopped the copy
+        // with error -8062 (D-050, suspected from the code). Wait briefly until it shows.
+        val shown = kotlinx.coroutines.withTimeoutOrNull(SHOW_WAIT_MS) { state.first { it[id] != null } }
+        return id.takeIf { shown != null }
+    }
+
+
+    override suspend fun linkableChannels(): List<ChannelInfo> {
+        val ours = setOf(location.storageChatId, location.indexChatId)
+        return DriveChannels(session).linkable().filter { it.chatId !in ours }.sortedBy { it.title.lowercase() }
+    }
+
+    /**
+     * Shows an existing channel as a top-level folder and brings its files in, linked in place
+     * (nothing is re-uploaded or changed). Uploads go to it only if the user created it.
+     */
+    override suspend fun linkChannel(chatId: Long, library: Boolean): String? {
+        if (chatId == 0L || chatId == location.storageChatId || chatId == location.indexChatId) return null
+        state.value.boundChats()[chatId]?.let { existing ->
+            if (library && state.value[existing]?.library != true) submit(Op.Library(existing, true))
+            return existing
+        }
+        val channels = DriveChannels(session)
+        val title = channels.title(chatId) ?: return null
+        val id = NodeIds.new()
+        submit(Op.CreateFolder(id, DriveState.ROOT, ChannelNames.folderName(title), chat = chatId, post = channels.canPost(chatId), lib = library))
+        if (state.value[id] == null) return null
+        // A new folder for this channel brings in all of it, even if an earlier folder for it was deleted.
+        if (location.channelMarks.containsKey(chatId)) {
+            location = location.copy(channelMarks = location.channelMarks - chatId)
+            locationStore.write(location)
+        }
+        syncJobs += scope.launch { runCatching { importChannel(chatId, id) } }
+        return id
+    }
+
+    private suspend fun setUpChannels() {
+        runCatching { ensureMovies() }.onFailure { com.teragram.core.log.AppLog.error("drive", "movies channel", it) }
+        location.recycling.keys.forEach { chat -> scope.launch { recycleChannel(chat) } }
+        syncJobs += scope.launch { watchChannels() }
+        for ((chat, folder) in state.value.boundChats()) {
+            runCatching { importChannel(chat, folder) }.onFailure { com.teragram.core.log.AppLog.error("drive", "channel import", it) }
+        }
+    }
+
+    private val locationLock = Any()
+
+    private fun editLocation(change: (DriveLocation) -> DriveLocation) = synchronized(locationLock) {
+        location = change(location)
+        locationStore.write(location)
+    }
+
+    /**
+     * Empties a deleted folder's channel into the Recycle Bin, then deletes its messages and the channel
+     * (D-042). Every step is checked: if any post can't be forwarded, the channel stays as it is and the
+     * job is tried again on the next start. Posts already in the Bin from an earlier try aren't sent again.
+     */
+    private suspend fun recycleChannel(chat: Long) {
+        val since = location.recycling[chat] ?: return
+        try {
+            val channels = DriveChannels(session)
+            if (!channels.isTeragramFolder(chat)) { editLocation { it.copy(recycling = it.recycling - chat) }; return }
+            val bin = channels.find(DriveChannelKind.Bin, create = true) ?: return
+            val posts = files.history(chat)?.filterNot { files.isService(it) } ?: return
+            val already = files.history(bin)?.filter { it.date >= since - BIN_CLOCK_SLACK_S }
+                ?.mapNotNull { (it.forwardInfo?.origin as? dev.g000sha256.tdl.dto.MessageOriginChannel)?.takeIf { o -> o.chatId == chat }?.messageId }
+                ?.toSet() ?: return
+            val todo = posts.map { it.id }.filter { it !in already }
+            if (!files.forward(bin, chat, todo)) {
+                com.teragram.core.log.AppLog.warn("drive", "recycle: a post couldn't be forwarded; the channel stays")
+                return
+            }
+            files.deleteMessages(chat, posts.map { it.id })
+            if (channels.deleteFolderChannel(chat)) {
+                editLocation { it.copy(recycling = it.recycling - chat, channelMarks = it.channelMarks - chat) }
+                com.teragram.core.log.AppLog.info("drive", "recycle: ${posts.size} posts kept, channel deleted")
+            }
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            com.teragram.core.log.AppLog.error("drive", "recycle", e)
+        }
+    }
+
+    /** The Media library's channel and folder, made once (at setup, or on the first start after D-040). */
+    private suspend fun ensureMovies() {
+        if (location.moviesChatId != 0L) return
+        val chat = DriveChannels(session).find(DriveChannelKind.Movies, create = true) ?: return
+        if (state.value.nodes.values.none { it.folder && it.chat == chat }) {
+            submit(Op.CreateFolder(NodeIds.new(), DriveState.ROOT, MOVIES_FOLDER, chat = chat, post = true, lib = true))
+        }
+        location = location.copy(moviesChatId = chat)
+        locationStore.write(location)
+    }
+
+    /** Brings in what's new in a channel folder since the last time (messages forwarded or posted in Telegram). */
+    private suspend fun importChannel(chat: Long, folderId: String) {
+        val inDrive = state.value.nodes.values.flatMap { n -> n.parts.filter { it.chat == chat }.map { it.msg } }.maxOrNull() ?: 0L
+        val after = maxOf(location.channelMarks[chat] ?: 0L, inDrive)
+        val newest = importChat(chat, folderId, {}, after = after).newest
+        if (newest > (location.channelMarks[chat] ?: 0L)) {
+            location = location.copy(channelMarks = location.channelMarks + (chat to newest))
+            locationStore.write(location)
+        }
+    }
+
+    /** New posts in channel folders show up while the app runs, a couple of seconds later. */
+    @OptIn(FlowPreview::class)
+    private suspend fun watchChannels() {
+        val bound = java.util.concurrent.atomic.AtomicReference(state.value.boundChats())
+        syncJobs += scope.launch { state.map { it.boundChats() }.distinctUntilChanged().collect { bound.set(it) } }
+        session.td.newMessageUpdates
+            .mapNotNull { it.message }
+            .filter { it.sendingState == null && bound.get().containsKey(it.chatId) }
+            .map { it.chatId }
+            .collect { chat ->
+                touchedChats += chat
+                importSoon.trySend(Unit)
+            }
+    }
+
+    private val touchedChats = java.util.concurrent.ConcurrentHashMap.newKeySet<Long>()
+    private val importSoon = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+
+    init {
+        scope.launch {
+            for (tick in importSoon) {
+                kotlinx.coroutines.delay(CHANNEL_SETTLE_MS) // let a burst of forwards arrive first
+                val chats = touchedChats.toList().also { touchedChats.removeAll(it.toSet()) }
+                val bound = state.value.boundChats()
+                for (chat in chats) bound[chat]?.let { folder -> runCatching { importChannel(chat, folder) } }
+            }
+        }
     }
 
     override suspend fun retryPending(): Int = sync?.flush() ?: 0
@@ -391,6 +566,17 @@ class DriveService(
         // Vault: decrypt in memory, never to a file (VAULT_FORMAT.md §7).
         runCatching { open(node).use { src -> ByteArray(src.size.toInt()).also { buf -> var at = 0; while (at < buf.size) { val n = src.read(at.toLong(), buf, at, buf.size - at); if (n < 0) break; at += n } } } }.getOrNull()
     }
+    override suspend fun readHead(node: Node, count: Int): ByteArray? = withContext(Dispatchers.IO) {
+        if (node.folder || node.parts.isEmpty() || count <= 0) return@withContext null
+        runCatching {
+            open(node).use { src ->
+                val buf = ByteArray(minOf(count.toLong(), if (src.size > 0) src.size else node.size).toInt())
+                var at = 0
+                while (at < buf.size) { val n = src.read(at.toLong(), buf, at, buf.size - at); if (n <= 0) break; at += n }
+                if (at == buf.size) buf else buf.copyOf(at)
+            }
+        }.getOrNull()
+    }
     override suspend fun offlineBytes(): Long = withContext(Dispatchers.IO) { offlineStore.totalBytes() }
     override suspend fun clearOffline() = withContext(Dispatchers.IO) { offlineStore.clear() }
 
@@ -401,7 +587,8 @@ class DriveService(
 
     /**
      * Delete forever: removes the node (and everything under it) from the Drive and deletes the
-     * stored Telegram messages. Linked files (imported in place) keep their original messages.
+     * stored Telegram messages. Linked files (imported in place) keep their original messages, and so
+     * does any message a copy elsewhere in the Drive still uses (D-058).
      */
     override suspend fun deleteForever(nodeId: String): Boolean {
         val st = state.value
@@ -409,8 +596,23 @@ class DriveService(
         val ok = submit(Op.Purge(nodeId))
         // Only once the purge is recorded: otherwise the Drive would point at deleted messages.
         if (!ok) return false
-        doomed.filter { !it.linked }.flatMap { it.parts }.groupBy { it.chat }.forEach { (chat, parts) ->
-            if (chat == location.storageChatId) files.deleteMessages(chat, parts.map { it.msg })
+        val channels = DriveChannels(session)
+        // A deleted folder's own "[TG]" channel is emptied into the Recycle Bin and then deleted (D-042):
+        // everything in it, Teragram's uploads and anything posted there, is kept there first.
+        val stillBound = state.value.boundChats().keys
+        val recycle = doomed.filter { it.folder && it.chat != 0L && it.chat !in stillBound }.map { it.chat }.distinct()
+            .filter { runCatching { channels.isTeragramFolder(it) }.getOrDefault(false) }
+        if (recycle.isNotEmpty()) {
+            val now = System.currentTimeMillis() / 1000
+            editLocation { l -> l.copy(recycling = l.recycling + recycle.filter { it !in l.recycling }.associateWith { now }) }
+            recycle.forEach { chat -> scope.launch { recycleChannel(chat) } }
+        }
+        // A message another entry still uses (a copy, D-058) stays: only the last entry over it deletes it.
+        SharedParts.releasable(st.nodes.values, doomed).filter { it.chat !in recycle }.groupBy { it.chat }.forEach { (chat, parts) ->
+            // Teragram's own uploads: in the Storage channel, or in a channel the user created (D-040).
+            // Checked now, not taken from the Drive, so a channel run by someone else is never touched.
+            val ours = chat == location.storageChatId || runCatching { channels.isCreator(chat) }.getOrDefault(false)
+            if (ours) files.deleteMessages(chat, parts.map { it.msg })
         }
         return ok
     }
@@ -452,13 +654,14 @@ class DriveService(
     // ---- Reading file bytes ----
 
     /** A byte source over the whole file (all parts), for players and the loopback server. */
-    fun open(node: Node): ByteSource {
+    /** Opens [node] for reading. [shortReadsFirst]: see TdFileStream's claimOnRead (the network drive). */
+    fun open(node: Node, shortReadsFirst: Boolean = false): ByteSource {
         require(!node.folder && node.parts.isNotEmpty()) { "Not a stored file" }
         val key = if (node.encrypted) (fileKey(node) ?: throw IOException("The Vault is locked")) else null
         try {
             touchIf(key)
             // An offline copy plays from disk, with or without a connection (OFF-2).
-            val base = offlineFile(node)?.let { com.teragram.core.stream.LocalFileSource(it) } ?: openRemote(node)
+            val base = offlineFile(node)?.let { com.teragram.core.stream.LocalFileSource(it) } ?: openRemote(node, shortReadsFirst)
             if (key == null) return base
             val src = com.teragram.core.vault.DecryptingSource(base, key, node.id)
             // The header's length is checked by every record's tag, but only when a record is read:
@@ -472,12 +675,12 @@ class DriveService(
 
     private fun touchIf(key: ByteArray?) { if (key != null) touchVault() }
 
-    private fun openRemote(node: Node): ByteSource {
+    private fun openRemote(node: Node, shortReadsFirst: Boolean = false): ByteSource {
         val parts = node.parts.sortedBy { it.n }
         val ids = runBlocking { parts.map { files.media(it)?.fileId ?: throw IOException("Part ${it.n} of ${node.name} is not available") } }
         val sizes = parts.map { it.size }
-        return if (ids.size == 1) TdFileStream(session, ids[0], scope, streamOwners)
-        else PartedSource(sizes) { i -> TdFileStream(session, ids[i], scope, streamOwners) }
+        return if (ids.size == 1) TdFileStream(session, ids[0], scope, streamOwners, shortReadsFirst)
+        else PartedSource(sizes) { i -> TdFileStream(session, ids[i], scope, streamOwners, shortReadsFirst) }
     }
 
     /** Bytes of [node] already on disk, contiguous from byte [from] (the player's downloaded range). */
@@ -536,9 +739,11 @@ class DriveService(
         val out = ArrayList<Pair<String, MessageMedia>>()
         val folders = DriveChannels(session).findV1Folders()
         if (folders.isEmpty()) return out
-        val parent = folderNamed(DriveState.ROOT, V1_FOLDER)
+        var parent: String? = null
+        val bound = state.value.boundChats()
         for ((chat, name) in folders) {
-            val target = folderNamed(parent, name)
+            // Next to the plain files when Import folders already brought the channel in (D-041).
+            val target = bound[chat] ?: folderNamed(parent ?: folderNamed(DriveState.ROOT, V1_FOLDER).also { parent = it }, name)
             files.searchAll(chat, SearchMessagesFilterDocument()).distinctBy { it.id }.forEach { m ->
                 val media = files.mediaOf(m) ?: return@forEach
                 if (media.caption.startsWith("TDENC") || media.name.endsWith(".tdenc")) out += target to media
@@ -551,17 +756,29 @@ class DriveService(
         state.value.children(parent).firstOrNull { it.folder && it.name == DriveState.cleanName(name) && it.trashedAt == null }?.id
             ?: NodeIds.new().also { submit(Op.CreateFolder(it, parent, name)) }
 
-    private suspend fun importChat(chat: Long, folderId: String, onProgress: (Int) -> Unit): ImportResult {
+    private data class ChatImport(val result: ImportResult, val newest: Long)
+
+    private suspend fun importChat(chat: Long, folderId: String, onProgress: (Int) -> Unit): ImportResult =
+        importChat(chat, folderId, onProgress, after = 0).result
+
+    /** Adds [chat]'s files newer than message [after] to [folderId], linked in place. */
+    private suspend fun importChat(chat: Long, folderId: String, onProgress: (Int) -> Unit, after: Long): ChatImport {
         val known = state.value.nodes.values.flatMap { n -> n.parts.map { it.chat to it.msg } }.toHashSet()
         val messages = listOf(SearchMessagesFilterDocument(), SearchMessagesFilterVideo(), SearchMessagesFilterPhoto(), SearchMessagesFilterAudio())
-            .flatMap { files.searchAll(chat, it) }
+            .flatMap { files.searchAll(chat, it, after = after) }
             .distinctBy { it.id }
+            .filter { it.id > after }
         val ops = ArrayList<Op>()
         var skipped = 0
         for (m in messages.sortedBy { it.id }) {
             if ((chat to m.id) in known) continue
             val media = files.mediaOf(m) ?: continue
             if (media.size <= 0) continue
+            // A part Teragram sent here belongs to a file in the Drive (or an upload still running), never a
+            // file of its own. Forwarded in from elsewhere (a film from the Storage channel into Movies), a
+            // whole one-part file is the user's own copy; a single part of a split file can't stand alone.
+            val tag = CaptionTag.parse(media.caption)
+            if (tag != null && (m.forwardInfo == null || tag.parts > 1)) continue
             if (media.caption.startsWith("TDENC") || media.name.endsWith(".tdenc")) { skipped++; continue }
             ops += Op.CreateFile(
                 id = NodeIds.new(), parent = folderId, name = media.name, size = media.size,
@@ -573,7 +790,7 @@ class DriveService(
             submitAll(batch)
             onProgress(ops.indexOf(batch.last()) + 1)
         }
-        return ImportResult(ops.size, 1, skipped)
+        return ChatImport(ImportResult(ops.size, 1, skipped), messages.maxOfOrNull { it.id } ?: 0L)
     }
 
     fun stop() {
@@ -587,5 +804,11 @@ class DriveService(
         const val SNAPSHOT_TAG = "#tgs1 "
         const val SAVED_FOLDER = "Saved Messages"
         const val V1_FOLDER = "Teragram v1"
+        const val MOVIES_FOLDER = "Movies"
+        const val CHANNEL_SETTLE_MS = 2_000L
+        /** Longest a new folder waits to show in [state]. */
+        const val SHOW_WAIT_MS = 3_000L
+        /** Posts forwarded a moment before the job's clock said it started still count as already in the Bin. */
+        const val BIN_CLOCK_SLACK_S = 300L
     }
 }

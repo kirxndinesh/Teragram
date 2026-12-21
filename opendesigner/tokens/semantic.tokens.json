@@ -4,7 +4,6 @@
       "$type": "fontFamily",
       "text": {
         "$value": [
-          "Host Grotesk",
           "system-ui",
           "-apple-system",
           "Segoe UI",
@@ -36,7 +35,7 @@
       "$type": "fontWeight",
       "$description": "2 weights: body 400, labels 400, headings 600 (DC-L02-15; Energy sets heading weight, S-L06-031).",
       "body": {
-        "$value": 300,
+        "$value": 400,
         "$extensions": {
           "opendesigner": {
             "source": "person"
@@ -44,7 +43,7 @@
         }
       },
       "label": {
-        "$value": 300,
+        "$value": 500,
         "$extensions": {
           "opendesigner": {
             "source": "person"
@@ -102,20 +101,21 @@
       "sm": {
         "$value": {
           "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.12}",
+          "fontSize": "{font.size.13}",
           "fontWeight": "{font.weight.body}",
           "letterSpacing": {
-            "value": 0.24,
+            "value": 0,
             "unit": "px"
           },
-          "lineHeight": 1.3333
+          "lineHeight": 1.3
         },
         "$extensions": {
           "opendesigner": {
             "lineHeightPx": 16,
             "letterSpacingEm": 0.02,
             "use": "Helper text, timestamps, captions.",
-            "avoid": "Anything read at length."
+            "avoid": "Anything read at length.",
+            "source": "person"
           }
         }
       },
@@ -125,37 +125,39 @@
           "fontSize": "{font.size.14}",
           "fontWeight": "{font.weight.body}",
           "letterSpacing": {
-            "value": 0.0,
+            "value": 0,
             "unit": "px"
           },
-          "lineHeight": 1.4286
+          "lineHeight": 1.45
         },
         "$extensions": {
           "opendesigner": {
             "lineHeightPx": 20,
             "letterSpacingEm": 0.0,
             "use": "Default UI text: forms, tables, descriptions.",
-            "avoid": "Long articles when body.lg exists."
+            "avoid": "Long articles when body.lg exists.",
+            "source": "person"
           }
         }
       },
       "lg": {
         "$value": {
           "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.17}",
+          "fontSize": "{font.size.15}",
           "fontWeight": "{font.weight.body}",
           "letterSpacing": {
-            "value": 0.0,
+            "value": 0,
             "unit": "px"
           },
-          "lineHeight": 1.4118
+          "lineHeight": 1.45
         },
         "$extensions": {
           "opendesigner": {
             "lineHeightPx": 24,
             "letterSpacingEm": 0.0,
             "use": "Long-form reading, onboarding copy.",
-            "avoid": "Dense tables and forms."
+            "avoid": "Dense tables and forms.",
+            "source": "person"
           }
         }
       }
@@ -165,12 +167,12 @@
         "$value": {
           "fontFamily": "{font.family.text}",
           "fontSize": "{font.size.12}",
-          "fontWeight": "{font.weight.label}",
+          "fontWeight": "{font.weight.body}",
           "letterSpacing": {
-            "value": 0.72,
+            "value": 0,
             "unit": "px"
           },
-          "lineHeight": 1.3333
+          "lineHeight": 1.3
         },
         "$extensions": {
           "opendesigner": {
@@ -178,27 +180,29 @@
             "letterSpacingEm": 0.06,
             "use": "Overlines in capitals with wide tracking (DC-L02-18).",
             "avoid": "Sentences; scripts without case.",
-            "textTransform": "uppercase"
+            "textTransform": "uppercase",
+            "source": "person"
           }
         }
       },
       "md": {
         "$value": {
           "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.12}",
+          "fontSize": "{font.size.13}",
           "fontWeight": "{font.weight.label}",
           "letterSpacing": {
-            "value": 0.24,
+            "value": 0,
             "unit": "px"
           },
-          "lineHeight": 1.3333
+          "lineHeight": 1.3
         },
         "$extensions": {
           "opendesigner": {
             "lineHeightPx": 16,
             "letterSpacingEm": 0.02,
             "use": "Small control labels, badges, dense tabs.",
-            "avoid": "Body text."
+            "avoid": "Body text.",
+            "source": "person"
           }
         }
       },
@@ -208,30 +212,31 @@
           "fontSize": "{font.size.14}",
           "fontWeight": "{font.weight.label}",
           "letterSpacing": {
-            "value": 0.0,
+            "value": 0,
             "unit": "px"
           },
-          "lineHeight": 1.4286
+          "lineHeight": 1.4
         },
         "$extensions": {
           "opendesigner": {
             "lineHeightPx": 20,
             "letterSpacingEm": 0.0,
             "use": "Button and control labels.",
-            "avoid": "Headings."
+            "avoid": "Headings.",
+            "source": "person"
           }
         }
       },
       "cta": {
         "$value": {
           "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.17}",
-          "fontWeight": "{font.weight.label}",
+          "fontSize": "{font.size.14}",
+          "fontWeight": "{font.weight.heading}",
           "letterSpacing": {
-            "value": 0.0,
+            "value": 0,
             "unit": "px"
           },
-          "lineHeight": 1.4118
+          "lineHeight": 1.3
         },
         "$extensions": {
           "opendesigner": {
@@ -239,7 +244,8 @@
             "letterSpacingEm": 0.0,
             "use": "Call-to-action buttons: sentence case, one filled per view.",
             "avoid": "Capitals; body text.",
-            "case": "sentence"
+            "case": "sentence",
+            "source": "person"
           }
         }
       }
@@ -247,21 +253,22 @@
     "code": {
       "sm": {
         "$value": {
-          "fontFamily": "{font.family.mono}",
-          "fontSize": "{font.size.12}",
-          "fontWeight": "{font.weight.body}",
+          "fontFamily": "{font.family.text}",
+          "fontSize": "{font.size.10}",
+          "fontWeight": "{font.weight.heading}",
           "letterSpacing": {
-            "value": 0.24,
+            "value": 0.3,
             "unit": "px"
           },
-          "lineHeight": 1.3333
+          "lineHeight": 1.2
         },
         "$extensions": {
           "opendesigner": {
             "lineHeightPx": 16,
             "letterSpacingEm": 0.02,
             "use": "Inline values, dense code rows.",
-            "avoid": "Paragraphs."
+            "avoid": "Paragraphs.",
+            "source": "person"
           }
         }
       },
@@ -290,13 +297,13 @@
       "sm": {
         "$value": {
           "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.14}",
+          "fontSize": "{font.size.15}",
           "fontWeight": "{font.weight.heading}",
           "letterSpacing": {
-            "value": 0.0,
+            "value": 0,
             "unit": "px"
           },
-          "lineHeight": 1.4286
+          "lineHeight": 1.4
         },
         "$extensions": {
           "opendesigner": {
@@ -311,13 +318,13 @@
       "md": {
         "$value": {
           "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.17}",
+          "fontSize": "{font.size.18}",
           "fontWeight": "{font.weight.heading}",
           "letterSpacing": {
-            "value": -0.34,
+            "value": -0.27,
             "unit": "px"
           },
-          "lineHeight": 1.4118
+          "lineHeight": 1.3
         },
         "$extensions": {
           "opendesigner": {
@@ -332,13 +339,13 @@
       "lg": {
         "$value": {
           "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.20}",
+          "fontSize": "{font.size.21}",
           "fontWeight": "{font.weight.heading}",
           "letterSpacing": {
-            "value": -0.4,
+            "value": -0.42,
             "unit": "px"
           },
-          "lineHeight": 1.4
+          "lineHeight": 1.3
         },
         "$extensions": {
           "opendesigner": {
@@ -354,14 +361,14 @@
     "headline": {
       "sm": {
         "$value": {
-          "fontFamily": "{font.family.display}",
-          "fontSize": "{font.size.29}",
+          "fontFamily": "{font.family.text}",
+          "fontSize": "{font.size.27}",
           "fontWeight": "{font.weight.heading}",
           "letterSpacing": {
-            "value": -0.58,
+            "value": -0.54,
             "unit": "px"
           },
-          "lineHeight": 1.2414
+          "lineHeight": 1.1
         },
         "$extensions": {
           "opendesigner": {
@@ -375,14 +382,14 @@
       },
       "md": {
         "$value": {
-          "fontFamily": "{font.family.display}",
-          "fontSize": "{font.size.35}",
-          "fontWeight": "{font.weight.heading}",
+          "fontFamily": "{font.family.text}",
+          "fontSize": "{font.size.33}",
+          "fontWeight": "{font.weight.body}",
           "letterSpacing": {
-            "value": -0.7,
+            "value": -0.99,
             "unit": "px"
           },
-          "lineHeight": 1.2571
+          "lineHeight": 1.05
         },
         "$extensions": {
           "opendesigner": {
@@ -398,14 +405,14 @@
     "display": {
       "md": {
         "$value": {
-          "fontFamily": "{font.family.display}",
-          "fontSize": "{font.size.display-md}",
-          "fontWeight": "{font.weight.heading}",
+          "fontFamily": "{font.family.text}",
+          "fontSize": "{font.size.54}",
+          "fontWeight": "{font.weight.body}",
           "letterSpacing": {
-            "value": -0.96,
+            "value": -1.62,
             "unit": "px"
           },
-          "lineHeight": 1.0833
+          "lineHeight": 1.05
         },
         "$extensions": {
           "opendesigner": {
@@ -416,7 +423,8 @@
             "fluid": {
               "minPx": 32,
               "maxPx": 48
-            }
+            },
+            "source": "person"
           }
         }
       },
@@ -568,6 +576,47 @@
         }
       }
     },
+    "app": {
+      "icon": {
+        "$value": {
+          "value": 66,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "icon-phone": {
+        "$value": {
+          "value": 60,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "tile": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
     "breakpoint": {
       "detail": {
         "$value": {
@@ -609,6 +658,36 @@
         }
       }
     },
+    "content": {
+      "max": {
+        "$value": {
+          "value": 1040,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "dialog": {
+      "max": {
+        "$value": {
+          "value": 440,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
     "elevation": {
       "card": {
         "$value": {
@@ -634,6 +713,446 @@
           "opendesigner": {
             "source": "person"
           }
+        }
+      }
+    },
+    "files": {
+      "col-date": {
+        "$value": {
+          "value": 170,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "col-kind": {
+        "$value": {
+          "value": 110,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "col-size": {
+        "$value": {
+          "value": 90,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "icon-height": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "icon-width": {
+        "$value": {
+          "value": 70,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "search": {
+        "$value": {
+          "value": 210,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "thumb-height": {
+        "$value": {
+          "value": 76,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "thumb-width": {
+        "$value": {
+          "value": 92,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "tile": {
+        "$value": {
+          "value": 124,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "tile-phone": {
+        "$value": {
+          "value": 100,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "menu": {
+      "min": {
+        "$value": {
+          "value": 210,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "photos": {
+      "cell": {
+        "$value": {
+          "value": 132,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "cell-phone": {
+        "$value": {
+          "value": 88,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "row": {
+      "file": {
+        "$value": {
+          "value": 46,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "file-head": {
+        "$value": {
+          "value": 38,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "search": {
+      "palette": {
+        "$value": {
+          "value": 620,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "pill": {
+        "$value": {
+          "value": 420,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "settings": {
+      "body": {
+        "$value": {
+          "value": 760,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "sidebar": {
+      "files": {
+        "$value": {
+          "value": 228,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "settings": {
+        "$value": {
+          "value": 250,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "text": {
+      "widget": {
+        "figure": {
+          "$value": {
+            "value": 22,
+            "unit": "px"
+          },
+          "$type": "dimension",
+          "$description": "Added by a person (engine.py set).",
+          "$extensions": {
+            "opendesigner": {
+              "source": "person"
+            }
+          }
+        },
+        "hero": {
+          "$value": {
+            "value": 36,
+            "unit": "px"
+          },
+          "$type": "dimension",
+          "$description": "Added by a person (engine.py set).",
+          "$extensions": {
+            "opendesigner": {
+              "source": "person"
+            }
+          }
+        },
+        "label": {
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          },
+          "$type": "dimension",
+          "$description": "Added by a person (engine.py set).",
+          "$extensions": {
+            "opendesigner": {
+              "source": "person"
+            }
+          }
+        },
+        "total": {
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          },
+          "$type": "dimension",
+          "$description": "Added by a person (engine.py set).",
+          "$extensions": {
+            "opendesigner": {
+              "source": "person"
+            }
+          }
+        },
+        "unit": {
+          "$value": {
+            "value": 18,
+            "unit": "px"
+          },
+          "$type": "dimension",
+          "$description": "Added by a person (engine.py set).",
+          "$extensions": {
+            "opendesigner": {
+              "source": "person"
+            }
+          }
+        }
+      }
+    },
+    "wallpaper": {
+      "swatch": {
+        "$value": {
+          "value": 136,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "widget": {
+      "height": {
+        "$value": {
+          "value": 146,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "min": {
+        "$value": {
+          "value": 178,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "window": {
+      "head": {
+        "$value": {
+          "value": 60,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "max-height": {
+        "$value": {
+          "value": 880,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      },
+      "max-width": {
+        "$value": {
+          "value": 1240,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
+    "wordmark": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$type": "dimension",
+      "$description": "Added by a person (engine.py set).",
+      "$extensions": {
+        "opendesigner": {
+          "source": "person"
         }
       }
     }
@@ -758,7 +1277,7 @@
   },
   "radius": {
     "$type": "dimension",
-    "$description": "Radius scale snapped to 0, 2, 4, 6, 8, 12, 16, 20, 24, 28, 32 plus full (LEVERS B9, [inferred] ratios checked against Atlassian).",
+    "$description": "Radius scale snapped to 0, 2, 4, 6, 8, 12, 16, 20, 24, 28, 32 plus full (LEVERS B9, [inferred] ratios checked against Atlassian). 10 added: a radius chosen between the steps (overrides.radius.*).",
     "$extensions": {
       "opendesigner": {
         "evidence": [
@@ -775,19 +1294,27 @@
       "$description": "Checkboxes, tags, small badges."
     },
     "control": {
-      "$value": "{radius.full}",
+      "$value": "{radius.10}",
       "$description": "Buttons and ctas, inputs, selects, chips, toggles, tabs, carousel arrows: one corner for all of them (Roundness dial or Q-shape-01, DC-L04-02)."
     },
     "control-sm": {
-      "$value": "{radius.full}",
-      "$description": "Controls under 32px tall drop one step (Fluent, S-L04-007)."
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Controls under 32px tall drop one step (Fluent, S-L04-007).",
+      "$extensions": {
+        "opendesigner": {
+          "source": "person"
+        }
+      }
     },
     "container": {
-      "$value": "{radius.28}",
+      "$value": "{radius.16}",
       "$description": "Cards, panels, photos and media: one corner for all of them."
     },
     "overlay": {
-      "$value": "{radius.32}",
+      "$value": "{radius.24}",
       "$description": "Dialogs, sheets, popovers."
     },
     "person": {
@@ -796,17 +1323,27 @@
     },
     "nested": {
       "$value": {
-        "value": 12,
+        "value": 10,
         "unit": "px"
       },
-      "$description": "Inner radius for an element inset by space.inset.lg inside a container: max(outer - padding, smallest step) (DC-L04-05)."
+      "$description": "Inner radius for an element inset by space.inset.lg inside a container: max(outer - padding, smallest step) (DC-L04-05).",
+      "$extensions": {
+        "opendesigner": {
+          "source": "person"
+        }
+      }
     },
     "focus": {
       "$value": {
-        "value": 9999,
+        "value": 12,
         "unit": "px"
       },
-      "$description": "Focus ring radius = control radius + ring offset (Atlassian radius + 2px, S-L04-016)."
+      "$description": "Focus ring radius = control radius + ring offset (Atlassian radius + 2px, S-L04-016).",
+      "$extensions": {
+        "opendesigner": {
+          "source": "person"
+        }
+      }
     }
   },
   "border": {
@@ -1033,6 +1570,21 @@
     }
   },
   "component": {
+    "slideshow": {
+      "duration": {
+        "$value": {
+          "value": 5000,
+          "unit": "ms"
+        },
+        "$type": "duration",
+        "$description": "Added by a person (engine.py set).",
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
+        }
+      }
+    },
     "toast": {
       "duration": {
         "$value": {
@@ -1187,13 +1739,12 @@
     },
     "scale": {
       "enter": {
-        "$value": 0.95,
+        "$value": 0.975,
         "$type": "number",
-        "$description": "Added by standard STD-enter-exit-origin-01.",
+        "$description": "Added by a person (engine.py set).",
         "$extensions": {
           "opendesigner": {
-            "source": "standard",
-            "standard": "STD-enter-exit-origin-01"
+            "source": "person"
           }
         }
       },

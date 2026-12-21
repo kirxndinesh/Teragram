@@ -92,8 +92,13 @@
       },
       "md": {
         "$value": {
-          "value": 40,
+          "value": 36,
           "unit": "px"
+        },
+        "$extensions": {
+          "opendesigner": {
+            "source": "person"
+          }
         }
       },
       "lg": {

@@ -34,13 +34,9 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.X
 import com.teragram.core.drive.Node
-import com.teragram.ui.components.MiddleText
 import com.teragram.ui.app.PdfPages
 import com.teragram.ui.app.ScreenContext
 import com.teragram.ui.app.formatCount
@@ -60,10 +56,10 @@ private const val MAX_RENDER_WIDTH_PX = 1_600
 
 /**
  * The PDF reader (PRV-4): pages render one by one as they scroll into view, on a background
- * thread, at the panel's width. Read-only; download is one click away.
+ * thread, at the panel's width. Read-only; download is one click away. It fills the preview window.
  */
 @Composable
-fun PdfPreview(ctx: ScreenContext, node: Node, onClose: () -> Unit) {
+fun PdfReader(ctx: ScreenContext, node: Node, chrome: ViewerChrome, onClose: () -> Unit, modifier: Modifier = Modifier) {
     var pdf by remember(node.id) { mutableStateOf<PdfPages?>(null) }
     var failed by remember(node.id) { mutableStateOf(false) }
     LaunchedEffect(node.id) {
@@ -75,18 +71,13 @@ fun PdfPreview(ctx: ScreenContext, node: Node, onClose: () -> Unit) {
     val list = rememberLazyListState()
     val page by remember { derivedStateOf { list.firstVisibleItemIndex + 1 } }
 
-    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Column(Modifier.fillMaxSize().background(Tg.colors.surfaceSunken)) {
-            Row(Modifier.fillMaxWidth().background(Tg.colors.surfaceRaised).padding(Tg.space.spaceInsetSm), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).padding(horizontal = Tg.space.spaceInsetSm)) {
-                    MiddleText(node.name, style = Tg.type.titleSm, color = Tg.colors.textPrimary)
-                    Text(
-                        pdf?.let { stringResource(Res.string.pdf_position, formatCount(page), formatCount(it.pageCount), node.facts()) } ?: node.facts(),
-                        style = Tg.type.bodySm.copy(fontFeatureSettings = "tnum"), color = Tg.colors.textSecondary, maxLines = 1,
-                    )
-                }
+    Column(modifier.fillMaxSize().background(Tg.colors.surfaceSunken)) {
+            ViewerBar(
+                node.name,
+                pdf?.let { stringResource(Res.string.pdf_position, formatCount(page), formatCount(it.pageCount), node.facts()) } ?: node.facts(),
+                chrome, onClose, background = Tg.colors.surfaceRaised,
+            ) {
                 TgIconButton(Lucide.Download, stringResource(Res.string.common_download), { ctx.scope.launch { ctx.transfers.download(node); ctx.say(Res.string.preview_downloading, node.name) } })
-                TgIconButton(Lucide.X, stringResource(Res.string.common_close), onClose)
             }
             val doc = pdf
             when {
@@ -105,8 +96,7 @@ fun PdfPreview(ctx: ScreenContext, node: Node, onClose: () -> Unit) {
                     stringResource(Res.string.pdf_cant_preview),
                     style = Tg.type.bodyMd, color = Tg.colors.textSecondary, modifier = Modifier.padding(Tg.space.spaceInsetXl),
                 )
-                else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Tg.colors.bgActionPrimary) }
-            }
+            else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Tg.colors.bgActionPrimary) }
         }
     }
 }

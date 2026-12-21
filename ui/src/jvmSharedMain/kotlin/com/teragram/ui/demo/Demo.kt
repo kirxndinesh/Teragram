@@ -45,8 +45,8 @@ object DemoData {
             Op.CreateFolder("docs", "root", "Documents"),
             Op.CreateFolder("photos", "root", "Photos"),
             Op.CreateFolder("trip", "photos", "Goa trip 2025"),
-            Op.CreateFolder("films", "root", "Films"),
-            Op.CreateFolder("shows", "root", "Shows"),
+            Op.CreateFolder("films", "root", "Movies", chat = DEMO_MOVIES_CHAT, post = true, lib = true),
+            Op.CreateFolder("shows", "root", "Shows", chat = DEMO_SHOWS_CHAT, lib = true),
             Op.CreateFolder("empty", "root", "Empty folder"),
             Op.CreateFolder("vault", "root", "Private"),
             Op.VaultCreate("vault", com.teragram.core.drive.VaultKdf(65_536, 3, 1, "ZGVtbw=="), "demo", "demo"),
@@ -68,6 +68,10 @@ object DemoData {
             file("d2", "docs", "Tax return 2025–26 final FINAL (2).pdf", 800_000, 20),
             file("d3", "docs", "بطاقة الهوية.pdf", 1 * MB, 60),
             file("d4", "docs", "notes.md", 4_000, 5),
+            file("d6", "docs", "Poster final v3.psd", 180 * MB, 4),
+            file("d7", "docs", "Brand guide 2026.ai", 24 * MB, 7),
+            file("d8", "docs", "logo-mark.svg", 6_000, 2),
+            file("d9", "docs", "FontPack-3-0-2.zip", 7_500_000, 1),
             file("d5", "docs", "Project backup 2026-11.zip", 14 * GB, 6, parts = 4),
             file("r1", "root", "Read me first.txt", 2_000, 0),
             file("t1", "docs", "Old invoice.pdf", 300_000, 200),
@@ -87,7 +91,7 @@ object DemoData {
     fun worstState(): DriveState {
         val ops = ArrayList<Op>()
         val longName = "Kozhikode family wedding — haldi, mehendi, sangeet, ceremony and reception — every camera (Canon R6, Sony A7 IV, two iPhones, the drone) — raw files and the edits Anjali sent back in January"
-        ops += Op.CreateFolder("w-long", "root", longName)
+        ops += Op.CreateFolder("w-long", "root", longName, lib = true)
         ops += file("wl1", "w-long", "DSC09876.JPG", 12 * MB, 0)
         ops += file("wl2", "w-long", "2026-12-01 Reception — full uncut recording from the balcony camera (part 3 of 7).mp4", 61 * GB, 0, parts = 31)
         ops += Op.Position("wl2", ms = 5 * 3_600_000L, dur = 10 * 3_600_000L + 4 * 60_000, at = now)
@@ -147,6 +151,12 @@ class DemoApp(updateAvailable: Boolean = false) : AppApi {
     override val accountName: StateFlow<String> = MutableStateFlow("Demo account")
     override suspend fun signOut() {}
     override val backupsAvailable = true
+    // D-050: the Settings group as it looks with a mounted drive and two copies waiting (no server in the demo).
+    override val networkDriveAvailable = true
+    // Shipped builds carry the app's own TMDB key (D-053), so the demo shows that version of Settings.
+    override val tmdbBuiltIn = true
+    override val networkDrive: StateFlow<com.teragram.core.dav.DriveAddress?> = MutableStateFlow(com.teragram.core.dav.DriveAddress("demo", "demo", "demo"))
+    override val networkDriveWaiting: StateFlow<Int> = MutableStateFlow(2)
     override val backups: StateFlow<List<com.teragram.core.backup.BackupRule>> = MutableStateFlow(
         listOf(
             com.teragram.core.backup.BackupRule("b1", "/Users/demo/Documents/Work", "docs", files = List(214) { "f$it" to com.teragram.core.backup.BackedUp(1, 1, "x") }.toMap(), lastPassAt = System.currentTimeMillis() - 120_000),
@@ -166,7 +176,11 @@ class DemoApp(updateAvailable: Boolean = false) : AppApi {
     override suspend fun checkForUpdates(): Boolean? = true
 }
 
-class DemoDrive(initial: DriveState = DemoData.state(), pendingOps: Int = 0, vaultOpen: Boolean = false) : DriveApi {
+const val DEMO_MOVIES_CHAT = -1001L
+const val DEMO_SHOWS_CHAT = -1002L
+
+/** [videoFrames] false: videos come without a frame, like a file Telegram stored as a plain document. */
+class DemoDrive(initial: DriveState = DemoData.state(), pendingOps: Int = 0, vaultOpen: Boolean = false, private val videoFrames: Boolean = true) : DriveApi {
     private val _state = MutableStateFlow(initial)
     override val status: StateFlow<DriveStatus> = MutableStateFlow(DriveStatus.Ready)
     override val state: StateFlow<DriveState> = _state.asStateFlow()
@@ -181,12 +195,39 @@ class DemoDrive(initial: DriveState = DemoData.state(), pendingOps: Int = 0, vau
         return 1
     }
     override suspend fun importV1(onProgress: (Int) -> Unit) = com.teragram.core.app.ImportResult(0, 0, 0)
+
+    override suspend fun createFolder(parentId: String, name: String): String? {
+        val id = NodeIds.new()
+        val chat = if (parentId == DriveState.ROOT) -next else 0L
+        submit(Op.CreateFolder(id, parentId, name, chat = chat, post = chat != 0L))
+        return id
+    }
+
+    override suspend fun linkableChannels(): List<com.teragram.core.telegram.ChannelInfo> = listOf(
+        com.teragram.core.telegram.ChannelInfo(DEMO_MOVIES_CHAT, "Movies [TG]", 1, creator = true),
+        com.teragram.core.telegram.ChannelInfo(DEMO_SHOWS_CHAT, "Shows", 3, creator = false),
+        com.teragram.core.telegram.ChannelInfo(-1003, "Classic cinema archive", 1, creator = true),
+        com.teragram.core.telegram.ChannelInfo(-1005, "Tax papers [TD]", 1, creator = true, v1 = true),
+        com.teragram.core.telegram.ChannelInfo(-1004, "Malayalam New Releases HD — official channel for every weekly release, trailers and songs", 1_284_311, creator = false),
+    )
+
+    override suspend fun linkChannel(chatId: Long, library: Boolean): String? {
+        _state.value.boundChats()[chatId]?.let { id -> if (library) submit(Op.Library(id, true)); return id }
+        val channel = linkableChannels().firstOrNull { it.chatId == chatId } ?: return null
+        val id = NodeIds.new()
+        submit(Op.CreateFolder(id, DriveState.ROOT, com.teragram.core.telegram.ChannelNames.folderName(channel.title), chat = chatId, post = channel.creator, lib = library))
+        submit(Op.CreateFile(NodeIds.new(), id, "Nayakan (1987).mkv", 3L * 1024 * 1024 * 1024, "video/x-matroska", parts = listOf(PartRef(chatId, 1, 1, 1)), linked = true, at = System.currentTimeMillis()))
+        return id
+    }
     // Made-up thumbnails, so pictures and their shapes show in the demo and the renders.
     private val thumbs = java.util.concurrent.ConcurrentHashMap<Int, Triple<Int, Int, Int>>()
 
     override suspend fun media(node: Node): MessageMedia? {
         val kind = com.teragram.core.media.FileKinds.of(node.name, node.mime, node.folder)
-        if (kind != com.teragram.core.media.FileKind.Image && kind != com.teragram.core.media.FileKind.Video || node.encrypted) return null
+        // PDF, PSD and AI get a made-up picture too, as the app makes them from the file (D-064).
+        val tagged = com.teragram.core.media.FileKinds.typeTag(node.name) != null
+        if (kind != com.teragram.core.media.FileKind.Image && kind != com.teragram.core.media.FileKind.Video && !tagged || node.encrypted) return null
+        if (kind == com.teragram.core.media.FileKind.Video && !videoFrames) return null
         val (w, h) = DemoImages.shape(node.id, kind == com.teragram.core.media.FileKind.Video)
         val fileId = (node.id.hashCode() and 0x7fffffff) % 1_000_000 + 1
         thumbs[fileId] = Triple(node.id.hashCode(), w, h)

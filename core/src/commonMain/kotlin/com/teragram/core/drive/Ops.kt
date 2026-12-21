@@ -24,8 +24,28 @@ data class PartRef(
 sealed interface Op {
     val id: String
 
+    /**
+     * A folder. With [chat] it is backed by a Telegram channel (D-040): the channel's files show in it,
+     * and when [post] is set, uploads into it (and its subfolders) are sent to that channel instead of
+     * the Storage channel. [lib] puts its videos in the Media library.
+     */
     @Serializable @SerialName("mkdir")
-    data class CreateFolder(override val id: String, val parent: String, val name: String) : Op
+    data class CreateFolder(
+        override val id: String,
+        val parent: String,
+        val name: String,
+        val chat: Long = 0,
+        val post: Boolean = false,
+        val lib: Boolean = false,
+    ) : Op
+
+    /** Shows a folder's videos in the Media library, or stops showing them (D-040). */
+    @Serializable @SerialName("lib")
+    data class Library(override val id: String, val on: Boolean) : Op
+
+    /** How far a photo is turned clockwise for display, 0, 90, 180 or 270 (D-044); the file never changes. */
+    @Serializable @SerialName("rot")
+    data class Rotate(override val id: String, val degrees: Int) : Op
 
     @Serializable @SerialName("put")
     data class CreateFile(

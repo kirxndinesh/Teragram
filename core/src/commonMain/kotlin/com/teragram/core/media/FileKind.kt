@@ -4,6 +4,14 @@ package com.teragram.core.media
 enum class FileKind { Folder, Video, Image, Audio, Pdf, Text, Archive, Document, Other }
 
 object FileKinds {
+    /** Pictures the app can draw itself; RAW and HEIC files stay in the Drive but not in Photos (D-044). */
+    private val drawable = setOf("jpg", "jpeg", "png", "gif", "webp", "bmp")
+
+    fun previewable(name: String, mime: String): Boolean {
+        val ext = name.substringAfterLast('.', "").lowercase()
+        return if (ext.isNotEmpty() && '.' in name) ext in drawable else mime.lowercase() in setOf("image/jpeg", "image/png", "image/gif", "image/webp", "image/bmp")
+    }
+
     private val video = setOf("mp4", "m4v", "mov", "mkv", "webm", "avi", "ts", "m2ts", "wmv", "flv", "mpg", "mpeg", "3gp", "ogv")
     private val image = setOf("jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "bmp", "tif", "tiff", "avif", "dng", "cr2", "nef", "arw", "raw")
     private val audio = setOf("mp3", "m4a", "aac", "flac", "wav", "ogg", "opus", "wma", "aiff")
@@ -12,6 +20,16 @@ object FileKinds {
     private val document = setOf("doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "pages", "numbers", "key", "rtf", "epub")
 
     fun extension(name: String): String = name.substringAfterLast('.', "").lowercase().take(8)
+
+    /** Formats whose tile shows a picture made from the file, with a type tag in a corner (D-064). */
+    private val tagged = setOf("heic", "heif", "psd", "psb", "pdf", "ai", "svg")
+
+    /** The tag a tile shows over this file's picture ("PSD"), or null for files without one. */
+    fun typeTag(name: String): String? = extension(name).takeIf { '.' in name && it in tagged }?.uppercase()
+
+    /** Files a tile tries to show a picture for: photos, videos, and the tagged formats (D-064). */
+    fun thumbnailable(name: String, mime: String): Boolean =
+        of(name, mime).let { it == FileKind.Image || it == FileKind.Video || it == FileKind.Pdf } || typeTag(name) != null
 
     fun of(name: String, mime: String, folder: Boolean = false): FileKind {
         if (folder) return FileKind.Folder

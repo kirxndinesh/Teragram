@@ -11,3 +11,6 @@ actual fun decodeImageBitmap(bytes: ByteArray, maxDimension: Int): ImageBitmap? 
     while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxDimension) sample *= 2
     BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()
 }.getOrNull()
+
+// Android has no built-in SVG renderer; SVG tiles keep their icon there (D-064).
+actual fun decodeSvgBitmap(bytes: ByteArray, maxDimension: Int): ImageBitmap? = null

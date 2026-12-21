@@ -3,7 +3,7 @@
 How work runs in this project. Every agent follows it. Written by OpenDesigner on 2026-12-01; edit it to fit.
 
 <!-- od:now: the engine rewrites this block after each command that changes the system; engine.py status prints it -->
-**Now:** step 1 Discover. **Waiting for the owner:** a yes at gate 1 on the brief. **Next:** fill in the brief in PROTOCOL.md and show it. Last engine command: `build` (2026-12-15).
+**Now:** step 1 Discover. **Waiting for the owner:** a yes at gate 1 on the brief. **Next:** fill in the brief in PROTOCOL.md and show it. Last engine command: `feedback` (2026-12-16).
 <!-- /od:now -->
 
 After a context reset or in a new session, read the Now line first. The engine keeps it current; everything else here is yours to edit.

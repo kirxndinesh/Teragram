@@ -42,12 +42,12 @@
           "icon": "#00652c"
         },
         "dark": {
-          "text": "#5cd57d",
-          "bg": "#263b2a",
-          "bgBold": "#07ab4f",
-          "onBold": "#141414",
-          "border": "#32a657",
-          "icon": "#5cd57d"
+          "text": "#3fd18b",
+          "bg": "#173327",
+          "bgBold": "#3fd18b",
+          "onBold": "#06210f",
+          "border": "#2b7a55",
+          "icon": "#3fd18b"
         }
       }
     },
@@ -89,12 +89,12 @@
           "icon": "#845d00"
         },
         "dark": {
-          "text": "#fecf7f",
-          "bg": "#3e3526",
-          "bgBold": "#e6b55d",
-          "onBold": "#141414",
-          "border": "#b48b40",
-          "icon": "#fecf7f"
+          "text": "#ffb547",
+          "bg": "#3a2b18",
+          "bgBold": "#ffb547",
+          "onBold": "#2a1a02",
+          "border": "#8a6327",
+          "icon": "#ffb547"
         }
       }
     },
@@ -137,12 +137,12 @@
           "icon": "#a82321"
         },
         "dark": {
-          "text": "#ffa89e",
-          "bg": "#49302d",
-          "bgBold": "#ed6d62",
-          "onBold": "#141414",
-          "border": "#e07167",
-          "icon": "#ffa89e"
+          "text": "#ff8a8a",
+          "bg": "#3a1c1e",
+          "bgBold": "#ff6464",
+          "onBold": "#2a0505",
+          "border": "#c85a5c",
+          "icon": "#ff8a8a"
         }
       }
     },
@@ -183,12 +183,12 @@
           "icon": "#005c8a"
         },
         "dark": {
-          "text": "#73c6ff",
-          "bg": "#173a50",
-          "bgBold": "#009de6",
-          "onBold": "#141414",
-          "border": "#009ae1",
-          "icon": "#73c6ff"
+          "text": "#6aa8ff",
+          "bg": "#1d2638",
+          "bgBold": "#6aa8ff",
+          "onBold": "#04142a",
+          "border": "#3d5f8f",
+          "icon": "#6aa8ff"
         }
       }
     }

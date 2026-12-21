@@ -73,6 +73,8 @@ class BackupService(
     /** Starts backing up [folder] into a new Drive folder under "Backups". Returns the rule. */
     suspend fun add(folder: File): BackupRule? {
         if (!folder.isDirectory) return null
+        // The Drive's network drive, or any network drive: backing it up would copy the Drive into itself.
+        if (runCatching { Files.getFileStore(folder.toPath()).type().lowercase() }.getOrNull() in NETWORK_FILE_SYSTEMS) return null
         val path = folder.canonicalPath
         if (_rules.value.any { it.localPath == path }) return null
         val parent = folderNamed(DriveState.ROOT, BACKUPS_FOLDER) ?: return null
@@ -165,13 +167,18 @@ class BackupService(
     private fun scan(root: File): List<LocalEntry>? {
         val out = ArrayList<LocalEntry>()
         val base = root.toPath()
+        // Stay on the folder's own disk (like `find -xdev`): a drive mounted inside it is not part of
+        // it — above all the Drive's own network drive (D-050), which would be uploaded into itself.
+        val home = runCatching { Files.getFileStore(base) }.getOrNull()
         val stack = ArrayDeque(listOf(root))
         while (stack.isNotEmpty()) {
             val dir = stack.removeLast()
             val children = dir.listFiles() ?: continue
             for (f in children) {
                 if (BackupPlan.ignored(f.name) || Files.isSymbolicLink(f.toPath())) continue
-                if (Files.isDirectory(f.toPath(), LinkOption.NOFOLLOW_LINKS)) stack.add(f)
+                if (Files.isDirectory(f.toPath(), LinkOption.NOFOLLOW_LINKS)) {
+                    if (home == null || runCatching { Files.getFileStore(f.toPath()) }.getOrNull() == home) stack.add(f)
+                }
                 else if (f.isFile && f.length() > 0) {
                     out += LocalEntry(base.relativize(f.toPath()).joinToString("/"), f.length(), f.lastModified())
                     if (out.size > MAX_FILES) return null
@@ -199,6 +206,8 @@ class BackupService(
 
     companion object {
         const val BACKUPS_FOLDER = "Backups"
+        /** File-system types never backed up (D-050): network drives, the Teragram drive among them. */
+        private val NETWORK_FILE_SYSTEMS = setOf("webdav", "smbfs", "nfs", "afpfs", "ftp")
         /** The problem key when the mass-delete guard paused a backup (SYN-3). */
         const val GUARD_KEY = "core_backup_guard"
         const val PASS_EVERY_MS = 60_000L

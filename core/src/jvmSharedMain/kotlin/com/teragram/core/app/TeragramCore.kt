@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -43,6 +44,8 @@ class Account(
     val transfers: TransferQueue,
     internal val scope: CoroutineScope,
     val backups: com.teragram.core.backup.BackupService?,
+    /** Desktop: the Drive as Finder sees it, and its upload cache (D-050). */
+    val inbox: com.teragram.core.dav.DriveDav? = null,
 )
 
 /**
@@ -56,6 +59,8 @@ class TeragramCore(
     private val platform: TransferPlatform,
     /** Desktop: back up local folders (SYN-1). Android has no folder backup yet. */
     private val folderBackup: Boolean = false,
+    /** macOS: the Drive as a network drive Finder mounts (D-050). Windows and Android: not yet. */
+    private val driveInFileManager: Boolean = false,
 ) : AppApi {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -71,6 +76,39 @@ class TeragramCore(
     )
 
     private val settingsStore = JsonStore(File(dataDir, "settings.json"), Settings.serializer()) { Settings() }
+    private val tmdb by lazy { com.teragram.core.media.Tmdb(File(dataDir, "cache").restrictToOwner()) }
+
+    // The wallpaper picture lives in the app's own folder under a new name each time, so the
+    // screen sees the change; the older copy is removed once the new one is in place.
+    private val wallpaperDir = File(dataDir, "wallpaper")
+    private val _customWallpaper = kotlinx.coroutines.flow.MutableStateFlow(
+        wallpaperDir.listFiles { f -> f.isFile && f.name.startsWith("custom-") }?.maxByOrNull { it.name }
+    )
+    override val customWallpaper: kotlinx.coroutines.flow.StateFlow<File?> = _customWallpaper
+
+    override suspend fun setCustomWallpaper(source: File): Boolean = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        if (!source.isFile || source.length() == 0L || source.length() > MAX_WALLPAPER_BYTES) return@withContext false
+        runCatching {
+            wallpaperDir.mkdirs(); wallpaperDir.restrictToOwner()
+            val next = File(wallpaperDir, "custom-${System.currentTimeMillis()}")
+            val tmp = File(wallpaperDir, "incoming.tmp")
+            source.copyTo(tmp, overwrite = true)
+            java.nio.file.Files.move(tmp.toPath(), next.toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+            wallpaperDir.listFiles { f -> f.isFile && f != next }?.forEach { it.delete() }
+            _customWallpaper.value = next
+            updateSettings { it.copy(wallpaper = CUSTOM_WALLPAPER) }
+            true
+        }.getOrDefault(false)
+    }
+
+    override val tmdbBuiltIn: Boolean get() = com.teragram.core.telegram.BuildCredentials.TMDB_KEY.isNotBlank()
+    /** The user's own key wins; otherwise the app's (D-053). Empty when posters are off. */
+    private fun tmdbKey(): String = settings.value.let { s ->
+        // D-062: only the app's own key, built in from local.properties; a key once typed into Settings is no longer used.
+        if (!s.tmdbPosters) "" else com.teragram.core.telegram.BuildCredentials.TMDB_KEY
+    }
+    override suspend fun tmdbArt(title: String, year: Int?, show: Boolean) = tmdb.art(title, year, show, tmdbKey())
+    override suspend fun tmdbImage(path: String, size: String) = if (tmdbKey().isBlank()) null else tmdb.image(path, size)
     private val _settings = MutableStateFlow(settingsStore.read())
     override val settings: StateFlow<Settings> = _settings.asStateFlow()
 
@@ -117,6 +155,54 @@ class TeragramCore(
                 delay(60 * 60_000L)
             }
         }
+    }
+
+    // ---- Network drive (D-050) ----
+
+    override val networkDriveAvailable: Boolean get() = driveInFileManager
+    private val _networkDrive = MutableStateFlow<com.teragram.core.dav.DriveAddress?>(null)
+    override val networkDrive: StateFlow<com.teragram.core.dav.DriveAddress?> = _networkDrive.asStateFlow()
+    /** The running server, so sign-out can stop it before rescuing the cache. */
+    @Volatile private var davServer: com.teragram.core.dav.DavServer? = null
+    private val _networkDriveWaiting = MutableStateFlow(0)
+    override val networkDriveWaiting: StateFlow<Int> = _networkDriveWaiting.asStateFlow()
+
+    /** Runs the WebDAV server while the setting is on; the desktop app mounts its address. */
+    private suspend fun serveNetworkDrive(drive: DriveService, inbox: com.teragram.core.dav.DriveDav, accountScope: CoroutineScope) {
+        accountScope.launch {
+            while (true) { _networkDriveWaiting.value = inbox.waiting.size; delay(1_000) }
+        }
+        // Finder gives up on a drive that answers "not ready" while mounting: publish it once the Drive is loaded.
+        drive.status.first { it == com.teragram.core.drive.DriveStatus.Ready }
+        try {
+            settings.map { it.networkDrive }.distinctUntilChanged().collect { on ->
+                // Unpublish first so the desktop app ejects the drive, then stop the server.
+                _networkDrive.value = null
+                davServer?.let { delay(2_000); it.close() }
+                davServer = null
+                if (on) davServer = com.teragram.core.dav.DavServer(inbox).also { _networkDrive.value = it.address }
+            }
+        } finally {
+            _networkDrive.value = null
+            davServer?.close()
+            davServer = null
+            _networkDriveWaiting.value = 0
+        }
+    }
+
+    private fun davDrive(drive: DriveService) = object : com.teragram.core.dav.DavDrive {
+        override val state get() = drive.state
+        override val pending get() = drive.pending
+        override fun ready() = drive.status.value == com.teragram.core.drive.DriveStatus.Ready
+        override suspend fun submit(op: Op) = drive.submit(op)
+        override suspend fun createFolder(parentId: String, name: String) = drive.createFolder(parentId, name)
+        override fun open(node: Node) = drive.open(node, shortReadsFirst = true)
+    }
+
+    private fun davUploads(transfers: TransferQueue) = object : com.teragram.core.dav.DavUploads {
+        override val items get() = transfers.items
+        override suspend fun upload(file: File, folderId: String) = transfers.uploadOne(file, folderId, deleteAfter = false)
+        override suspend fun cancel(id: String) = transfers.cancel(id)
     }
 
     // ---- Folder backup (SYN-1) ----
@@ -178,7 +264,10 @@ class TeragramCore(
         val drive = DriveService(session, TelegramFiles(session, accountScope), dir, accountScope)
         val transfers = TransferQueue(drive, platform, dir, accountScope, settings.value.parallelTransfers)
         val backups = if (folderBackup) com.teragram.core.backup.BackupService(drive, transfers, dir, accountScope).also { it.start() } else null
-        _account.value = Account(me.id, drive, transfers, accountScope, backups)
+        // The upload cache runs whether or not the drive is mounted, so files copied in always finish.
+        val inbox = if (driveInFileManager) com.teragram.core.dav.DriveDav(davDrive(drive), davUploads(transfers), dir).also { it.start(accountScope) } else null
+        _account.value = Account(me.id, drive, transfers, accountScope, backups, inbox)
+        if (inbox != null) accountScope.launch { serveNetworkDrive(drive, inbox, accountScope) }
         accountScope.launch { drive.connect(create = false) }
         accountScope.launch { keepOfflineCopies(drive, transfers) }
     }
@@ -216,7 +305,20 @@ class TeragramCore(
         // In the app's own scope: the screen that asked closes as soon as the account does.
         scope.launch {
             val userId = _account.value?.userId
+            val inbox = _account.value?.inbox
+            // D-050: stop taking files in and let requests in flight finish, then close the account.
+            inbox?.close()
+            davServer?.close()
             closeAccount()
+            // Files copied in through Finder that haven't uploaded go to Downloads, not away.
+            val rescue = inbox?.rescue { file, name -> platform.deliver(file, name, "application/octet-stream") }
+            if (rescue != null && rescue.moved > 0) com.teragram.core.log.AppLog.info("drive-inbox", "sign-out: ${rescue.moved} waiting files moved to Downloads")
+            if (rescue != null && rescue.failed > 0) {
+                // Couldn't move some: keep the cache beside the app's data rather than delete the only copy.
+                val kept = File(dataDir, "drive-inbox-unsent-${System.currentTimeMillis()}")
+                runCatching { java.nio.file.Files.move(inbox.cacheDir.toPath(), kept.toPath()) }
+                com.teragram.core.log.AppLog.warn("drive-inbox", "sign-out: ${rescue.failed} waiting files kept in the app's data folder")
+            }
             session.logOut()
             if (userId != null) File(dataDir, "accounts/$userId").deleteRecursively()
         }.join()
@@ -262,3 +364,9 @@ class TeragramCore(
         scope.cancel()
     }
 }
+
+/** Pictures bigger than this aren't taken as a wallpaper (a wallpaper never needs more). */
+private const val MAX_WALLPAPER_BYTES = 40L * 1024 * 1024
+
+/** The `wallpaper` setting's value for the user's own picture. */
+const val CUSTOM_WALLPAPER = "custom"

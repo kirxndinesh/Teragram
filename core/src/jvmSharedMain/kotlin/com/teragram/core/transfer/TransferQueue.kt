@@ -68,6 +68,8 @@ data class Transfer(
     /** Vault uploads: the Vault, and the file key sealed with the Vault's key (never stored in the clear). */
     val vaultId: String = "",
     val sealedKey: String = "",
+    /** The channel the parts go to, fixed when queued so a retry looks where it sent (D-040); 0 = Storage. */
+    val chat: Long = 0,
 ) {
     val active: Boolean get() = status == TransferStatus.Queued || status == TransferStatus.Preparing || status == TransferStatus.Running
     val fraction: Float get() = if (size <= 0) 0f else (done.toFloat() / size).coerceIn(0f, 1f)
@@ -124,8 +126,7 @@ class TransferQueue(
     }
 
     private suspend fun uploadFolder(dir: File, parentId: String, deleteAfter: Boolean) {
-        val id = NodeIds.new()
-        drive.submit(Op.CreateFolder(id, parentId, dir.name))
+        val id = drive.createFolder(parentId, dir.name) ?: return
         dir.listFiles()?.sortedBy { it.name.lowercase() }?.forEach { child ->
             if (child.name.startsWith(".")) return@forEach
             if (child.isDirectory) uploadFolder(child, id, deleteAfter) else enqueueUpload(child, id, deleteAfter)
@@ -134,7 +135,7 @@ class TransferQueue(
 
     private suspend fun enqueueUpload(f: File, folderId: String, deleteAfter: Boolean): Transfer {
         val t = Transfer(
-            id = NodeIds.new(), kind = TransferKind.Upload, name = f.name, size = f.length(),
+            id = NodeIds.new(), kind = TransferKind.Upload, name = f.name, size = f.length(), chat = drive.state.value.uploadChat(folderId),
             createdAt = System.currentTimeMillis(), sourcePath = f.absolutePath, deleteSourceAfter = deleteAfter,
             folderId = folderId, nodeId = NodeIds.new(), mime = FileKinds.mimeFor(f.name),
             // Fixed now: whatever happens later (a lock, a restart), this file is only ever sent encrypted.
@@ -271,7 +272,7 @@ class TransferQueue(
             }
         }
         val srcLength = src.length()
-        val storage = drive.storageChatId
+        val storage = target(t)
         if (storage == 0L) throw TransferError(UserText("core_drive_not_set_up", english = "The Drive isn't set up yet."))
         update(t.id) { it.copy(status = TransferStatus.Running) }
 
@@ -313,6 +314,9 @@ class TransferQueue(
     }
 
     /** After a restart, a part may already be in Telegram: adopt it instead of sending it again (TRF-5). */
+    /** Where [t]'s parts go: the channel chosen when it was queued, else the Storage channel. */
+    private fun target(t: Transfer): Long = if (t.chat != 0L) t.chat else drive.storageChatId
+
     private suspend fun findUploadedPart(storage: Long, nodeId: String, n: Int, count: Int, length: Long): Long? =
         files.search(storage, nodeId).firstOrNull { m ->
             val doc = m.content as? MessageDocument ?: return@firstOrNull false
@@ -337,7 +341,7 @@ class TransferQueue(
         } else null
         val caption = if (vault) CaptionTag(t.nodeId, n, t.partCount, "", null).encode()
         else CaptionTag(t.nodeId, n, t.partCount, t.sha256.take(16), t.name).encode()
-        val pending = files.sendDocument(drive.storageChatId, path, caption, thumb)
+        val pending = files.sendDocument(target(t), path, caption, thumb)
             ?: throw TransferError(UserText("core_upload_refused", english = "Telegram didn't accept the upload."))
         val progress = scope.launch {
             files.states(pending.uploadFileId).collect { s ->
@@ -348,7 +352,7 @@ class TransferQueue(
         try {
             return files.awaitSent(pending.tempMessageId) ?: throw TransferError(UserText("core_part_failed", listOf("$n"), "Upload of part $n failed. Retry to continue."))
         } catch (e: CancellationException) {
-            withContext(NonCancellable) { files.cancelSend(drive.storageChatId, pending.tempMessageId) }
+            withContext(NonCancellable) { files.cancelSend(target(t), pending.tempMessageId) }
             throw e
         } finally {
             progress.cancel()

@@ -128,6 +128,32 @@
       },
       "override": true
     },
+    "color.bg.item-alt": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 0.018,
+        "hex": "#ffffff"
+      },
+      "override": true
+    },
+    "color.bg.item-hover": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 0.045,
+        "hex": "#ffffff"
+      },
+      "override": true
+    },
     "color.brandPlacement": {
       "value": "accent-only+content-layer",
       "dial": "brandPresence",
@@ -202,6 +228,126 @@
           0.8039
         ],
         "hex": "#f2e7cd"
+      },
+      "override": true
+    },
+    "color.icon.kind-archive": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7882,
+          0.5843,
+          0.2902
+        ],
+        "hex": "#c9954a"
+      },
+      "override": true
+    },
+    "color.icon.kind-audio": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.651,
+          0.4196,
+          1.0
+        ],
+        "hex": "#a66bff"
+      },
+      "override": true
+    },
+    "color.icon.kind-code": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2471,
+          0.6549,
+          0.8392
+        ],
+        "hex": "#3fa7d6"
+      },
+      "override": true
+    },
+    "color.icon.kind-doc": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3098,
+          0.549,
+          1.0
+        ],
+        "hex": "#4f8cff"
+      },
+      "override": true
+    },
+    "color.icon.kind-image": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2471,
+          0.749,
+          0.498
+        ],
+        "hex": "#3fbf7f"
+      },
+      "override": true
+    },
+    "color.icon.kind-pdf": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9373,
+          0.2941,
+          0.2471
+        ],
+        "hex": "#ef4b3f"
+      },
+      "override": true
+    },
+    "color.icon.kind-sheet": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1843,
+          0.6588,
+          0.4157
+        ],
+        "hex": "#2fa86a"
+      },
+      "override": true
+    },
+    "color.icon.kind-slides": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9412,
+          0.549,
+          0.1804
+        ],
+        "hex": "#f08c2e"
+      },
+      "override": true
+    },
+    "color.icon.kind-text": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5412,
+          0.5804,
+          0.651
+        ],
+        "hex": "#8a94a6"
+      },
+      "override": true
+    },
+    "color.icon.kind-video": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8784,
+          0.3373,
+          0.4235
+        ],
+        "hex": "#e0566c"
       },
       "override": true
     },
@@ -394,6 +540,55 @@
       },
       "override": true
     },
+    "color.surface.doc-fold": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8353,
+          0.8118,
+          0.7882
+        ],
+        "hex": "#d5cfc9"
+      },
+      "override": true
+    },
+    "color.surface.doc-page": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9529,
+          0.9373,
+          0.9216
+        ],
+        "hex": "#f3efeb"
+      },
+      "override": true
+    },
+    "color.surface.dock": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1176,
+          0.0902,
+          0.1098
+        ],
+        "hex": "#1e171c",
+        "alpha": 0.5
+      },
+      "override": true
+    },
+    "color.surface.folder-back": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8118,
+          0.4196,
+          0.1725
+        ],
+        "hex": "#cf6b2c"
+      },
+      "override": true
+    },
     "color.surface.folder-blue": {
       "value": {
         "colorSpace": "srgb",
@@ -415,6 +610,18 @@
           0.9098
         ],
         "hex": "#3e73e8"
+      },
+      "override": true
+    },
+    "color.surface.folder-front": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.6118,
+          0.3098
+        ],
+        "hex": "#ff9c4f"
       },
       "override": true
     },
@@ -514,6 +721,265 @@
       },
       "override": true
     },
+    "color.surface.glass": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0863,
+          0.0667,
+          0.0784
+        ],
+        "hex": "#161114",
+        "alpha": 0.64
+      },
+      "override": true
+    },
+    "color.surface.glass-fallback": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.102,
+          0.0824,
+          0.0941
+        ],
+        "hex": "#1a1518"
+      },
+      "override": true
+    },
+    "color.surface.glass-hover": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1333,
+          0.1059,
+          0.1216
+        ],
+        "hex": "#221b1f",
+        "alpha": 0.72
+      },
+      "override": true
+    },
+    "color.surface.glass-line": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.09
+      },
+      "override": true
+    },
+    "color.surface.glass-line-strong": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.16
+      },
+      "override": true
+    },
+    "color.surface.glass-strong": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0863,
+          0.0667,
+          0.0824
+        ],
+        "hex": "#161115",
+        "alpha": 0.78
+      },
+      "override": true
+    },
+    "color.surface.tone-files": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.6039,
+          0.302
+        ],
+        "hex": "#ff9a4d"
+      },
+      "override": true
+    },
+    "color.surface.tone-files-deep": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9412,
+          0.4627,
+          0.1686
+        ],
+        "hex": "#f0762b"
+      },
+      "override": true
+    },
+    "color.surface.tone-glass": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.14
+      },
+      "override": true
+    },
+    "color.surface.tone-home": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4157,
+          0.6157,
+          1.0
+        ],
+        "hex": "#6a9dff"
+      },
+      "override": true
+    },
+    "color.surface.tone-home-deep": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2667,
+          0.4471,
+          0.8902
+        ],
+        "hex": "#4472e3"
+      },
+      "override": true
+    },
+    "color.surface.tone-icon": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      },
+      "override": true
+    },
+    "color.surface.tone-media": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.5608,
+          0.7216
+        ],
+        "hex": "#ff8fb8"
+      },
+      "override": true
+    },
+    "color.surface.tone-media-deep": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6078,
+          0.3608,
+          1.0
+        ],
+        "hex": "#9b5cff"
+      },
+      "override": true
+    },
+    "color.surface.tone-photos": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8353,
+          0.4784,
+          0.902
+        ],
+        "hex": "#d57ae6"
+      },
+      "override": true
+    },
+    "color.surface.tone-photos-deep": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6784,
+          0.3098,
+          0.7765
+        ],
+        "hex": "#ad4fc6"
+      },
+      "override": true
+    },
+    "color.surface.tone-settings": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6196,
+          0.6353,
+          0.6745
+        ],
+        "hex": "#9ea2ac"
+      },
+      "override": true
+    },
+    "color.surface.tone-settings-deep": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4157,
+          0.4314,
+          0.4745
+        ],
+        "hex": "#6a6e79"
+      },
+      "override": true
+    },
+    "color.surface.tone-usage": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2353,
+          0.8118,
+          0.5882
+        ],
+        "hex": "#3ccf96"
+      },
+      "override": true
+    },
+    "color.surface.tone-usage-deep": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1059,
+          0.6471,
+          0.4549
+        ],
+        "hex": "#1ba574"
+      },
+      "override": true
+    },
+    "color.surface.window-dim": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hex": "#000000",
+        "alpha": 0.18
+      },
+      "override": true
+    },
     "color.surfaces": {
       "value": "neutral+one-accent",
       "dial": "colorfulness",
@@ -538,6 +1004,13 @@
         "S-L06-072"
       ],
       "inferred": true
+    },
+    "component.slideshow.duration": {
+      "value": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "override": true
     },
     "component.toast.duration": {
       "value": {
@@ -619,11 +1092,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1843,
-          0.4196,
-          0.9373
+          1.0,
+          0.5412,
+          0.2392
         ],
-        "hex": "#2f6bef"
+        "hex": "#ff8a3d"
       },
       "override": true
     },
@@ -631,11 +1104,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1451,
-          0.349,
-          0.8392
+          1.0,
+          0.6431,
+          0.4
         ],
-        "hex": "#2559d6"
+        "hex": "#ffa466"
       },
       "override": true
     },
@@ -643,11 +1116,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1216,
-          0.2941,
-          0.7216
+          0.902,
+          0.4353,
+          0.1333
         ],
-        "hex": "#1f4bb8"
+        "hex": "#e66f22"
       },
       "override": true
     },
@@ -655,11 +1128,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1686,
-          0.1686,
-          0.1686
+          0.2275,
+          0.1412,
+          0.102
         ],
-        "hex": "#2b2b2b"
+        "hex": "#3a241a"
       },
       "override": true
     },
@@ -667,11 +1140,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1922,
-          0.1922,
-          0.1922
+          0.2824,
+          0.1686,
+          0.1098
         ],
-        "hex": "#313131"
+        "hex": "#482b1c"
       },
       "override": true
     },
@@ -679,11 +1152,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.2196,
-          0.2196,
-          0.2196
+          0.3373,
+          0.1961,
+          0.1216
         ],
-        "hex": "#383838"
+        "hex": "#56321f"
       },
       "override": true
     },
@@ -691,11 +1164,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1843,
-          0.4196,
-          0.9373
+          1.0,
+          0.5412,
+          0.2392
         ],
-        "hex": "#2f6bef"
+        "hex": "#ff8a3d"
       },
       "override": true
     },
@@ -703,11 +1176,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1451,
-          0.349,
-          0.8392
+          1.0,
+          0.6431,
+          0.4
         ],
-        "hex": "#2559d6"
+        "hex": "#ffa466"
       },
       "override": true
     },
@@ -715,11 +1188,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1216,
-          0.2941,
-          0.7216
+          0.902,
+          0.4353,
+          0.1333
         ],
-        "hex": "#1f4bb8"
+        "hex": "#e66f22"
       },
       "override": true
     },
@@ -727,11 +1200,275 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1843,
-          0.4196,
-          0.9373
+          1.0,
+          0.5412,
+          0.2392
         ],
-        "hex": "#2f6bef"
+        "hex": "#ff8a3d"
+      },
+      "override": true
+    },
+    "dark:color.bg.danger.bold": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.3922,
+          0.3922
+        ],
+        "hex": "#ff6464"
+      },
+      "override": true
+    },
+    "dark:color.bg.danger.bold-hover": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.4784,
+          0.4784
+        ],
+        "hex": "#ff7a7a"
+      },
+      "override": true
+    },
+    "dark:color.bg.danger.bold-pressed": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9098,
+          0.3294,
+          0.3294
+        ],
+        "hex": "#e85454"
+      },
+      "override": true
+    },
+    "dark:color.bg.danger.subtle": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2275,
+          0.1098,
+          0.1176
+        ],
+        "hex": "#3a1c1e"
+      },
+      "override": true
+    },
+    "dark:color.bg.disabled": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1098,
+          0.0941,
+          0.1059
+        ],
+        "hex": "#1c181b"
+      },
+      "override": true
+    },
+    "dark:color.bg.field": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1333,
+          0.1176,
+          0.1294
+        ],
+        "hex": "#221e21"
+      },
+      "override": true
+    },
+    "dark:color.bg.info.bold": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4157,
+          0.6588,
+          1.0
+        ],
+        "hex": "#6aa8ff"
+      },
+      "override": true
+    },
+    "dark:color.bg.info.bold-hover": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.502,
+          0.7137,
+          1.0
+        ],
+        "hex": "#80b6ff"
+      },
+      "override": true
+    },
+    "dark:color.bg.info.bold-pressed": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3333,
+          0.5804,
+          0.9176
+        ],
+        "hex": "#5594ea"
+      },
+      "override": true
+    },
+    "dark:color.bg.info.subtle": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1137,
+          0.149,
+          0.2196
+        ],
+        "hex": "#1d2638"
+      },
+      "override": true
+    },
+    "dark:color.bg.inverse": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9647,
+          0.9451,
+          0.9255
+        ],
+        "hex": "#f6f1ec"
+      },
+      "override": true
+    },
+    "dark:color.bg.neutral.subtle": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1333,
+          0.1176,
+          0.1294
+        ],
+        "hex": "#221e21"
+      },
+      "override": true
+    },
+    "dark:color.bg.neutral.subtle-hover": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1804,
+          0.1647,
+          0.1765
+        ],
+        "hex": "#2e2a2d"
+      },
+      "override": true
+    },
+    "dark:color.bg.neutral.subtle-pressed": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2275,
+          0.2118,
+          0.2235
+        ],
+        "hex": "#3a3639"
+      },
+      "override": true
+    },
+    "dark:color.bg.success.bold": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2471,
+          0.8196,
+          0.5451
+        ],
+        "hex": "#3fd18b"
+      },
+      "override": true
+    },
+    "dark:color.bg.success.bold-hover": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3216,
+          0.8471,
+          0.5961
+        ],
+        "hex": "#52d898"
+      },
+      "override": true
+    },
+    "dark:color.bg.success.bold-pressed": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2,
+          0.7216,
+          0.4706
+        ],
+        "hex": "#33b878"
+      },
+      "override": true
+    },
+    "dark:color.bg.success.subtle": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.2,
+          0.1529
+        ],
+        "hex": "#173327"
+      },
+      "override": true
+    },
+    "dark:color.bg.warning.bold": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.7098,
+          0.2784
+        ],
+        "hex": "#ffb547"
+      },
+      "override": true
+    },
+    "dark:color.bg.warning.bold-hover": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.7529,
+          0.4
+        ],
+        "hex": "#ffc066"
+      },
+      "override": true
+    },
+    "dark:color.bg.warning.bold-pressed": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9176,
+          0.6353,
+          0.2
+        ],
+        "hex": "#eaa233"
+      },
+      "override": true
+    },
+    "dark:color.bg.warning.subtle": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2275,
+          0.1686,
+          0.0941
+        ],
+        "hex": "#3a2b18"
       },
       "override": true
     },
@@ -739,11 +1476,35 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.3098,
-          0.4275,
-          0.6902
+          0.5373,
+          0.302,
+          0.1569
         ],
-        "hex": "#4f6db0"
+        "hex": "#894d28"
+      },
+      "override": true
+    },
+    "dark:color.border.danger": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7843,
+          0.3529,
+          0.3608
+        ],
+        "hex": "#c85a5c"
+      },
+      "override": true
+    },
+    "dark:color.border.default": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2353,
+          0.2157,
+          0.2235
+        ],
+        "hex": "#3c3739"
       },
       "override": true
     },
@@ -751,11 +1512,35 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.6627,
-          0.7647,
-          1.0
+          1.0,
+          0.5412,
+          0.2392
         ],
-        "hex": "#a9c3ff"
+        "hex": "#ff8a3d"
+      },
+      "override": true
+    },
+    "dark:color.border.info": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2392,
+          0.3725,
+          0.5608
+        ],
+        "hex": "#3d5f8f"
+      },
+      "override": true
+    },
+    "dark:color.border.input": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4667,
+          0.4471,
+          0.4549
+        ],
+        "hex": "#777274"
       },
       "override": true
     },
@@ -763,11 +1548,23 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1647,
-          0.1647,
+          0.1725,
+          0.1529,
           0.1647
         ],
-        "hex": "#2a2a2a"
+        "hex": "#2c272a"
+      },
+      "override": true
+    },
+    "dark:color.border.strong": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4667,
+          0.4471,
+          0.4549
+        ],
+        "hex": "#777274"
       },
       "override": true
     },
@@ -775,11 +1572,35 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1804,
-          0.1804,
-          0.1804
+          0.1725,
+          0.1529,
+          0.1647
         ],
-        "hex": "#2e2e2e"
+        "hex": "#2c272a"
+      },
+      "override": true
+    },
+    "dark:color.border.success": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1686,
+          0.4784,
+          0.3333
+        ],
+        "hex": "#2b7a55"
+      },
+      "override": true
+    },
+    "dark:color.border.warning": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5412,
+          0.3882,
+          0.1529
+        ],
+        "hex": "#8a6327"
       },
       "override": true
     },
@@ -847,11 +1668,23 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.6627,
-          0.7647,
-          1.0
+          1.0,
+          0.5412,
+          0.2392
         ],
-        "hex": "#a9c3ff"
+        "hex": "#ff8a3d"
+      },
+      "override": true
+    },
+    "dark:color.icon.default": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7216,
+          0.702,
+          0.6902
+        ],
+        "hex": "#b8b3b0"
       },
       "override": true
     },
@@ -859,11 +1692,36 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          1.0,
-          1.0,
-          1.0
+          0.1137,
+          0.0549,
+          0.0157
         ],
-        "hex": "#ffffff"
+        "hex": "#1d0e04"
+      },
+      "override": true
+    },
+    "dark:color.icon.subtle": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5451,
+          0.5255,
+          0.5176
+        ],
+        "hex": "#8b8684"
+      },
+      "override": true
+    },
+    "dark:color.overlay.scrim": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hex": "#000000",
+        "alpha": 0.45
       },
       "override": true
     },
@@ -871,11 +1729,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.0863,
-          0.0863,
-          0.0863
+          0.051,
+          0.0392,
+          0.0471
         ],
-        "hex": "#161616"
+        "hex": "#0d0a0c"
       },
       "override": true
     },
@@ -883,11 +1741,24 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.0863,
-          0.0863,
-          0.0863
+          0.051,
+          0.0392,
+          0.0471
         ],
-        "hex": "#161616"
+        "hex": "#0d0a0c"
+      },
+      "override": true
+    },
+    "dark:color.surface.base": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.0627,
+          0.0745
+        ],
+        "hex": "#141013",
+        "alpha": 0.92
       },
       "override": true
     },
@@ -1011,15 +1882,51 @@
       },
       "override": true
     },
+    "dark:color.surface.nav": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0941,
+          0.0784,
+          0.0863
+        ],
+        "hex": "#181416"
+      },
+      "override": true
+    },
+    "dark:color.surface.overlay": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1412,
+          0.1176,
+          0.1333
+        ],
+        "hex": "#241e22"
+      },
+      "override": true
+    },
     "dark:color.surface.raised": {
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.1294,
-          0.1294,
-          0.1294
+          0.1098,
+          0.0941,
+          0.1059
         ],
-        "hex": "#212121"
+        "hex": "#1c181b"
+      },
+      "override": true
+    },
+    "dark:color.surface.sunken": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0588,
+          0.0471,
+          0.0549
+        ],
+        "hex": "#0f0c0e"
       },
       "override": true
     },
@@ -1027,11 +1934,59 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.6627,
-          0.7647,
+          1.0,
+          0.6039,
+          0.3333
+        ],
+        "hex": "#ff9a55"
+      },
+      "override": true
+    },
+    "dark:color.text.danger": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.5412,
+          0.5412
+        ],
+        "hex": "#ff8a8a"
+      },
+      "override": true
+    },
+    "dark:color.text.disabled": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4196,
+          0.4039,
+          0.3961
+        ],
+        "hex": "#6b6765"
+      },
+      "override": true
+    },
+    "dark:color.text.info": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4157,
+          0.6588,
           1.0
         ],
-        "hex": "#a9c3ff"
+        "hex": "#6aa8ff"
+      },
+      "override": true
+    },
+    "dark:color.text.inverse": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.0627,
+          0.0745
+        ],
+        "hex": "#141013"
       },
       "override": true
     },
@@ -1039,11 +1994,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          0.6627,
-          0.7647,
-          1.0
+          1.0,
+          0.702,
+          0.3608
         ],
-        "hex": "#a9c3ff"
+        "hex": "#ffb35c"
       },
       "override": true
     },
@@ -1051,11 +2006,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          1.0,
-          1.0,
-          1.0
+          0.1137,
+          0.0549,
+          0.0157
         ],
-        "hex": "#ffffff"
+        "hex": "#1d0e04"
       },
       "override": true
     },
@@ -1063,11 +2018,11 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          1.0,
-          1.0,
-          1.0
+          0.1137,
+          0.0549,
+          0.0157
         ],
-        "hex": "#ffffff"
+        "hex": "#1d0e04"
       },
       "override": true
     },
@@ -1075,11 +2030,119 @@
       "value": {
         "colorSpace": "srgb",
         "components": [
-          1.0,
-          1.0,
-          1.0
+          0.1137,
+          0.0549,
+          0.0157
         ],
-        "hex": "#ffffff"
+        "hex": "#1d0e04"
+      },
+      "override": true
+    },
+    "dark:color.text.on-danger": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1647,
+          0.0196,
+          0.0196
+        ],
+        "hex": "#2a0505"
+      },
+      "override": true
+    },
+    "dark:color.text.on-info": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0157,
+          0.0784,
+          0.1647
+        ],
+        "hex": "#04142a"
+      },
+      "override": true
+    },
+    "dark:color.text.on-success": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0235,
+          0.1294,
+          0.0588
+        ],
+        "hex": "#06210f"
+      },
+      "override": true
+    },
+    "dark:color.text.on-warning": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1647,
+          0.102,
+          0.0078
+        ],
+        "hex": "#2a1a02"
+      },
+      "override": true
+    },
+    "dark:color.text.primary": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9647,
+          0.9451,
+          0.9255
+        ],
+        "hex": "#f6f1ec"
+      },
+      "override": true
+    },
+    "dark:color.text.secondary": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7216,
+          0.702,
+          0.6902
+        ],
+        "hex": "#b8b3b0"
+      },
+      "override": true
+    },
+    "dark:color.text.success": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2471,
+          0.8196,
+          0.5451
+        ],
+        "hex": "#3fd18b"
+      },
+      "override": true
+    },
+    "dark:color.text.tertiary": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5451,
+          0.5255,
+          0.5176
+        ],
+        "hex": "#8b8684"
+      },
+      "override": true
+    },
+    "dark:color.text.warning": {
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.7098,
+          0.2784
+        ],
+        "hex": "#ffb547"
       },
       "override": true
     },
@@ -1128,6 +2191,76 @@
       ],
       "inferred": false
     },
+    "font.size.10": {
+      "value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "font.size.12": {
+      "value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "font.size.13": {
+      "value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "font.size.14": {
+      "value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "font.size.15": {
+      "value": {
+        "value": 15,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "font.size.18": {
+      "value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "font.size.21": {
+      "value": {
+        "value": 21,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "font.size.27": {
+      "value": {
+        "value": 27,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "font.size.33": {
+      "value": {
+        "value": 33,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "font.size.54": {
+      "value": {
+        "value": 54,
+        "unit": "px"
+      },
+      "override": true
+    },
     "font.size.input": {
       "value": {
         "value": 16,
@@ -1140,11 +2273,11 @@
       "override": true
     },
     "font.weight.body": {
-      "value": 300,
+      "value": 400,
       "override": true
     },
     "font.weight.label": {
-      "value": 300,
+      "value": 500,
       "override": true
     },
     "haptics.intensity": {
@@ -1222,6 +2355,13 @@
       },
       "override": true
     },
+    "motion.duration.layer": {
+      "value": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "override": true
+    },
     "motion.duration.long": {
       "value": {
         "value": 250,
@@ -1232,6 +2372,13 @@
     "motion.duration.medium": {
       "value": {
         "value": 200,
+        "unit": "ms"
+      },
+      "override": true
+    },
+    "motion.duration.menu": {
+      "value": {
+        "value": 140,
         "unit": "ms"
       },
       "override": true
@@ -1264,6 +2411,20 @@
       },
       "override": true
     },
+    "motion.duration.rise": {
+      "value": {
+        "value": 450,
+        "unit": "ms"
+      },
+      "override": true
+    },
+    "motion.duration.rise-step": {
+      "value": {
+        "value": 40,
+        "unit": "ms"
+      },
+      "override": true
+    },
     "motion.duration.short": {
       "value": {
         "value": 150,
@@ -1288,6 +2449,13 @@
     "motion.duration.tooltip": {
       "value": {
         "value": 125,
+        "unit": "ms"
+      },
+      "override": true
+    },
+    "motion.duration.window": {
+      "value": {
+        "value": 450,
         "unit": "ms"
       },
       "override": true
@@ -1408,7 +2576,7 @@
       "override": true
     },
     "motion.scale.enter": {
-      "value": 0.95,
+      "value": 0.975,
       "override": true
     },
     "motion.scale.enter-modal": {
@@ -1492,15 +2660,45 @@
       ],
       "inferred": true
     },
+    "radius.container": {
+      "value": 16,
+      "override": true
+    },
     "radius.control": {
-      "value": "full",
+      "value": 10,
       "dial": "roundness",
       "evidence": [
         "DC-L04-02",
         "DC-L09-01",
         "L09-M6"
       ],
-      "inferred": false
+      "inferred": false,
+      "override": true
+    },
+    "radius.control-sm": {
+      "value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "radius.focus": {
+      "value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "radius.nested": {
+      "value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "radius.overlay": {
+      "value": 24,
+      "override": true
     },
     "reduced:motion.transition.enter": {
       "value": {
@@ -1569,6 +2767,27 @@
       ],
       "inferred": false
     },
+    "size.app.icon": {
+      "value": {
+        "value": 66,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.app.icon-phone": {
+      "value": {
+        "value": 60,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.app.tile": {
+      "value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "override": true
+    },
     "size.breakpoint.detail": {
       "value": {
         "value": 1100,
@@ -1590,6 +2809,27 @@
       },
       "override": true
     },
+    "size.content.max": {
+      "value": {
+        "value": 1040,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.control.md": {
+      "value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.dialog.max": {
+      "value": {
+        "value": 440,
+        "unit": "px"
+      },
+      "override": true
+    },
     "size.elevation.card": {
       "value": {
         "value": 6,
@@ -1604,9 +2844,233 @@
       },
       "override": true
     },
+    "size.files.col-date": {
+      "value": {
+        "value": 170,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.files.col-kind": {
+      "value": {
+        "value": 110,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.files.col-size": {
+      "value": {
+        "value": 90,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.files.icon-height": {
+      "value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.files.icon-width": {
+      "value": {
+        "value": 70,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.files.search": {
+      "value": {
+        "value": 210,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.files.thumb-height": {
+      "value": {
+        "value": 76,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.files.thumb-width": {
+      "value": {
+        "value": 92,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.files.tile": {
+      "value": {
+        "value": 124,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.files.tile-phone": {
+      "value": {
+        "value": 100,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.menu.min": {
+      "value": {
+        "value": 210,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.photos.cell": {
+      "value": {
+        "value": 132,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.photos.cell-phone": {
+      "value": {
+        "value": 88,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.row.file": {
+      "value": {
+        "value": 46,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.row.file-head": {
+      "value": {
+        "value": 38,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.search.palette": {
+      "value": {
+        "value": 620,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.search.pill": {
+      "value": {
+        "value": 420,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.settings.body": {
+      "value": {
+        "value": 760,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.sidebar.files": {
+      "value": {
+        "value": 228,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.sidebar.settings": {
+      "value": {
+        "value": 250,
+        "unit": "px"
+      },
+      "override": true
+    },
     "size.target.min": {
       "value": {
         "value": 44,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.text.widget.figure": {
+      "value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.text.widget.hero": {
+      "value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.text.widget.label": {
+      "value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.text.widget.total": {
+      "value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.text.widget.unit": {
+      "value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.wallpaper.swatch": {
+      "value": {
+        "value": 136,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.widget.height": {
+      "value": {
+        "value": 146,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.widget.min": {
+      "value": {
+        "value": 178,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.window.head": {
+      "value": {
+        "value": 60,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.window.max-height": {
+      "value": {
+        "value": 880,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.window.max-width": {
+      "value": {
+        "value": 1240,
+        "unit": "px"
+      },
+      "override": true
+    },
+    "size.wordmark": {
+      "value": {
+        "value": 24,
         "unit": "px"
       },
       "override": true
@@ -1638,68 +3102,185 @@
       ],
       "inferred": false
     },
-    "text.headline.md": {
+    "text.body.lg": {
       "value": {
-        "fontFamily": "{font.family.display}",
-        "fontSize": "{font.size.35}",
-        "fontWeight": "{font.weight.heading}",
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.15}",
+        "fontWeight": "{font.weight.body}",
         "letterSpacing": {
-          "value": -0.7,
+          "value": 0,
           "unit": "px"
         },
-        "lineHeight": 1.2571
+        "lineHeight": 1.45
+      },
+      "override": true
+    },
+    "text.body.md": {
+      "value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.14}",
+        "fontWeight": "{font.weight.body}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.45
+      },
+      "override": true
+    },
+    "text.body.sm": {
+      "value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.13}",
+        "fontWeight": "{font.weight.body}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3
+      },
+      "override": true
+    },
+    "text.code.sm": {
+      "value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.10}",
+        "fontWeight": "{font.weight.heading}",
+        "letterSpacing": {
+          "value": 0.3,
+          "unit": "px"
+        },
+        "lineHeight": 1.2
+      },
+      "override": true
+    },
+    "text.display.md": {
+      "value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.54}",
+        "fontWeight": "{font.weight.body}",
+        "letterSpacing": {
+          "value": -1.62,
+          "unit": "px"
+        },
+        "lineHeight": 1.05
+      },
+      "override": true
+    },
+    "text.headline.md": {
+      "value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.33}",
+        "fontWeight": "{font.weight.body}",
+        "letterSpacing": {
+          "value": -0.99,
+          "unit": "px"
+        },
+        "lineHeight": 1.05
       },
       "override": true
     },
     "text.headline.sm": {
       "value": {
-        "fontFamily": "{font.family.display}",
-        "fontSize": "{font.size.29}",
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.27}",
         "fontWeight": "{font.weight.heading}",
         "letterSpacing": {
-          "value": -0.58,
+          "value": -0.54,
           "unit": "px"
         },
-        "lineHeight": 1.2414
+        "lineHeight": 1.1
       },
       "override": true
     },
-    "text.title.lg": {
+    "text.label.cta": {
       "value": {
         "fontFamily": "{font.family.text}",
-        "fontSize": "{font.size.20}",
+        "fontSize": "{font.size.14}",
         "fontWeight": "{font.weight.heading}",
         "letterSpacing": {
-          "value": -0.4,
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3
+      },
+      "override": true
+    },
+    "text.label.lg": {
+      "value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.14}",
+        "fontWeight": "{font.weight.label}",
+        "letterSpacing": {
+          "value": 0,
           "unit": "px"
         },
         "lineHeight": 1.4
       },
       "override": true
     },
+    "text.label.md": {
+      "value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.13}",
+        "fontWeight": "{font.weight.label}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3
+      },
+      "override": true
+    },
+    "text.label.sm": {
+      "value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.12}",
+        "fontWeight": "{font.weight.body}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3
+      },
+      "override": true
+    },
+    "text.title.lg": {
+      "value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.21}",
+        "fontWeight": "{font.weight.heading}",
+        "letterSpacing": {
+          "value": -0.42,
+          "unit": "px"
+        },
+        "lineHeight": 1.3
+      },
+      "override": true
+    },
     "text.title.md": {
       "value": {
         "fontFamily": "{font.family.text}",
-        "fontSize": "{font.size.17}",
+        "fontSize": "{font.size.18}",
         "fontWeight": "{font.weight.heading}",
         "letterSpacing": {
-          "value": -0.34,
+          "value": -0.27,
           "unit": "px"
         },
-        "lineHeight": 1.4118
+        "lineHeight": 1.3
       },
       "override": true
     },
     "text.title.sm": {
       "value": {
         "fontFamily": "{font.family.text}",
-        "fontSize": "{font.size.14}",
+        "fontSize": "{font.size.15}",
         "fontWeight": "{font.weight.heading}",
         "letterSpacing": {
-          "value": 0.0,
+          "value": 0,
           "unit": "px"
         },
-        "lineHeight": 1.4286
+        "lineHeight": 1.4
       },
       "override": true
     },
@@ -2744,18 +4325,18 @@
     "scripts": {},
     "faces": {
       "text": {
-        "face": "Host Grotesk",
-        "web": null,
+        "face": "system",
+        "web": true,
         "app": true,
-        "selfHost": null,
-        "open": false
+        "selfHost": true,
+        "open": true
       },
       "display": {
         "face": "=textFace",
-        "web": null,
+        "web": true,
         "app": true,
-        "selfHost": null,
-        "open": false
+        "selfHost": true,
+        "open": true
       }
     },
     "tracking": {
@@ -2940,19 +4521,21 @@
     }
   },
   "shape": {
-    "control": "full",
-    "control-sm": 9999,
+    "control": 10,
+    "control-sm": 8,
     "detail": 4,
-    "container": 28,
-    "overlay": 32,
-    "nested": 12,
+    "container": 16,
+    "overlay": 24,
+    "nested": 2,
     "focusWidth": 2,
-    "focusRadius": 9999,
+    "focusRadius": 12,
     "iconCorners": "rounded",
     "iconCaps": "round",
     "borderDefault": 1,
-    "ctaShape": "pill",
-    "chosen": false,
+    "ctaShape": "rounded",
+    "chosen": [
+      10
+    ],
     "cornerShape": "circular"
   },
   "elevation": {
@@ -4483,6 +6066,10 @@
     "semantic.color.dark.tokens.json:color.bg.action.primary-hover",
     "semantic.color.light.tokens.json:color.bg.action.primary-pressed",
     "semantic.color.dark.tokens.json:color.bg.action.primary-pressed",
+    "semantic.color.dark.tokens.json:color.bg.item-alt",
+    "semantic.color.light.tokens.json:color.bg.item-alt",
+    "semantic.color.dark.tokens.json:color.bg.item-hover",
+    "semantic.color.light.tokens.json:color.bg.item-hover",
     "semantic.color.dark.tokens.json:color.folder.blue",
     "semantic.color.light.tokens.json:color.folder.blue",
     "semantic.color.dark.tokens.json:color.folder.lilac",
@@ -4493,6 +6080,26 @@
     "semantic.color.light.tokens.json:color.folder.peach",
     "semantic.color.dark.tokens.json:color.folder.sand",
     "semantic.color.light.tokens.json:color.folder.sand",
+    "semantic.color.dark.tokens.json:color.icon.kind-archive",
+    "semantic.color.light.tokens.json:color.icon.kind-archive",
+    "semantic.color.dark.tokens.json:color.icon.kind-audio",
+    "semantic.color.light.tokens.json:color.icon.kind-audio",
+    "semantic.color.dark.tokens.json:color.icon.kind-code",
+    "semantic.color.light.tokens.json:color.icon.kind-code",
+    "semantic.color.dark.tokens.json:color.icon.kind-doc",
+    "semantic.color.light.tokens.json:color.icon.kind-doc",
+    "semantic.color.dark.tokens.json:color.icon.kind-image",
+    "semantic.color.light.tokens.json:color.icon.kind-image",
+    "semantic.color.dark.tokens.json:color.icon.kind-pdf",
+    "semantic.color.light.tokens.json:color.icon.kind-pdf",
+    "semantic.color.dark.tokens.json:color.icon.kind-sheet",
+    "semantic.color.light.tokens.json:color.icon.kind-sheet",
+    "semantic.color.dark.tokens.json:color.icon.kind-slides",
+    "semantic.color.light.tokens.json:color.icon.kind-slides",
+    "semantic.color.dark.tokens.json:color.icon.kind-text",
+    "semantic.color.light.tokens.json:color.icon.kind-text",
+    "semantic.color.dark.tokens.json:color.icon.kind-video",
+    "semantic.color.light.tokens.json:color.icon.kind-video",
     "primitives.tokens.json:color.neutral.dark.1",
     "primitives.tokens.json:color.neutral.dark.10",
     "primitives.tokens.json:color.neutral.dark.11",
@@ -4509,10 +6116,20 @@
     "semantic.color.light.tokens.json:color.surface.backdrop",
     "semantic.color.dark.tokens.json:color.surface.backdrop-warm",
     "semantic.color.light.tokens.json:color.surface.backdrop-warm",
+    "semantic.color.dark.tokens.json:color.surface.doc-fold",
+    "semantic.color.light.tokens.json:color.surface.doc-fold",
+    "semantic.color.dark.tokens.json:color.surface.doc-page",
+    "semantic.color.light.tokens.json:color.surface.doc-page",
+    "semantic.color.dark.tokens.json:color.surface.dock",
+    "semantic.color.light.tokens.json:color.surface.dock",
+    "semantic.color.dark.tokens.json:color.surface.folder-back",
+    "semantic.color.light.tokens.json:color.surface.folder-back",
     "semantic.color.dark.tokens.json:color.surface.folder-blue",
     "semantic.color.light.tokens.json:color.surface.folder-blue",
     "semantic.color.dark.tokens.json:color.surface.folder-blue-deep",
     "semantic.color.light.tokens.json:color.surface.folder-blue-deep",
+    "semantic.color.dark.tokens.json:color.surface.folder-front",
+    "semantic.color.light.tokens.json:color.surface.folder-front",
     "semantic.color.dark.tokens.json:color.surface.folder-lilac",
     "semantic.color.light.tokens.json:color.surface.folder-lilac",
     "semantic.color.dark.tokens.json:color.surface.folder-lilac-deep",
@@ -4529,11 +6146,64 @@
     "semantic.color.light.tokens.json:color.surface.folder-sand",
     "semantic.color.dark.tokens.json:color.surface.folder-sand-deep",
     "semantic.color.light.tokens.json:color.surface.folder-sand-deep",
+    "semantic.color.dark.tokens.json:color.surface.glass",
+    "semantic.color.light.tokens.json:color.surface.glass",
+    "semantic.color.dark.tokens.json:color.surface.glass-fallback",
+    "semantic.color.light.tokens.json:color.surface.glass-fallback",
+    "semantic.color.dark.tokens.json:color.surface.glass-hover",
+    "semantic.color.light.tokens.json:color.surface.glass-hover",
+    "semantic.color.dark.tokens.json:color.surface.glass-line",
+    "semantic.color.light.tokens.json:color.surface.glass-line",
+    "semantic.color.dark.tokens.json:color.surface.glass-line-strong",
+    "semantic.color.light.tokens.json:color.surface.glass-line-strong",
+    "semantic.color.dark.tokens.json:color.surface.glass-strong",
+    "semantic.color.light.tokens.json:color.surface.glass-strong",
+    "semantic.color.dark.tokens.json:color.surface.tone-files",
+    "semantic.color.light.tokens.json:color.surface.tone-files",
+    "semantic.color.dark.tokens.json:color.surface.tone-files-deep",
+    "semantic.color.light.tokens.json:color.surface.tone-files-deep",
+    "semantic.color.dark.tokens.json:color.surface.tone-glass",
+    "semantic.color.light.tokens.json:color.surface.tone-glass",
+    "semantic.color.dark.tokens.json:color.surface.tone-home",
+    "semantic.color.light.tokens.json:color.surface.tone-home",
+    "semantic.color.dark.tokens.json:color.surface.tone-home-deep",
+    "semantic.color.light.tokens.json:color.surface.tone-home-deep",
+    "semantic.color.dark.tokens.json:color.surface.tone-icon",
+    "semantic.color.light.tokens.json:color.surface.tone-icon",
+    "semantic.color.dark.tokens.json:color.surface.tone-media",
+    "semantic.color.light.tokens.json:color.surface.tone-media",
+    "semantic.color.dark.tokens.json:color.surface.tone-media-deep",
+    "semantic.color.light.tokens.json:color.surface.tone-media-deep",
+    "semantic.color.dark.tokens.json:color.surface.tone-photos",
+    "semantic.color.light.tokens.json:color.surface.tone-photos",
+    "semantic.color.dark.tokens.json:color.surface.tone-photos-deep",
+    "semantic.color.light.tokens.json:color.surface.tone-photos-deep",
+    "semantic.color.dark.tokens.json:color.surface.tone-settings",
+    "semantic.color.light.tokens.json:color.surface.tone-settings",
+    "semantic.color.dark.tokens.json:color.surface.tone-settings-deep",
+    "semantic.color.light.tokens.json:color.surface.tone-settings-deep",
+    "semantic.color.dark.tokens.json:color.surface.tone-usage",
+    "semantic.color.light.tokens.json:color.surface.tone-usage",
+    "semantic.color.dark.tokens.json:color.surface.tone-usage-deep",
+    "semantic.color.light.tokens.json:color.surface.tone-usage-deep",
+    "semantic.color.dark.tokens.json:color.surface.window-dim",
+    "semantic.color.light.tokens.json:color.surface.window-dim",
+    "semantic.tokens.json:component.slideshow.duration",
     "semantic.tokens.json:component.toast.duration",
     "semantic.tokens.json:component.toast.gap",
     "semantic.tokens.json:component.toast.offset.desktop",
     "semantic.tokens.json:component.toast.offset.mobile",
     "semantic.tokens.json:component.toast.visible",
+    "primitives.tokens.json:font.size.10",
+    "primitives.tokens.json:font.size.12",
+    "primitives.tokens.json:font.size.13",
+    "primitives.tokens.json:font.size.14",
+    "primitives.tokens.json:font.size.15",
+    "primitives.tokens.json:font.size.18",
+    "primitives.tokens.json:font.size.21",
+    "primitives.tokens.json:font.size.27",
+    "primitives.tokens.json:font.size.33",
+    "primitives.tokens.json:font.size.54",
     "primitives.tokens.json:font.size.input",
     "semantic.tokens.json:font.tracking.heading",
     "semantic.tokens.json:font.weight.body",
@@ -4541,16 +6211,21 @@
     "semantic.tokens.json:motion.blur.crossfade",
     "primitives.tokens.json:motion.duration.drawer",
     "primitives.tokens.json:motion.duration.instant",
+    "primitives.tokens.json:motion.duration.layer",
     "primitives.tokens.json:motion.duration.long",
     "primitives.tokens.json:motion.duration.medium",
+    "primitives.tokens.json:motion.duration.menu",
     "primitives.tokens.json:motion.duration.micro",
     "primitives.tokens.json:motion.duration.modal",
     "primitives.tokens.json:motion.duration.reduced-fade",
     "primitives.tokens.json:motion.duration.reveal",
+    "primitives.tokens.json:motion.duration.rise",
+    "primitives.tokens.json:motion.duration.rise-step",
     "primitives.tokens.json:motion.duration.short",
     "primitives.tokens.json:motion.duration.stagger",
     "primitives.tokens.json:motion.duration.toast",
     "primitives.tokens.json:motion.duration.tooltip",
+    "primitives.tokens.json:motion.duration.window",
     "primitives.tokens.json:motion.easing.drawer",
     "primitives.tokens.json:motion.easing.enter",
     "primitives.tokens.json:motion.easing.exit",
@@ -4569,14 +6244,64 @@
     "primitives.tokens.json:motion.spring.momentum",
     "primitives.tokens.json:motion.spring.rotation",
     "primitives.tokens.json:motion.spring.sheet",
+    "semantic.tokens.json:radius.control-sm",
+    "semantic.tokens.json:radius.focus",
+    "semantic.tokens.json:radius.nested",
+    "semantic.tokens.json:size.app.icon",
+    "semantic.tokens.json:size.app.icon-phone",
+    "semantic.tokens.json:size.app.tile",
     "semantic.tokens.json:size.breakpoint.detail",
     "semantic.tokens.json:size.breakpoint.expanded",
     "semantic.tokens.json:size.breakpoint.medium",
+    "semantic.tokens.json:size.content.max",
+    "semantic.density.comfortable.tokens.json:size.control.md",
+    "semantic.tokens.json:size.dialog.max",
     "semantic.tokens.json:size.elevation.card",
     "semantic.tokens.json:size.elevation.panel",
+    "semantic.tokens.json:size.files.col-date",
+    "semantic.tokens.json:size.files.col-kind",
+    "semantic.tokens.json:size.files.col-size",
+    "semantic.tokens.json:size.files.icon-height",
+    "semantic.tokens.json:size.files.icon-width",
+    "semantic.tokens.json:size.files.search",
+    "semantic.tokens.json:size.files.thumb-height",
+    "semantic.tokens.json:size.files.thumb-width",
+    "semantic.tokens.json:size.files.tile",
+    "semantic.tokens.json:size.files.tile-phone",
+    "semantic.tokens.json:size.menu.min",
+    "semantic.tokens.json:size.photos.cell",
+    "semantic.tokens.json:size.photos.cell-phone",
+    "semantic.tokens.json:size.row.file",
+    "semantic.tokens.json:size.row.file-head",
+    "semantic.tokens.json:size.search.palette",
+    "semantic.tokens.json:size.search.pill",
+    "semantic.tokens.json:size.settings.body",
+    "semantic.tokens.json:size.sidebar.files",
+    "semantic.tokens.json:size.sidebar.settings",
     "semantic.tokens.json:size.target.min",
+    "semantic.tokens.json:size.text.widget.figure",
+    "semantic.tokens.json:size.text.widget.hero",
+    "semantic.tokens.json:size.text.widget.label",
+    "semantic.tokens.json:size.text.widget.total",
+    "semantic.tokens.json:size.text.widget.unit",
+    "semantic.tokens.json:size.wallpaper.swatch",
+    "semantic.tokens.json:size.widget.height",
+    "semantic.tokens.json:size.widget.min",
+    "semantic.tokens.json:size.window.head",
+    "semantic.tokens.json:size.window.max-height",
+    "semantic.tokens.json:size.window.max-width",
+    "semantic.tokens.json:size.wordmark",
+    "semantic.tokens.json:text.body.lg",
+    "semantic.tokens.json:text.body.md",
+    "semantic.tokens.json:text.body.sm",
+    "semantic.tokens.json:text.code.sm",
+    "semantic.tokens.json:text.display.md",
     "semantic.tokens.json:text.headline.md",
     "semantic.tokens.json:text.headline.sm",
+    "semantic.tokens.json:text.label.cta",
+    "semantic.tokens.json:text.label.lg",
+    "semantic.tokens.json:text.label.md",
+    "semantic.tokens.json:text.label.sm",
     "semantic.tokens.json:text.title.lg",
     "semantic.tokens.json:text.title.md",
     "semantic.tokens.json:text.title.sm",
@@ -4590,19 +6315,52 @@
     "semantic.color.dark.tokens.json:color.bg.action.primary-hover",
     "semantic.color.dark.tokens.json:color.bg.action.primary-pressed",
     "semantic.color.dark.tokens.json:color.bg.brand",
+    "semantic.color.dark.tokens.json:color.bg.danger.bold",
+    "semantic.color.dark.tokens.json:color.bg.danger.bold-hover",
+    "semantic.color.dark.tokens.json:color.bg.danger.bold-pressed",
+    "semantic.color.dark.tokens.json:color.bg.danger.subtle",
+    "semantic.color.dark.tokens.json:color.bg.disabled",
+    "semantic.color.dark.tokens.json:color.bg.field",
+    "semantic.color.dark.tokens.json:color.bg.info.bold",
+    "semantic.color.dark.tokens.json:color.bg.info.bold-hover",
+    "semantic.color.dark.tokens.json:color.bg.info.bold-pressed",
+    "semantic.color.dark.tokens.json:color.bg.info.subtle",
+    "semantic.color.dark.tokens.json:color.bg.inverse",
+    "semantic.color.dark.tokens.json:color.bg.neutral.subtle",
+    "semantic.color.dark.tokens.json:color.bg.neutral.subtle-hover",
+    "semantic.color.dark.tokens.json:color.bg.neutral.subtle-pressed",
+    "semantic.color.dark.tokens.json:color.bg.success.bold",
+    "semantic.color.dark.tokens.json:color.bg.success.bold-hover",
+    "semantic.color.dark.tokens.json:color.bg.success.bold-pressed",
+    "semantic.color.dark.tokens.json:color.bg.success.subtle",
+    "semantic.color.dark.tokens.json:color.bg.warning.bold",
+    "semantic.color.dark.tokens.json:color.bg.warning.bold-hover",
+    "semantic.color.dark.tokens.json:color.bg.warning.bold-pressed",
+    "semantic.color.dark.tokens.json:color.bg.warning.subtle",
     "semantic.color.dark.tokens.json:color.border.accent",
+    "semantic.color.dark.tokens.json:color.border.danger",
+    "semantic.color.dark.tokens.json:color.border.default",
     "semantic.color.dark.tokens.json:color.border.focus",
+    "semantic.color.dark.tokens.json:color.border.info",
+    "semantic.color.dark.tokens.json:color.border.input",
     "semantic.color.dark.tokens.json:color.border.separator",
+    "semantic.color.dark.tokens.json:color.border.strong",
     "semantic.color.dark.tokens.json:color.border.subtle",
+    "semantic.color.dark.tokens.json:color.border.success",
+    "semantic.color.dark.tokens.json:color.border.warning",
     "semantic.color.dark.tokens.json:color.folder.blue",
     "semantic.color.dark.tokens.json:color.folder.lilac",
     "semantic.color.dark.tokens.json:color.folder.mint",
     "semantic.color.dark.tokens.json:color.folder.peach",
     "semantic.color.dark.tokens.json:color.folder.sand",
     "semantic.color.dark.tokens.json:color.icon.accent",
+    "semantic.color.dark.tokens.json:color.icon.default",
     "semantic.color.dark.tokens.json:color.icon.on-accent",
+    "semantic.color.dark.tokens.json:color.icon.subtle",
+    "semantic.color.dark.tokens.json:color.overlay.scrim",
     "semantic.color.dark.tokens.json:color.surface.backdrop",
     "semantic.color.dark.tokens.json:color.surface.backdrop-warm",
+    "semantic.color.dark.tokens.json:color.surface.base",
     "semantic.color.dark.tokens.json:color.surface.folder-blue",
     "semantic.color.dark.tokens.json:color.surface.folder-blue-deep",
     "semantic.color.dark.tokens.json:color.surface.folder-lilac",
@@ -4613,12 +6371,28 @@
     "semantic.color.dark.tokens.json:color.surface.folder-peach-deep",
     "semantic.color.dark.tokens.json:color.surface.folder-sand",
     "semantic.color.dark.tokens.json:color.surface.folder-sand-deep",
+    "semantic.color.dark.tokens.json:color.surface.nav",
+    "semantic.color.dark.tokens.json:color.surface.overlay",
     "semantic.color.dark.tokens.json:color.surface.raised",
+    "semantic.color.dark.tokens.json:color.surface.sunken",
     "semantic.color.dark.tokens.json:color.text.accent",
+    "semantic.color.dark.tokens.json:color.text.danger",
+    "semantic.color.dark.tokens.json:color.text.disabled",
+    "semantic.color.dark.tokens.json:color.text.info",
+    "semantic.color.dark.tokens.json:color.text.inverse",
     "semantic.color.dark.tokens.json:color.text.link",
     "semantic.color.dark.tokens.json:color.text.on-accent",
     "semantic.color.dark.tokens.json:color.text.on-action",
     "semantic.color.dark.tokens.json:color.text.on-brand",
+    "semantic.color.dark.tokens.json:color.text.on-danger",
+    "semantic.color.dark.tokens.json:color.text.on-info",
+    "semantic.color.dark.tokens.json:color.text.on-success",
+    "semantic.color.dark.tokens.json:color.text.on-warning",
+    "semantic.color.dark.tokens.json:color.text.primary",
+    "semantic.color.dark.tokens.json:color.text.secondary",
+    "semantic.color.dark.tokens.json:color.text.success",
+    "semantic.color.dark.tokens.json:color.text.tertiary",
+    "semantic.color.dark.tokens.json:color.text.warning",
     "motion.reduced.tokens.json:motion.transition.enter",
     "motion.reduced.tokens.json:motion.transition.exit",
     "motion.reduced.tokens.json:motion.transition.expand"
@@ -4666,7 +6440,7 @@
     "families": {
       "max": 2,
       "values": [
-        "Host Grotesk"
+        "system"
       ],
       "note": "a code face only where code is shown"
     },
@@ -4692,12 +6466,12 @@
     },
     "filledPrimaryPerView": 1,
     "radius": {
-      "control": "full",
-      "container": 28,
-      "overlay": 32,
+      "control": 10,
+      "container": 16,
+      "overlay": 24,
       "detail": 4
     },
-    "ctaShape": "pill",
+    "ctaShape": "rounded",
     "containers": {
       "max": 1,
       "width": 1280
@@ -4721,18 +6495,18 @@
       "case": "sentence"
     }
   },
-  "stateHash": "834a181fdf001118",
+  "stateHash": "88b10acbac6a974e",
   "fileHashes": {
     "motion.reduced.tokens.json": "d646a96de314ea27",
     "motion.standard.tokens.json": "74134143dccc82a3",
     "opendesigner.resolver.json": "423207a77494a73f",
-    "primitives.tokens.json": "27d10f78acb901c4",
-    "semantic.color.dark.tokens.json": "ac71899617cd29b0",
-    "semantic.color.light.tokens.json": "b3bad8b71e34ea3a",
-    "semantic.density.comfortable.tokens.json": "a3779838b5028bcc",
+    "primitives.tokens.json": "d1572cca5ec6d3ad",
+    "semantic.color.dark.tokens.json": "39a633312bb2d000",
+    "semantic.color.light.tokens.json": "29d58fbb40906d89",
+    "semantic.density.comfortable.tokens.json": "ff6163e728f26875",
     "semantic.density.compact.tokens.json": "76b160a5107bbd83",
     "semantic.density.spacious.tokens.json": "684b0a5681b220fb",
-    "semantic.tokens.json": "7e2c5a55eb9fd1c9"
+    "semantic.tokens.json": "65d37f0b59f80703"
   },
   "profile": null
 }

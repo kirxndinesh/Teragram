@@ -55,6 +55,8 @@ import com.composables.icons.lucide.Folder
 import com.composables.icons.lucide.FolderInput
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Link
+import com.composables.icons.lucide.Eye
+import com.composables.icons.lucide.Clapperboard
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.Play
@@ -95,12 +97,40 @@ fun Node.kind(): FileKind = FileKinds.of(name, mime, folder)
 private val dateFormat = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withZone(ZoneId.systemDefault())
 fun formatDate(ms: Long): String = if (ms <= 0) "" else dateFormat.format(Instant.ofEpochMilli(ms))
 
+private val timeFormat = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withZone(ZoneId.systemDefault())
+private val dayFormat = DateTimeFormatter.ofPattern("MMM d").withZone(ZoneId.systemDefault())
+private const val MINUTE_MS = 60_000L
+private const val HOUR_MS = 60 * MINUTE_MS
+
+/**
+ * Space's dates (`when()` in its ui.js, D-038): "Just now", "12 min. ago", "Today, 9:41",
+ * "Yesterday, 18:02", then the day, with the year only when it isn't this year.
+ */
+@Composable
+fun relativeWhen(ms: Long): String {
+    if (ms <= 0) return ""
+    val now = System.currentTimeMillis()
+    val diff = now - ms
+    val zone = ZoneId.systemDefault()
+    val day = Instant.ofEpochMilli(ms).atZone(zone).toLocalDate()
+    val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
+    return when {
+        diff in 0 until MINUTE_MS -> stringResource(Res.string.when_just_now)
+        diff in 0 until HOUR_MS -> (diff / MINUTE_MS).toInt().let { m -> pluralStringResource(Res.plurals.when_minutes_ago, m, m) }
+        day == today -> stringResource(Res.string.when_today, timeFormat.format(Instant.ofEpochMilli(ms)))
+        day == today.minusDays(1) -> stringResource(Res.string.when_yesterday, timeFormat.format(Instant.ofEpochMilli(ms)))
+        day.year == today.year -> dayFormat.format(Instant.ofEpochMilli(ms))
+        else -> formatDate(ms)
+    }
+}
+
 /** "1.4 GB, 12 Mar 2026" */
 @Composable
 fun Node.facts(): String = listOfNotNull(
     if (folder) null else formatBytes(size),
     formatDate(addedAt).ifEmpty { null },
     if (linked) stringResource(Res.string.file_linked) else null,
+    if (folder && chat != 0L) stringResource(Res.string.channel_folder_fact) else null,
 ).joinToString(", ")
 
 /**
@@ -120,16 +150,6 @@ fun ScreenContext.open(node: Node, onPreview: (Node) -> Unit) {
 }
 
 const val TEXT_PREVIEW_LIMIT = 2L * 1024 * 1024
-
-/** The preview for [node]: the photo lightbox, the text reader or the PDF reader. */
-@Composable
-fun Preview(ctx: ScreenContext, node: Node, photos: List<Node>, onClose: () -> Unit) {
-    when (node.kind()) {
-        FileKind.Text -> TextPreview(ctx, node, onClose)
-        FileKind.Pdf -> PdfPreview(ctx, node, onClose)
-        else -> PhotoViewer(ctx, photos, node, onClose)
-    }
-}
 
 /** Downloads [node] and opens it with the system app when done (PRV-3). */
 fun ScreenContext.downloadAndOpen(node: Node) {
@@ -183,7 +203,8 @@ fun FileRow(
             Checkbox(selected, { onToggleSelect() }, colors = CheckboxDefaults.colors(checkedColor = Tg.colors.bgActionPrimary))
         }
         Box(Modifier.size(Tg.space.sizeControlLg).clip(CircleShape)) {
-            if (kind == FileKind.Image || kind == FileKind.Video) {
+            // The row's round 40 dp picture is too small for a readable type tag; tiles carry it (D-064).
+            if (com.teragram.core.media.FileKinds.thumbnailable(node.name, node.mime)) {
                 NodeThumbnail(ctx.drive, node, Modifier.fillMaxSize(), maxDimension = 160) { RowGlyph(node, kind, selected) }
             } else RowGlyph(node, kind, selected)
         }
@@ -200,7 +221,7 @@ fun FileRow(
             var open by remember { mutableStateOf(false) }
             Box {
                 TgIconButton(Lucide.Ellipsis, stringResource(Res.string.file_more_actions, node.name), { open = true })
-                DropdownMenu(open, { open = false }, containerColor = Tg.colors.surfaceOverlay) { menu { open = false } }
+                com.teragram.ui.app.SpaceMenu(open, { open = false }) { menu { open = false } }
             }
         } else if (node.folder && !selecting) {
             Icon(Lucide.ChevronRight, null, tint = Tg.colors.iconSubtle, modifier = Modifier.size(Tg.space.sizeIconMd))
@@ -221,25 +242,35 @@ fun FileTile(ctx: ScreenContext, node: Node, selected: Boolean, onClick: () -> U
         verticalArrangement = Arrangement.spacedBy(Tg.space.spaceStackSm),
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(RoundedCornerShape(Tg.space.radiusContainer - Tg.space.spaceInsetSm)).background(Tg.colors.surfaceSunken), contentAlignment = Alignment.Center) {
-            if (kind == FileKind.Image || kind == FileKind.Video) NodeThumbnail(ctx.drive, node, Modifier.fillMaxSize()) { FileGlyph(kind, Tg.space.sizeControlLg) }
-            else if (kind == FileKind.Folder) FolderIcon(node, node.vault != null, Modifier.size(width = Tg.space.space64, height = Tg.space.space48))
+            if (com.teragram.core.media.FileKinds.thumbnailable(node.name, node.mime)) {
+                NodeThumbnail(ctx.drive, node, Modifier.fillMaxSize()) { FileGlyph(kind, Tg.space.sizeControlLg) }
+                TypeTag(node, Modifier.align(Alignment.BottomStart).padding(Tg.space.space8))
+            } else if (kind == FileKind.Folder) FolderIcon(node, node.vault != null, Modifier.size(width = Tg.space.space64, height = Tg.space.space48))
             else FileGlyph(kind, Tg.space.sizeControlLg, vault = node.vault != null)
         }
-        Text(node.name, style = Tg.type.titleSm, color = Tg.colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(remember(node.name) { com.teragram.core.media.NameBreaks.wrappable(node.name) }, style = Tg.type.titleSm, color = Tg.colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(node.facts(), style = Tg.type.bodySm, color = Tg.colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
+/**
+ * The file's type in a corner of its picture ("PSD", "HEIC"), for formats whose picture alone
+ * doesn't say what the file is (D-064). The same coloured badge the file's icon carries (owner, 2026-12-16).
+ */
 @Composable
-fun MenuItem(text: String, icon: ImageVector, danger: Boolean = false, onClick: () -> Unit) {
-    DropdownMenuItem(
-        text = { Text(text, style = Tg.type.bodyMd, color = if (danger) Tg.colors.textDanger else Tg.colors.textPrimary) },
-        leadingIcon = { Icon(icon, null, tint = if (danger) Tg.colors.textDanger else Tg.colors.iconDefault, modifier = Modifier.size(Tg.space.sizeIconMd)) },
-        onClick = onClick,
+fun TypeTag(node: Node, modifier: Modifier = Modifier) {
+    if (com.teragram.core.media.FileKinds.typeTag(node.name) == null) return
+    com.teragram.ui.components.ExtensionBadge(
+        com.teragram.ui.components.extensionLabel(node.name), com.teragram.ui.components.fileTone(node.kind(), node.name), modifier,
     )
 }
 
-/** The actions every Drive item offers (DRV-1, DRV-3, DRV-6). */
+/** A menu row in Space's style (D-038). */
+@Composable
+fun MenuItem(text: String, icon: ImageVector, danger: Boolean = false, onClick: () -> Unit) =
+    com.teragram.ui.app.SpaceMenuItem(text, icon, danger = danger, onClick = onClick)
+
+/** The actions every Drive item offers (DRV-1, DRV-3, DRV-6), in Space's order. */
 @Composable
 fun NodeMenu(
     ctx: ScreenContext,
@@ -248,29 +279,98 @@ fun NodeMenu(
     onRename: () -> Unit,
     onMove: () -> Unit,
     onDetails: () -> Unit,
+    onDelete: (() -> Unit)? = null,
     onPhoto: (Node) -> Unit,
 ) {
     val kind = node.kind()
-    if (kind == FileKind.Video || kind == FileKind.Audio) MenuItem(stringResource(Res.string.file_play), Lucide.Play) { dismiss(); ctx.platform.play(node) }
-    if (kind == FileKind.Folder) MenuItem(stringResource(Res.string.file_open), Lucide.Folder) { dismiss(); ctx.openFolder(node.id) }
+    when (kind) {
+        FileKind.Video, FileKind.Audio -> MenuItem(stringResource(Res.string.file_play), Lucide.Play) { dismiss(); ctx.platform.play(node) }
+        FileKind.Folder -> MenuItem(stringResource(Res.string.file_open), Lucide.Folder) { dismiss(); ctx.openFolder(node.id) }
+        else -> MenuItem(stringResource(Res.string.file_open), Lucide.Eye) { dismiss(); ctx.open(node, onPhoto) }
+    }
     if (!node.folder) MenuItem(stringResource(Res.string.common_download), Lucide.Download) {
         dismiss()
         ctx.scope.launch { ctx.transfers.download(node); ctx.say(Res.string.file_downloading, node.name) }
     }
+    com.teragram.ui.app.SpaceMenuSeparator()
     MenuItem(stringResource(Res.string.file_rename), Lucide.Pencil) { dismiss(); onRename() }
     MenuItem(stringResource(Res.string.file_move_to), Lucide.FolderInput) { dismiss(); onMove() }
+    MenuItem(stringResource(if (node.starred) Res.string.file_remove_star else Res.string.file_star), Lucide.Star) {
+        dismiss(); ctx.scope.launch { ctx.drive.submit(Op.Star(node.id, !node.starred)) }
+    }
     val pins by ctx.drive.pins.collectAsState()
     if (node.id in pins) MenuItem(stringResource(Res.string.file_dont_keep_offline), Lucide.CloudOff) { dismiss(); ctx.drive.setPinned(node.id, false) }
     else MenuItem(stringResource(Res.string.file_keep_offline), Lucide.CircleArrowDown) {
         dismiss(); ctx.drive.setPinned(node.id, true)
         ctx.say(if (node.folder) Res.string.file_keeping_folder else Res.string.file_saving_file, node.name)
     }
-    MenuItem(stringResource(if (node.starred) Res.string.file_remove_star else Res.string.file_star), Lucide.Star) {
-        dismiss(); ctx.scope.launch { ctx.drive.submit(Op.Star(node.id, !node.starred)) }
+    MenuItem(stringResource(Res.string.files_get_info), Lucide.Info) { dismiss(); onDetails() }
+    // Any folder outside a Vault can feed the Media library (D-040).
+    if (node.folder && node.id != com.teragram.core.drive.DriveState.ROOT && node.vault == null && ctx.drive.state.value.vaultOf(node.id) == null) {
+        MenuItem(stringResource(if (node.library) Res.string.media_hide else Res.string.media_show), Lucide.Clapperboard) {
+            dismiss()
+            ctx.scope.launch {
+                if (ctx.drive.submit(Op.Library(node.id, !node.library)) || ctx.drive.state.value[node.id]?.library != node.library) {
+                    ctx.say(if (node.library) Res.string.media_hidden_snack else Res.string.media_shown_snack, node.name)
+                }
+            }
+        }
     }
-    MenuItem(stringResource(Res.string.file_details), Lucide.Info) { dismiss(); onDetails() }
-    HorizontalDivider(color = Tg.colors.borderSeparator)
+    com.teragram.ui.app.SpaceMenuSeparator()
     MenuItem(stringResource(Res.string.file_move_to_trash), Lucide.Trash2, danger = true) { dismiss(); ctx.trash(listOf(node)) }
+    if (node.folder && onDelete != null && !holdsVault(ctx.drive.state.value, node.id)) MenuItem(stringResource(Res.string.folder_delete), Lucide.Trash2, danger = true) { dismiss(); onDelete() }
+}
+
+/**
+ * Whether [moving] may go into folder [at]: items stay on their side of a Vault's edge, a Vault never
+ * goes inside another, nothing goes inside itself, and at least one item actually moves.
+ */
+fun canMoveInto(state: com.teragram.core.drive.DriveState, moving: List<Node>, at: String): Boolean =
+    moving.isNotEmpty() && state[at]?.folder != false &&
+        moving.all { n -> state.vaultOf(n.id).takeIf { it != n.id } == state.vaultOf(at) } &&
+        moving.none { it.vault != null && state.vaultOf(at) != null } &&
+        moving.none { state.isAncestorOrSelf(it.id, at) } && moving.any { it.parent != at }
+
+/** A Vault keeps its own warnings in the Trash, so Delete folder isn't offered on one or on a folder holding one. */
+fun holdsVault(state: com.teragram.core.drive.DriveState, folderId: String): Boolean =
+    state.nodes.values.any { it.vault != null && state.isAncestorOrSelf(folderId, it.id) }
+
+/**
+ * Deleting a folder for good asks once (D-042): what leaves the Drive and that it can't be undone.
+ * Files Teragram uploaded are deleted from Telegram; linked posts stay. A "[TG]" channel goes to the
+ * Recycle Bin channel first, then is deleted.
+ */
+@Composable
+fun DeleteFolderDialog(ctx: ScreenContext, folder: Node, onDone: (deleted: Boolean) -> Unit) {
+    var busy by remember { mutableStateOf(false) }
+    val state by ctx.drive.state.collectAsState()
+    val inside = remember(state, folder.id) { state.nodes.values.count { it.id != folder.id && state.isAncestorOrSelf(folder.id, it.id) } }
+    val channel = folder.chat != 0L && folder.post
+    TgDialog(
+        stringResource(Res.string.folder_delete_title, folder.name), { onDone(false) },
+        stringResource(Res.string.folder_delete_confirm), {
+            busy = true
+            ctx.scope.launch {
+                val ok = runCatching { ctx.drive.deleteForever(folder.id) }.getOrDefault(false)
+                busy = false
+                ctx.say(if (ok) Res.string.folder_deleted_snack else Res.string.folder_delete_failed, folder.name)
+                onDone(ok)
+            }
+        },
+        danger = true, confirmEnabled = !busy,
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(Tg.space.spaceStackSm)) {
+            Text(
+                if (inside == 0) stringResource(Res.string.folder_delete_body)
+                else pluralStringResource(Res.plurals.folder_delete_body_count, inside, com.teragram.ui.app.formatCount(inside)),
+                style = Tg.type.bodyMd, color = Tg.colors.textSecondary,
+            )
+            if (channel) Text(
+                stringResource(Res.string.folder_delete_sure_channel, com.teragram.core.telegram.ChannelNames.title(folder.name)),
+                style = Tg.type.bodyMd, color = Tg.colors.textSecondary,
+            )
+        }
+    }
 }
 
 // ---- Dialogs ----

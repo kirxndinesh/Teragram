@@ -32,10 +32,11 @@ object VaultMerge {
     private fun underOrAt(s: DriveState, vaultId: String, id: String) = s[id]?.folder == true && s.isAncestorOrSelf(vaultId, id)
 
     private fun allow(s: DriveState, vaultId: String, ours: Set<String>, op: Op): Op? = when (op) {
-        is Op.CreateFolder -> op.takeIf { s[it.id] == null && underOrAt(s, vaultId, it.parent) }
+        // A folder inside a Vault is never backed by a channel (D-040).
+        is Op.CreateFolder -> op.takeIf { s[it.id] == null && underOrAt(s, vaultId, it.parent) }?.copy(chat = 0, post = false)
         is Op.CreateFile -> op.takeIf { s[it.id] == null && underOrAt(s, vaultId, it.parent) }
         is Op.Move -> op.takeIf { inside(s, vaultId, it.id) && underOrAt(s, vaultId, it.parent) }
-        is Op.Rename, is Op.Star, is Op.SetTags, is Op.Trash, is Op.Restore, is Op.Position, is Op.Purge ->
+        is Op.Rename, is Op.Star, is Op.SetTags, is Op.Trash, is Op.Restore, is Op.Position, is Op.Purge, is Op.Library, is Op.Rotate ->
             op.takeIf { inside(s, vaultId, it.id) }
         is Op.Batch -> {
             // Check inner ops one by one against the state as it grows.

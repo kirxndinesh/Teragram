@@ -60,7 +60,8 @@ fun SignInScreen(session: TelegramSession, preferQr: Boolean, onOpenLink: (Strin
             Modifier.fillMaxWidth().padding(Tg.space.spaceInsetXl),
             verticalArrangement = Arrangement.spacedBy(Tg.space.spaceStackMd),
         ) {
-            Text(stringResource(Res.string.app_name), style = Tg.type.titleLg, color = Tg.colors.textPrimary)
+            com.teragram.ui.components.AppIcon(Modifier.size(Tg.space.sizeAppIcon))
+            com.teragram.ui.components.Wordmark()
             when (val s = state) {
                 AuthState.Starting, AuthState.LoggingOut -> Busy(stringResource(Res.string.auth_connecting))
                 AuthState.MissingCredentials -> MissingCredentials(onOpenLink)

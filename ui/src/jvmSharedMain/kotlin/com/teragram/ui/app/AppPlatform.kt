@@ -22,6 +22,12 @@ interface AppPlatform {
     /** Shows the downloads folder. */
     fun showDownloads()
 
+    /** Opens the Drive's network drive in Finder, mounting it again if it was ejected (D-050). */
+    fun revealNetworkDrive(address: com.teragram.core.dav.DriveAddress) {}
+
+    /** True where the app can leave the Dock and live in the menu bar alone (a Mac, D-067). */
+    val canHideFromDock: Boolean get() = false
+
     /** Opens a web link in the browser (licences, my.telegram.org). */
     fun openLink(url: String)
 
@@ -36,7 +42,16 @@ interface AppPlatform {
 
     /** Opens a downloaded PDF for page rendering, or null when the platform can't (PRV-4). */
     fun openPdf(path: String): PdfPages? = null
+
+    /**
+     * A picture of the file at [path] made by the system's own image tools, for formats the app
+     * can't decode itself (HEIC on a Mac, D-064). At most [maxPx] on its longer side; null if it can't.
+     */
+    fun systemPicture(path: String, maxPx: Int): androidx.compose.ui.graphics.ImageBitmap? = null
 }
+
+/** The running app's platform, for parts too deep to be handed it (thumbnails, D-064). */
+val LocalAppPlatform = androidx.compose.runtime.staticCompositionLocalOf<AppPlatform?> { null }
 
 /** A PDF opened for preview. Rendering runs off the main thread; close it when done. */
 interface PdfPages : AutoCloseable {

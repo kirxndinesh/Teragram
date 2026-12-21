@@ -85,7 +85,7 @@
     "focusColor": null,
     "neutralBase": null,
     "contrastTarget": "AA",
-    "textFace": "Host Grotesk",
+    "textFace": "system",
     "displayFace": "=textFace",
     "baseSize": null,
     "spaceUnit": 4,
@@ -215,7 +215,7 @@
       "value": 250,
       "unit": "ms"
     },
-    "motion.scale.enter": 0.95,
+    "motion.scale.enter": 0.975,
     "motion.duration.tooltip": {
       "value": 125,
       "unit": "ms"
@@ -376,20 +376,20 @@
     "dark:color.surface.backdrop": {
       "colorSpace": "srgb",
       "components": [
-        0.0863,
-        0.0863,
-        0.0863
+        0.051,
+        0.0392,
+        0.0471
       ],
-      "hex": "#161616"
+      "hex": "#0d0a0c"
     },
     "dark:color.surface.backdrop-warm": {
       "colorSpace": "srgb",
       "components": [
-        0.0863,
-        0.0863,
-        0.0863
+        0.051,
+        0.0392,
+        0.0471
       ],
-      "hex": "#161616"
+      "hex": "#0d0a0c"
     },
     "size.elevation.panel": {
       "value": 24,
@@ -402,110 +402,110 @@
     "dark:color.bg.action.primary": {
       "colorSpace": "srgb",
       "components": [
-        0.1843,
-        0.4196,
-        0.9373
+        1.0,
+        0.5412,
+        0.2392
       ],
-      "hex": "#2f6bef"
+      "hex": "#ff8a3d"
     },
     "dark:color.bg.accent.bold": {
       "colorSpace": "srgb",
       "components": [
-        0.1843,
-        0.4196,
-        0.9373
+        1.0,
+        0.5412,
+        0.2392
       ],
-      "hex": "#2f6bef"
+      "hex": "#ff8a3d"
     },
     "dark:color.bg.brand": {
       "colorSpace": "srgb",
       "components": [
-        0.1843,
-        0.4196,
-        0.9373
+        1.0,
+        0.5412,
+        0.2392
       ],
-      "hex": "#2f6bef"
+      "hex": "#ff8a3d"
     },
     "dark:color.bg.action.primary-hover": {
       "colorSpace": "srgb",
       "components": [
-        0.1451,
-        0.349,
-        0.8392
+        1.0,
+        0.6431,
+        0.4
       ],
-      "hex": "#2559d6"
+      "hex": "#ffa466"
     },
     "dark:color.bg.accent.bold-hover": {
       "colorSpace": "srgb",
       "components": [
-        0.1451,
-        0.349,
-        0.8392
+        1.0,
+        0.6431,
+        0.4
       ],
-      "hex": "#2559d6"
+      "hex": "#ffa466"
     },
     "dark:color.bg.action.primary-pressed": {
       "colorSpace": "srgb",
       "components": [
-        0.1216,
-        0.2941,
-        0.7216
+        0.902,
+        0.4353,
+        0.1333
       ],
-      "hex": "#1f4bb8"
+      "hex": "#e66f22"
     },
     "dark:color.bg.accent.bold-pressed": {
       "colorSpace": "srgb",
       "components": [
-        0.1216,
-        0.2941,
-        0.7216
+        0.902,
+        0.4353,
+        0.1333
       ],
-      "hex": "#1f4bb8"
+      "hex": "#e66f22"
     },
     "dark:color.text.accent": {
       "colorSpace": "srgb",
       "components": [
-        0.6627,
-        0.7647,
-        1.0
+        1.0,
+        0.6039,
+        0.3333
       ],
-      "hex": "#a9c3ff"
+      "hex": "#ff9a55"
     },
     "dark:color.text.link": {
       "colorSpace": "srgb",
       "components": [
-        0.6627,
-        0.7647,
-        1.0
+        1.0,
+        0.702,
+        0.3608
       ],
-      "hex": "#a9c3ff"
+      "hex": "#ffb35c"
     },
     "dark:color.icon.accent": {
       "colorSpace": "srgb",
       "components": [
-        0.6627,
-        0.7647,
-        1.0
+        1.0,
+        0.5412,
+        0.2392
       ],
-      "hex": "#a9c3ff"
+      "hex": "#ff8a3d"
     },
     "dark:color.border.focus": {
       "colorSpace": "srgb",
       "components": [
-        0.6627,
-        0.7647,
-        1.0
+        1.0,
+        0.5412,
+        0.2392
       ],
-      "hex": "#a9c3ff"
+      "hex": "#ff8a3d"
     },
     "dark:color.border.accent": {
       "colorSpace": "srgb",
       "components": [
-        0.3098,
-        0.4275,
-        0.6902
+        0.5373,
+        0.302,
+        0.1569
       ],
-      "hex": "#4f6db0"
+      "hex": "#894d28"
     },
     "color.bg.action.primary-pressed": {
       "colorSpace": "srgb",
@@ -936,146 +936,1262 @@
     "dark:color.text.on-accent": {
       "colorSpace": "srgb",
       "components": [
-        1.0,
-        1.0,
-        1.0
+        0.1137,
+        0.0549,
+        0.0157
       ],
-      "hex": "#ffffff"
+      "hex": "#1d0e04"
     },
     "dark:color.text.on-action": {
       "colorSpace": "srgb",
       "components": [
-        1.0,
-        1.0,
-        1.0
+        0.1137,
+        0.0549,
+        0.0157
       ],
-      "hex": "#ffffff"
+      "hex": "#1d0e04"
     },
     "dark:color.text.on-brand": {
       "colorSpace": "srgb",
       "components": [
-        1.0,
-        1.0,
-        1.0
+        0.1137,
+        0.0549,
+        0.0157
       ],
-      "hex": "#ffffff"
+      "hex": "#1d0e04"
     },
     "dark:color.icon.on-accent": {
       "colorSpace": "srgb",
       "components": [
+        0.1137,
+        0.0549,
+        0.0157
+      ],
+      "hex": "#1d0e04"
+    },
+    "dark:color.surface.raised": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1098,
+        0.0941,
+        0.1059
+      ],
+      "hex": "#1c181b"
+    },
+    "dark:color.bg.accent.subtle": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2275,
+        0.1412,
+        0.102
+      ],
+      "hex": "#3a241a"
+    },
+    "dark:color.bg.accent.subtle-hover": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2824,
+        0.1686,
+        0.1098
+      ],
+      "hex": "#482b1c"
+    },
+    "dark:color.bg.accent.subtle-pressed": {
+      "colorSpace": "srgb",
+      "components": [
+        0.3373,
+        0.1961,
+        0.1216
+      ],
+      "hex": "#56321f"
+    },
+    "dark:color.border.subtle": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1725,
+        0.1529,
+        0.1647
+      ],
+      "hex": "#2c272a"
+    },
+    "dark:color.border.separator": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1725,
+        0.1529,
+        0.1647
+      ],
+      "hex": "#2c272a"
+    },
+    "font.tracking.heading": -0.02,
+    "text.headline.md": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.33}",
+      "fontWeight": "{font.weight.body}",
+      "letterSpacing": {
+        "value": -0.99,
+        "unit": "px"
+      },
+      "lineHeight": 1.05
+    },
+    "text.headline.sm": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.27}",
+      "fontWeight": "{font.weight.heading}",
+      "letterSpacing": {
+        "value": -0.54,
+        "unit": "px"
+      },
+      "lineHeight": 1.1
+    },
+    "text.title.lg": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.21}",
+      "fontWeight": "{font.weight.heading}",
+      "letterSpacing": {
+        "value": -0.42,
+        "unit": "px"
+      },
+      "lineHeight": 1.3
+    },
+    "text.title.md": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.18}",
+      "fontWeight": "{font.weight.heading}",
+      "letterSpacing": {
+        "value": -0.27,
+        "unit": "px"
+      },
+      "lineHeight": 1.3
+    },
+    "text.title.sm": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.15}",
+      "fontWeight": "{font.weight.heading}",
+      "letterSpacing": {
+        "value": 0,
+        "unit": "px"
+      },
+      "lineHeight": 1.4
+    },
+    "font.weight.body": 400,
+    "font.weight.label": 500,
+    "dark:color.surface.base": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0784,
+        0.0627,
+        0.0745
+      ],
+      "hex": "#141013",
+      "alpha": 0.92
+    },
+    "dark:color.surface.sunken": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0588,
+        0.0471,
+        0.0549
+      ],
+      "hex": "#0f0c0e"
+    },
+    "dark:color.surface.overlay": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1412,
+        0.1176,
+        0.1333
+      ],
+      "hex": "#241e22"
+    },
+    "dark:color.surface.nav": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0941,
+        0.0784,
+        0.0863
+      ],
+      "hex": "#181416"
+    },
+    "dark:color.text.primary": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9647,
+        0.9451,
+        0.9255
+      ],
+      "hex": "#f6f1ec"
+    },
+    "dark:color.text.secondary": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7216,
+        0.702,
+        0.6902
+      ],
+      "hex": "#b8b3b0"
+    },
+    "dark:color.text.tertiary": {
+      "colorSpace": "srgb",
+      "components": [
+        0.5451,
+        0.5255,
+        0.5176
+      ],
+      "hex": "#8b8684"
+    },
+    "dark:color.text.disabled": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4196,
+        0.4039,
+        0.3961
+      ],
+      "hex": "#6b6765"
+    },
+    "dark:color.text.inverse": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0784,
+        0.0627,
+        0.0745
+      ],
+      "hex": "#141013"
+    },
+    "dark:color.text.success": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2471,
+        0.8196,
+        0.5451
+      ],
+      "hex": "#3fd18b"
+    },
+    "dark:color.text.on-success": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0235,
+        0.1294,
+        0.0588
+      ],
+      "hex": "#06210f"
+    },
+    "dark:color.text.warning": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        0.7098,
+        0.2784
+      ],
+      "hex": "#ffb547"
+    },
+    "dark:color.text.on-warning": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1647,
+        0.102,
+        0.0078
+      ],
+      "hex": "#2a1a02"
+    },
+    "dark:color.text.danger": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        0.5412,
+        0.5412
+      ],
+      "hex": "#ff8a8a"
+    },
+    "dark:color.text.on-danger": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1647,
+        0.0196,
+        0.0196
+      ],
+      "hex": "#2a0505"
+    },
+    "dark:color.text.info": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4157,
+        0.6588,
+        1.0
+      ],
+      "hex": "#6aa8ff"
+    },
+    "dark:color.text.on-info": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0157,
+        0.0784,
+        0.1647
+      ],
+      "hex": "#04142a"
+    },
+    "dark:color.bg.neutral.subtle": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1333,
+        0.1176,
+        0.1294
+      ],
+      "hex": "#221e21"
+    },
+    "dark:color.bg.neutral.subtle-hover": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1804,
+        0.1647,
+        0.1765
+      ],
+      "hex": "#2e2a2d"
+    },
+    "dark:color.bg.neutral.subtle-pressed": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2275,
+        0.2118,
+        0.2235
+      ],
+      "hex": "#3a3639"
+    },
+    "dark:color.bg.field": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1333,
+        0.1176,
+        0.1294
+      ],
+      "hex": "#221e21"
+    },
+    "dark:color.bg.disabled": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1098,
+        0.0941,
+        0.1059
+      ],
+      "hex": "#1c181b"
+    },
+    "dark:color.bg.inverse": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9647,
+        0.9451,
+        0.9255
+      ],
+      "hex": "#f6f1ec"
+    },
+    "dark:color.bg.success.subtle": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0902,
+        0.2,
+        0.1529
+      ],
+      "hex": "#173327"
+    },
+    "dark:color.bg.success.bold": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2471,
+        0.8196,
+        0.5451
+      ],
+      "hex": "#3fd18b"
+    },
+    "dark:color.bg.success.bold-hover": {
+      "colorSpace": "srgb",
+      "components": [
+        0.3216,
+        0.8471,
+        0.5961
+      ],
+      "hex": "#52d898"
+    },
+    "dark:color.bg.success.bold-pressed": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2,
+        0.7216,
+        0.4706
+      ],
+      "hex": "#33b878"
+    },
+    "dark:color.bg.warning.subtle": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2275,
+        0.1686,
+        0.0941
+      ],
+      "hex": "#3a2b18"
+    },
+    "dark:color.bg.warning.bold": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        0.7098,
+        0.2784
+      ],
+      "hex": "#ffb547"
+    },
+    "dark:color.bg.warning.bold-hover": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        0.7529,
+        0.4
+      ],
+      "hex": "#ffc066"
+    },
+    "dark:color.bg.warning.bold-pressed": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9176,
+        0.6353,
+        0.2
+      ],
+      "hex": "#eaa233"
+    },
+    "dark:color.bg.danger.subtle": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2275,
+        0.1098,
+        0.1176
+      ],
+      "hex": "#3a1c1e"
+    },
+    "dark:color.bg.danger.bold": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        0.3922,
+        0.3922
+      ],
+      "hex": "#ff6464"
+    },
+    "dark:color.bg.danger.bold-hover": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        0.4784,
+        0.4784
+      ],
+      "hex": "#ff7a7a"
+    },
+    "dark:color.bg.danger.bold-pressed": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9098,
+        0.3294,
+        0.3294
+      ],
+      "hex": "#e85454"
+    },
+    "dark:color.bg.info.subtle": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1137,
+        0.149,
+        0.2196
+      ],
+      "hex": "#1d2638"
+    },
+    "dark:color.bg.info.bold": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4157,
+        0.6588,
+        1.0
+      ],
+      "hex": "#6aa8ff"
+    },
+    "dark:color.bg.info.bold-hover": {
+      "colorSpace": "srgb",
+      "components": [
+        0.502,
+        0.7137,
+        1.0
+      ],
+      "hex": "#80b6ff"
+    },
+    "dark:color.bg.info.bold-pressed": {
+      "colorSpace": "srgb",
+      "components": [
+        0.3333,
+        0.5804,
+        0.9176
+      ],
+      "hex": "#5594ea"
+    },
+    "dark:color.border.default": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2353,
+        0.2157,
+        0.2235
+      ],
+      "hex": "#3c3739"
+    },
+    "dark:color.border.strong": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4667,
+        0.4471,
+        0.4549
+      ],
+      "hex": "#777274"
+    },
+    "dark:color.border.input": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4667,
+        0.4471,
+        0.4549
+      ],
+      "hex": "#777274"
+    },
+    "dark:color.border.success": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1686,
+        0.4784,
+        0.3333
+      ],
+      "hex": "#2b7a55"
+    },
+    "dark:color.border.warning": {
+      "colorSpace": "srgb",
+      "components": [
+        0.5412,
+        0.3882,
+        0.1529
+      ],
+      "hex": "#8a6327"
+    },
+    "dark:color.border.danger": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7843,
+        0.3529,
+        0.3608
+      ],
+      "hex": "#c85a5c"
+    },
+    "dark:color.border.info": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2392,
+        0.3725,
+        0.5608
+      ],
+      "hex": "#3d5f8f"
+    },
+    "dark:color.icon.default": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7216,
+        0.702,
+        0.6902
+      ],
+      "hex": "#b8b3b0"
+    },
+    "dark:color.icon.subtle": {
+      "colorSpace": "srgb",
+      "components": [
+        0.5451,
+        0.5255,
+        0.5176
+      ],
+      "hex": "#8b8684"
+    },
+    "dark:color.overlay.scrim": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "alpha": 0.45
+    },
+    "color.surface.glass": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0863,
+        0.0667,
+        0.0784
+      ],
+      "hex": "#161114",
+      "alpha": 0.64
+    },
+    "color.surface.glass-hover": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1333,
+        0.1059,
+        0.1216
+      ],
+      "hex": "#221b1f",
+      "alpha": 0.72
+    },
+    "color.surface.glass-strong": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0863,
+        0.0667,
+        0.0824
+      ],
+      "hex": "#161115",
+      "alpha": 0.78
+    },
+    "color.surface.dock": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1176,
+        0.0902,
+        0.1098
+      ],
+      "hex": "#1e171c",
+      "alpha": 0.5
+    },
+    "color.surface.glass-line": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hex": "#ffffff",
+      "alpha": 0.09
+    },
+    "color.surface.glass-line-strong": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hex": "#ffffff",
+      "alpha": 0.16
+    },
+    "color.surface.window-dim": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "alpha": 0.18
+    },
+    "color.surface.tone-home": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4157,
+        0.6157,
+        1.0
+      ],
+      "hex": "#6a9dff"
+    },
+    "color.surface.tone-home-deep": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2667,
+        0.4471,
+        0.8902
+      ],
+      "hex": "#4472e3"
+    },
+    "color.surface.tone-files": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        0.6039,
+        0.302
+      ],
+      "hex": "#ff9a4d"
+    },
+    "color.surface.tone-files-deep": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9412,
+        0.4627,
+        0.1686
+      ],
+      "hex": "#f0762b"
+    },
+    "color.surface.tone-photos": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8353,
+        0.4784,
+        0.902
+      ],
+      "hex": "#d57ae6"
+    },
+    "color.surface.tone-photos-deep": {
+      "colorSpace": "srgb",
+      "components": [
+        0.6784,
+        0.3098,
+        0.7765
+      ],
+      "hex": "#ad4fc6"
+    },
+    "color.surface.tone-usage": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2353,
+        0.8118,
+        0.5882
+      ],
+      "hex": "#3ccf96"
+    },
+    "color.surface.tone-usage-deep": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1059,
+        0.6471,
+        0.4549
+      ],
+      "hex": "#1ba574"
+    },
+    "color.surface.tone-settings": {
+      "colorSpace": "srgb",
+      "components": [
+        0.6196,
+        0.6353,
+        0.6745
+      ],
+      "hex": "#9ea2ac"
+    },
+    "color.surface.tone-settings-deep": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4157,
+        0.4314,
+        0.4745
+      ],
+      "hex": "#6a6e79"
+    },
+    "color.surface.tone-media": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        0.5608,
+        0.7216
+      ],
+      "hex": "#ff8fb8"
+    },
+    "color.surface.tone-media-deep": {
+      "colorSpace": "srgb",
+      "components": [
+        0.6078,
+        0.3608,
+        1.0
+      ],
+      "hex": "#9b5cff"
+    },
+    "color.surface.tone-glass": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hex": "#ffffff",
+      "alpha": 0.14
+    },
+    "color.surface.tone-icon": {
+      "colorSpace": "srgb",
+      "components": [
         1.0,
         1.0,
         1.0
       ],
       "hex": "#ffffff"
     },
-    "dark:color.surface.raised": {
+    "color.surface.folder-back": {
       "colorSpace": "srgb",
       "components": [
-        0.1294,
-        0.1294,
-        0.1294
+        0.8118,
+        0.4196,
+        0.1725
       ],
-      "hex": "#212121"
+      "hex": "#cf6b2c"
     },
-    "dark:color.bg.accent.subtle": {
+    "color.surface.folder-front": {
       "colorSpace": "srgb",
       "components": [
-        0.1686,
-        0.1686,
-        0.1686
+        1.0,
+        0.6118,
+        0.3098
       ],
-      "hex": "#2b2b2b"
+      "hex": "#ff9c4f"
     },
-    "dark:color.bg.accent.subtle-hover": {
+    "color.surface.doc-page": {
       "colorSpace": "srgb",
       "components": [
-        0.1922,
-        0.1922,
-        0.1922
+        0.9529,
+        0.9373,
+        0.9216
       ],
-      "hex": "#313131"
+      "hex": "#f3efeb"
     },
-    "dark:color.bg.accent.subtle-pressed": {
+    "color.surface.doc-fold": {
       "colorSpace": "srgb",
       "components": [
-        0.2196,
-        0.2196,
-        0.2196
+        0.8353,
+        0.8118,
+        0.7882
       ],
-      "hex": "#383838"
+      "hex": "#d5cfc9"
     },
-    "dark:color.border.subtle": {
+    "color.surface.glass-fallback": {
       "colorSpace": "srgb",
       "components": [
-        0.1804,
-        0.1804,
-        0.1804
+        0.102,
+        0.0824,
+        0.0941
       ],
-      "hex": "#2e2e2e"
+      "hex": "#1a1518"
     },
-    "dark:color.border.separator": {
-      "colorSpace": "srgb",
-      "components": [
-        0.1647,
-        0.1647,
-        0.1647
-      ],
-      "hex": "#2a2a2a"
+    "radius.control": 10,
+    "radius.container": 16,
+    "radius.overlay": 24,
+    "radius.nested": {
+      "value": 10,
+      "unit": "px"
     },
-    "font.tracking.heading": -0.02,
-    "text.headline.md": {
-      "fontFamily": "{font.family.display}",
-      "fontSize": "{font.size.35}",
-      "fontWeight": "{font.weight.heading}",
-      "letterSpacing": {
-        "value": -0.7,
-        "unit": "px"
-      },
-      "lineHeight": 1.2571
+    "radius.control-sm": {
+      "value": 8,
+      "unit": "px"
     },
-    "text.headline.sm": {
-      "fontFamily": "{font.family.display}",
-      "fontSize": "{font.size.29}",
-      "fontWeight": "{font.weight.heading}",
-      "letterSpacing": {
-        "value": -0.58,
-        "unit": "px"
-      },
-      "lineHeight": 1.2414
+    "radius.focus": {
+      "value": 12,
+      "unit": "px"
     },
-    "text.title.lg": {
+    "size.control.md": {
+      "value": 36,
+      "unit": "px"
+    },
+    "text.display.md": {
       "fontFamily": "{font.family.text}",
-      "fontSize": "{font.size.20}",
-      "fontWeight": "{font.weight.heading}",
+      "fontSize": "{font.size.54}",
+      "fontWeight": "{font.weight.body}",
       "letterSpacing": {
-        "value": -0.4,
+        "value": -1.62,
+        "unit": "px"
+      },
+      "lineHeight": 1.05
+    },
+    "text.body.lg": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.15}",
+      "fontWeight": "{font.weight.body}",
+      "letterSpacing": {
+        "value": 0,
+        "unit": "px"
+      },
+      "lineHeight": 1.45
+    },
+    "text.body.md": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.14}",
+      "fontWeight": "{font.weight.body}",
+      "letterSpacing": {
+        "value": 0,
+        "unit": "px"
+      },
+      "lineHeight": 1.45
+    },
+    "text.body.sm": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.13}",
+      "fontWeight": "{font.weight.body}",
+      "letterSpacing": {
+        "value": 0,
+        "unit": "px"
+      },
+      "lineHeight": 1.3
+    },
+    "text.label.lg": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.14}",
+      "fontWeight": "{font.weight.label}",
+      "letterSpacing": {
+        "value": 0,
         "unit": "px"
       },
       "lineHeight": 1.4
     },
-    "text.title.md": {
+    "text.label.md": {
       "fontFamily": "{font.family.text}",
-      "fontSize": "{font.size.17}",
-      "fontWeight": "{font.weight.heading}",
+      "fontSize": "{font.size.13}",
+      "fontWeight": "{font.weight.label}",
       "letterSpacing": {
-        "value": -0.34,
+        "value": 0,
         "unit": "px"
       },
-      "lineHeight": 1.4118
+      "lineHeight": 1.3
     },
-    "text.title.sm": {
+    "text.label.sm": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.12}",
+      "fontWeight": "{font.weight.body}",
+      "letterSpacing": {
+        "value": 0,
+        "unit": "px"
+      },
+      "lineHeight": 1.3
+    },
+    "text.label.cta": {
       "fontFamily": "{font.family.text}",
       "fontSize": "{font.size.14}",
       "fontWeight": "{font.weight.heading}",
       "letterSpacing": {
-        "value": 0.0,
+        "value": 0,
         "unit": "px"
       },
-      "lineHeight": 1.4286
+      "lineHeight": 1.3
     },
-    "font.weight.body": 300,
-    "font.weight.label": 300
+    "font.size.54": {
+      "value": 54,
+      "unit": "px"
+    },
+    "font.size.33": {
+      "value": 33,
+      "unit": "px"
+    },
+    "font.size.27": {
+      "value": 27,
+      "unit": "px"
+    },
+    "font.size.21": {
+      "value": 21,
+      "unit": "px"
+    },
+    "font.size.18": {
+      "value": 18,
+      "unit": "px"
+    },
+    "font.size.15": {
+      "value": 15,
+      "unit": "px"
+    },
+    "font.size.14": {
+      "value": 14,
+      "unit": "px"
+    },
+    "font.size.13": {
+      "value": 13,
+      "unit": "px"
+    },
+    "font.size.12": {
+      "value": 12,
+      "unit": "px"
+    },
+    "size.window.head": {
+      "value": 60,
+      "unit": "px"
+    },
+    "size.sidebar.files": {
+      "value": 228,
+      "unit": "px"
+    },
+    "size.sidebar.settings": {
+      "value": 250,
+      "unit": "px"
+    },
+    "size.files.tile": {
+      "value": 124,
+      "unit": "px"
+    },
+    "size.files.tile-phone": {
+      "value": 100,
+      "unit": "px"
+    },
+    "size.files.thumb-width": {
+      "value": 92,
+      "unit": "px"
+    },
+    "size.files.thumb-height": {
+      "value": 76,
+      "unit": "px"
+    },
+    "size.files.icon-width": {
+      "value": 70,
+      "unit": "px"
+    },
+    "size.files.icon-height": {
+      "value": 64,
+      "unit": "px"
+    },
+    "size.files.search": {
+      "value": 210,
+      "unit": "px"
+    },
+    "size.files.col-date": {
+      "value": 170,
+      "unit": "px"
+    },
+    "size.files.col-size": {
+      "value": 90,
+      "unit": "px"
+    },
+    "size.files.col-kind": {
+      "value": 110,
+      "unit": "px"
+    },
+    "size.row.file": {
+      "value": 46,
+      "unit": "px"
+    },
+    "size.row.file-head": {
+      "value": 38,
+      "unit": "px"
+    },
+    "size.photos.cell": {
+      "value": 132,
+      "unit": "px"
+    },
+    "size.photos.cell-phone": {
+      "value": 88,
+      "unit": "px"
+    },
+    "size.app.icon": {
+      "value": 66,
+      "unit": "px"
+    },
+    "size.app.icon-phone": {
+      "value": 60,
+      "unit": "px"
+    },
+    "size.app.tile": {
+      "value": 96,
+      "unit": "px"
+    },
+    "size.widget.min": {
+      "value": 178,
+      "unit": "px"
+    },
+    "size.widget.height": {
+      "value": 146,
+      "unit": "px"
+    },
+    "size.content.max": {
+      "value": 1040,
+      "unit": "px"
+    },
+    "size.window.max-width": {
+      "value": 1240,
+      "unit": "px"
+    },
+    "size.window.max-height": {
+      "value": 880,
+      "unit": "px"
+    },
+    "size.search.pill": {
+      "value": 420,
+      "unit": "px"
+    },
+    "size.search.palette": {
+      "value": 620,
+      "unit": "px"
+    },
+    "size.menu.min": {
+      "value": 210,
+      "unit": "px"
+    },
+    "size.dialog.max": {
+      "value": 440,
+      "unit": "px"
+    },
+    "size.wallpaper.swatch": {
+      "value": 136,
+      "unit": "px"
+    },
+    "size.settings.body": {
+      "value": 760,
+      "unit": "px"
+    },
+    "color.icon.kind-image": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2471,
+        0.749,
+        0.498
+      ],
+      "hex": "#3fbf7f"
+    },
+    "color.icon.kind-video": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8784,
+        0.3373,
+        0.4235
+      ],
+      "hex": "#e0566c"
+    },
+    "color.icon.kind-audio": {
+      "colorSpace": "srgb",
+      "components": [
+        0.651,
+        0.4196,
+        1.0
+      ],
+      "hex": "#a66bff"
+    },
+    "color.icon.kind-pdf": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9373,
+        0.2941,
+        0.2471
+      ],
+      "hex": "#ef4b3f"
+    },
+    "color.icon.kind-archive": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7882,
+        0.5843,
+        0.2902
+      ],
+      "hex": "#c9954a"
+    },
+    "color.icon.kind-text": {
+      "colorSpace": "srgb",
+      "components": [
+        0.5412,
+        0.5804,
+        0.651
+      ],
+      "hex": "#8a94a6"
+    },
+    "color.icon.kind-doc": {
+      "colorSpace": "srgb",
+      "components": [
+        0.3098,
+        0.549,
+        1.0
+      ],
+      "hex": "#4f8cff"
+    },
+    "motion.duration.window": {
+      "value": 450,
+      "unit": "ms"
+    },
+    "motion.duration.layer": {
+      "value": 300,
+      "unit": "ms"
+    },
+    "motion.duration.menu": {
+      "value": 140,
+      "unit": "ms"
+    },
+    "motion.duration.rise": {
+      "value": 450,
+      "unit": "ms"
+    },
+    "motion.duration.rise-step": {
+      "value": 40,
+      "unit": "ms"
+    },
+    "color.bg.item-hover": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": 0.045,
+      "hex": "#ffffff"
+    },
+    "color.bg.item-alt": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": 0.018,
+      "hex": "#ffffff"
+    },
+    "font.size.10": {
+      "value": 10,
+      "unit": "px"
+    },
+    "color.icon.kind-code": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2471,
+        0.6549,
+        0.8392
+      ],
+      "hex": "#3fa7d6"
+    },
+    "color.icon.kind-sheet": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1843,
+        0.6588,
+        0.4157
+      ],
+      "hex": "#2fa86a"
+    },
+    "color.icon.kind-slides": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9412,
+        0.549,
+        0.1804
+      ],
+      "hex": "#f08c2e"
+    },
+    "text.code.sm": {
+      "fontFamily": "{font.family.text}",
+      "fontSize": "{font.size.10}",
+      "fontWeight": "{font.weight.heading}",
+      "letterSpacing": {
+        "value": 0.3,
+        "unit": "px"
+      },
+      "lineHeight": 1.2
+    },
+    "component.slideshow.duration": {
+      "value": 5000,
+      "unit": "ms"
+    },
+    "size.wordmark": {
+      "value": 24,
+      "unit": "px"
+    },
+    "size.text.widget.label": {
+      "value": 12,
+      "unit": "px"
+    },
+    "size.text.widget.figure": {
+      "value": 22,
+      "unit": "px"
+    },
+    "size.text.widget.total": {
+      "value": 16,
+      "unit": "px"
+    },
+    "size.text.widget.hero": {
+      "value": 36,
+      "unit": "px"
+    },
+    "size.text.widget.unit": {
+      "value": 18,
+      "unit": "px"
+    }
   },
   "answers": {
     "Q-plat-01": {
@@ -1283,7 +2399,7 @@
     "skipped": "2026-12-01"
   },
   "hashes": {
-    "DESIGN.md": "83c57d3dd4e840d3",
+    "DESIGN.md": "95efbbe2ea5f6614",
     "PRODUCT.md": "49b67fe2a7b48753"
   },
   "exports": {
@@ -1302,7 +2418,6 @@
     "overrides.motion.duration.short",
     "overrides.motion.duration.medium",
     "overrides.motion.duration.long",
-    "overrides.motion.scale.enter",
     "overrides.motion.duration.tooltip",
     "overrides.motion.scale.enter-tooltip",
     "overrides.motion.duration.modal",
@@ -3491,7 +4606,22 @@
         "locked": true
       }
     },
-    "released": {},
+    "released": {
+      "STD-enter-exit-origin-01": {
+        "overrides.motion.scale.enter": {
+          "why": "Owner: 'When I meant exact layout I meant exact. Just copy it' and 'Also the animations' (Space's window opens from 0.975)",
+          "decision": "D-0442",
+          "date": "2026-12-15"
+        }
+      },
+      "STD-enter-exit-origin-08": {
+        "overrides.motion.scale.enter": {
+          "why": "Owner: 'When I meant exact layout I meant exact. Just copy it' and 'Also the animations' (Space's window opens from 0.975)",
+          "decision": "D-0442",
+          "date": "2026-12-15"
+        }
+      }
+    },
     "untouched": {},
     "types": {
       "motion.duration.instant": "duration",
@@ -3540,10 +4670,10 @@
   },
   "checkins": {
     "last": {
-      "date": "2026-12-15",
-      "decisions": 201,
+      "date": "2026-12-16",
+      "decisions": 475,
       "rounds": 1,
-      "toFix": 42
+      "toFix": 77
     }
   },
   "ledger": {
@@ -3622,5 +4752,232 @@
   },
   "waivers": {
     "od-ignore: owner's typography rule, the export drops it": "approved by the owner: \"Headings: Host Grotesk, weight 600, letter-spacing -0.02em. Body text: Host Grotesk, weight 400, 17px, line-height 1.5\""
-  }
+  },
+  "removed": [
+    {
+      "id": "R-01",
+      "what": "The app sidebar and tablet rail (D-035), and the phone floating footer (D-034)",
+      "instead": "Space's dock of app icons; each section opens as a window over Home",
+      "why": "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0346"
+    },
+    {
+      "id": "R-02",
+      "what": "The blue storage card and Home's Recent, Starred and Offline tabs",
+      "instead": "Glass widgets on Home; Recent, Starred and Offline in Drive's sidebar",
+      "why": "Copy the exact ui of it with our functionalities and implement it. I think that's a way better implementation",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0347"
+    },
+    {
+      "id": "R-03",
+      "what": "Drive's detail column beside the file list (D-022)",
+      "instead": "Get info in the item menu opens the details dialog, as in Space's Files",
+      "why": "When I meant exact layout I meant exact. Just copy it, The file manager Ui",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0450"
+    },
+    {
+      "id": "R-04",
+      "what": "The Transfers card on Home while nothing is moving (\"All done\")",
+      "instead": "The card appears only while files are moving",
+      "why": "Hide transfers all done card.",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0452"
+    },
+    {
+      "id": "R-05",
+      "what": "The big New folder tile in Home's folder shortcuts",
+      "instead": "A small round + after the last folder, shortcuts centred",
+      "why": "Move the homescreen shortcuts to centre align and a small + icon on the next to it to add a folder inside of consuming this much space.",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0453"
+    },
+    {
+      "id": "R-06",
+      "what": "The separate player window on desktop, and its white title bar",
+      "instead": "The player fills the main window; the Mac title bar is transparent over the app",
+      "why": "Don't play the movie as a seperate window. Play the movie in the medica page itself. Why the header bar is white? Blend it with the app color itself no need for extra header bar",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0454"
+    },
+    {
+      "id": "R-07",
+      "what": "Settings as one long scroll of cards",
+      "instead": "Categories on the left, one page at a time, rows in rounded groups",
+      "why": "The settings page is a one large scroll as of now instead of adding proper setting.",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0455"
+    },
+    {
+      "id": "R-08",
+      "what": "The small app mark beside the Mac traffic lights",
+      "instead": "The full icon with its name under it in Home's top-left corner",
+      "why": "Not app icon like this. Show it as a proper icon with name under it like every app shows.",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0456"
+    },
+    {
+      "id": "R-09",
+      "what": "Settings rows Encrypted v1 files and Rename [TD] channels",
+      "instead": "Import keeps Saved Messages and Import folders only",
+      "why": "Remove Encrypted V1 Files and Rename TD to TG from settings.",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0457"
+    },
+    {
+      "id": "R-10",
+      "what": "The blurred still behind Continue watching",
+      "instead": "A sharp still edge to edge with fades, a round Resume button and progress on the bottom edge",
+      "why": "Redesign the Continue watching card like a continue watching widget, take references.",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0458"
+    },
+    {
+      "id": "R-11",
+      "what": "The Teragram icon with its name in Home's top-left corner (D-049)",
+      "instead": "Nothing in that corner; About stays in Settings, the Dock and window keep the app icon",
+      "why": "Remove app icon from the top left",
+      "date": "2026-12-15",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0459"
+    },
+    {
+      "id": "R-12",
+      "what": "Home's Now playing card: the \"Continue watching\" label and the time left under the title",
+      "instead": "The title (and S1 E3 for an episode); progress along the bottom edge",
+      "why": "In the Now playing card remove the continue playing word, people eventually understands it. Remove the time code under that only keep the progressbar.",
+      "date": "2026-12-16",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0465"
+    },
+    {
+      "id": "R-13",
+      "what": "Home's Photos card: the separate \"Photos\" label over the count, and when the shown photo was added",
+      "instead": "One title: \"325 Photos\"",
+      "why": "In the photos card instead of Photos then number of photos use a single title with \"325 Photos\". Remove the time under that",
+      "date": "2026-12-16",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0466"
+    },
+    {
+      "id": "R-14",
+      "what": "Home's separate Transfers card",
+      "instead": "The Telegram card shows moving files and their meter while anything moves, then Saved",
+      "why": "Keep 4 card layouts as before. Merge the telegram and transfer card.",
+      "date": "2026-12-16",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0467"
+    },
+    {
+      "id": "R-15",
+      "what": "Home cards: the label row (icon + Storage / Telegram) and the second line (file and folder counts, 'Every change is in Telegram', the moving file's name)",
+      "instead": "one big title with one small word after it; a large coloured ring carries the rest",
+      "why": "Instead of so many texts bigger texts sizes keep necessary stuffs, keep it low. Try to implement with colors of graphics or something rather than long paragraphs",
+      "date": "2026-12-16",
+      "pattern": null,
+      "status": "restored",
+      "decision": "D-0468",
+      "restored": {
+        "date": "2026-12-16",
+        "why": "Use this design for the storage and telegram card. Keep the translucent behavior of the background. But the current translucent on the telegram card is cheap take references to make it better (reference shows a Telegram label over Saved and a 'Synced with Telegram' line)",
+        "decision": "D-0480"
+      }
+    },
+    {
+      "id": "R-16",
+      "what": "Home picture cards: the round icon badge top left and the frosted Resume / See all pills",
+      "instead": "a solid round play button on Now playing only; the whole card is the button",
+      "why": "Instead of so many texts bigger texts sizes keep necessary stuffs, keep it low. Try to implement with colors of graphics or something rather than long paragraphs",
+      "date": "2026-12-16",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0469"
+    },
+    {
+      "id": "R-17",
+      "what": "The big corner rings on the Home Storage and Telegram cards",
+      "instead": "Glass tinted with the section's dock colour, its dock icon, and one slim bar",
+      "why": "I didn't like them. Keep that translucent effect",
+      "date": "2026-12-16",
+      "pattern": null,
+      "status": "restored",
+      "decision": "D-0470",
+      "restored": {
+        "date": "2026-12-16",
+        "why": "Owner: Use the Storage and telegram card from the old one from the begining. I didn't like the changes",
+        "decision": "D-0473"
+      }
+    },
+    {
+      "id": "R-18",
+      "what": "Tinted glass and the dock-icon tile on the Home Storage and Telegram cards",
+      "instead": "Clear glass with a graphic of the data: the storage mosaic and the grid of days",
+      "why": "This is actually looking shit. With a plain color.",
+      "date": "2026-12-16",
+      "pattern": null,
+      "status": "restored",
+      "decision": "D-0471",
+      "restored": {
+        "date": "2026-12-16",
+        "why": "Use this design for the storage and telegram card. Keep the translucent behavior of the background. But the current translucent on the telegram card is cheap take references to make it better (reference Telegram card is green-tinted glass)",
+        "decision": "D-0481"
+      }
+    },
+    {
+      "id": "R-19",
+      "what": "Home Storage mosaic and Telegram grid of days",
+      "instead": "Storage rings around a total disc; Telegram stock-style card with a line of daily saves (D-059)",
+      "why": "Owner: Design storage card like this (rings), Use the marked style widget for the Telegram card",
+      "date": "2026-12-16",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0472"
+    },
+    {
+      "id": "R-20",
+      "what": "Home Storage rings around a total disc and the stock-style Telegram card with a line of daily saves (D-059)",
+      "instead": "The original D-055 cards: glass lit in the section colour with a big corner ring (D-060)",
+      "why": "Owner: Use the Storage and telegram card from the old one from the begining. I didn't like the changes",
+      "date": "2026-12-16",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0474"
+    },
+    {
+      "id": "R-21",
+      "what": "The dock-icon tile on Home's Storage and Telegram cards",
+      "instead": "The reference's big corner ring with a check disc (D-066)",
+      "why": "This is actually looking shit. With a plain color.",
+      "date": "2026-12-16",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0482"
+    }
+  ]
 }

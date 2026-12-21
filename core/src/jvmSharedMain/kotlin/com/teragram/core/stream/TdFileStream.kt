@@ -25,6 +25,11 @@ class DownloadOwners {
     fun mayReaim(fileId: Int, ticket: Long): Boolean =
         owner[fileId] == ticket || owner.putIfAbsent(fileId, ticket) == null
 
+    /** Makes [ticket] the stream that steers [fileId]'s download. */
+    fun take(fileId: Int, ticket: Long) {
+        owner[fileId] = ticket
+    }
+
     fun release(fileId: Int, ticket: Long) {
         owner.remove(fileId, ticket)
     }
@@ -38,12 +43,19 @@ class DownloadOwners {
  * about one round trip instead of downloading everything before it (ARCHITECTURE.md §6).
  * One instance per open connection; [close] it when the player lets go, which also unblocks a
  * waiting [read].
+ *
+ * With [claimOnRead], a read that has to wait takes the download over once, when it starts
+ * waiting, instead of only the newest stream steering it. The network drive (D-050) needs this:
+ * Finder keeps a long read of a file open in the background while it asks for small pieces
+ * elsewhere for previews, and with newest-wins those pieces waited behind it until they timed out.
+ * Players keep newest-wins, which is what a seek needs.
  */
 class TdFileStream(
     private val files: RemoteFiles,
     private val fileId: Int,
     scope: CoroutineScope,
     private val owners: DownloadOwners,
+    private val claimOnRead: Boolean = false,
 ) : ByteSource {
     private val lock = Object()
     private val ticket = owners.claim(fileId)
@@ -87,6 +99,7 @@ class TdFileStream(
         if (length == 0) return 0
         val deadline = System.currentTimeMillis() + timeoutMs
         var reaimedAt = -1L
+        var claimed = false
         while (true) {
             if (closed) throw IOException("Stream closed")
             val s = state ?: throw IOException("No file state")
@@ -102,7 +115,9 @@ class TdFileStream(
                 val n = readFromDisk(s.path, position, buffer, offset, minOf(length.toLong(), readable).toInt())
                 if (n > 0) return n
                 // The file on disk is shorter than reported; wait for TDLib to catch up.
-            } else if (w.needsReaim(position) && reaimedAt != position && owners.mayReaim(fileId, ticket)) {
+            } else if (w.needsReaim(position) && reaimedAt != position && (claimOnRead && !claimed || owners.mayReaim(fileId, ticket))) {
+                if (claimOnRead && !claimed) { owners.take(fileId, ticket); claimed = true }
+                com.teragram.core.log.AppLog.info("stream", "download re-aimed at byte $position")
                 runBlocking { files.downloadFrom(fileId, position) }?.let(::absorb)
                 reaimedAt = position
                 continue

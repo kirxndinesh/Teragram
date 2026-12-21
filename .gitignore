@@ -53,3 +53,6 @@ crash-logs/
 webapp/node_modules/
 webapp/dist/
 webapp/public/__test__/
+
+# Design journey log: private to the owner (AGENTS.md)
+opendesigner/journey/

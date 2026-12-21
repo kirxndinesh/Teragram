@@ -1,11 +1,30 @@
 package com.teragram.ui.app
 
+import androidx.compose.foundation.border
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import com.teragram.ui.components.EmptyState
+import ds.tokens.DsMotion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.selectable
 import org.jetbrains.compose.resources.pluralStringResource
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.onKeyEvent
 import com.teragram.ui.screens.TransferLine
 import com.teragram.core.transfer.Transfer
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -84,6 +103,7 @@ import com.teragram.core.app.AppApi
 import com.teragram.core.app.DriveApi
 import com.teragram.core.app.TransferApi
 import com.teragram.core.drive.DriveState
+import com.teragram.core.drive.Node
 import com.teragram.ui.components.TgIconButton
 import com.teragram.ui.screens.DriveScreen
 import com.teragram.ui.screens.HomeScreen
@@ -111,9 +131,6 @@ enum class Section(val label: StringResource, val icon: ImageVector) {
     Settings(Res.string.nav_settings, Lucide.Settings),
 }
 
-/** True where a screen may lay out its own floating panels (the shell then doesn't wrap it in one). */
-val LocalWideLayout = staticCompositionLocalOf { false }
-
 /** Window classes from DESIGN.md (compact < 600, medium 600–840, expanded > 840). */
 object Breakpoints {
     val expanded = Tg.space.sizeBreakpointExpanded
@@ -135,6 +152,22 @@ class ScreenContext(
     val initialFocus: String?,
     val navigate: (Section) -> Unit,
 ) {
+    /** Renders only: open Delete folder on this folder, at its second step when the flag is set. */
+    var initialDelete: Pair<String, Boolean>? = null
+
+    /**
+     * The file open in the preview window (owner, 2026-12-16): its own window, the file manager's
+     * size, over whatever opened it. [photos] are the pictures beside it, for previous and next.
+     */
+    val viewing = mutableStateOf<Viewing?>(null)
+
+    fun preview(node: Node, photos: List<Node> = emptyList()) {
+        viewing.value = Viewing(node, photos.ifEmpty { listOf(node) })
+    }
+
+    /** Files cut or copied and waiting for Paste (D-058); kept while the app runs. */
+    val clipboard = mutableStateOf<FileClipboard?>(null)
+
     /** Bumped by the New folder command; the Drive screen opens its dialog when it changes. */
     val newFolderRequests = androidx.compose.runtime.mutableIntStateOf(0)
 
@@ -144,7 +177,13 @@ class ScreenContext(
      */
     fun sayText(message: String, undo: (suspend () -> Unit)? = null) {
         scope.launch {
-            val r = snackbar.showSnackbar(message, actionLabel = if (undo != null) getString(Res.string.common_undo) else null, withDismissAction = undo == null)
+            // With an action Material keeps the bar up until dismissed; every message leaves after the toast time.
+            val r = kotlinx.coroutines.withTimeoutOrNull(DsMotion.toastDurationMs.toLong()) {
+                snackbar.showSnackbar(
+                    message, actionLabel = if (undo != null) getString(Res.string.common_undo) else null,
+                    withDismissAction = undo == null, duration = androidx.compose.material3.SnackbarDuration.Indefinite,
+                )
+            }
             if (r == SnackbarResult.ActionPerformed) undo?.invoke()
         }
     }
@@ -182,15 +221,29 @@ fun Shell(
     initialFolder: String = DriveState.ROOT,
     /** The item Drive's detail panel starts on (the screenshot renderer uses it). */
     initialFocus: String? = null,
+    /** Opens with the search palette showing this query (screen renders). */
+    initialSearch: String? = null,
+    /** Renders only: open Media's "Add a channel" picker at once. */
+    initialLinkChannel: Boolean = false,
+    /** Renders only: show that picker as Settings › Import folders does. */
+    linkMultiple: Boolean = false,
+    /** Renders only: see [ScreenContext.initialDelete]. */
+    initialDelete: Pair<String, Boolean>? = null,
+    /** Renders only: open the preview on the second of these files, with the rest as its neighbours. */
+    initialPreview: List<String>? = null,
     commands: kotlinx.coroutines.flow.Flow<Command>? = null,
 ) {
     var section by rememberSaveable { mutableStateOf(initialSection) }
-    var query by rememberSaveable { mutableStateOf("") }
-    var searchOpen by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf(initialSearch.orEmpty()) }
+    var searchOpen by rememberSaveable { mutableStateOf(initialSearch != null) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val folder = rememberSaveable { mutableStateOf(initialFolder) }
-    val ctx = remember(drive) { ScreenContext(app, drive, transfers, platform, snackbar, scope, folder, initialFocus) { section = it; query = ""; searchOpen = false } }
+    val ctx = remember(drive) { ScreenContext(app, drive, transfers, platform, snackbar, scope, folder, initialFocus) { section = it; query = ""; searchOpen = false }.also { it.initialDelete = initialDelete } }
+    androidx.compose.runtime.LaunchedEffect(initialPreview) {
+        val nodes = initialPreview?.mapNotNull { drive.state.value.nodes[it] }.orEmpty()
+        if (nodes.isNotEmpty()) ctx.preview(nodes[1.coerceAtMost(nodes.lastIndex)], nodes)
+    }
     // Files dropped onto the window upload into the folder open in Drive (DRV-8).
     androidx.compose.runtime.LaunchedEffect(drops, drive) {
         drops?.collect { files ->
@@ -227,325 +280,214 @@ fun Shell(
     val transferItems by transfers.items.collectAsState()
     val activeTransfers = transferItems.count { it.active }
 
-    val content: @Composable () -> Unit = {
-        if (query.isNotBlank()) SearchResults(ctx, query) { query = ""; searchOpen = false }
-        else when (section) {
-            Section.Home -> HomeScreen(ctx)
-            Section.Drive -> DriveScreen(ctx)
-            Section.Media -> TheatreTheme { MediaScreen(ctx) }
+    val settings by app.settings.collectAsState()
+    // Search is Space's palette over whatever is showing, not a window.
+    val windowOpen = section != Section.Home
+    // The window keeps showing its section while it closes.
+    var shown by remember { mutableStateOf(section) }
+    if (section != Section.Home) shown = section
+    val closeWindow = { section = Section.Home; query = ""; searchOpen = false }
+    val openSection = { s: Section -> section = s; query = ""; searchOpen = false }
 
+    val windowContent: @Composable () -> Unit = {
+        // Every window but Media starts with Space's 60 dp head bar at its top edge.
+        when (shown) {
+            Section.Home, Section.Drive -> DriveScreen(ctx)
+            Section.Settings -> SettingsScreen(ctx)
             Section.Photos -> PhotosScreen(ctx)
             Section.Transfers -> TransfersScreen(ctx)
             Section.Trash -> TrashScreen(ctx)
-            Section.Settings -> SettingsScreen(ctx)
+            // Media's billboard runs to the window's top edge, under the close button.
+            Section.Media -> TheatreTheme { MediaScreen(ctx, startLinking = initialLinkChannel, linkMultiple = linkMultiple) }
         }
     }
 
-    // The owner's reference (D-022): a soft wash, a rail of round buttons, and the screen in one floating panel.
     // System Back walks back through the app before leaving it: search, then up a folder, then Home.
     val atRoot = folder.value == DriveState.ROOT
-    platform.BackHandler(searchOpen || query.isNotEmpty() || (section == Section.Drive && !atRoot) || section != Section.Home) {
+    platform.BackHandler(windowOpen) {
         when {
-            searchOpen || query.isNotEmpty() -> { query = ""; searchOpen = false }
+            searchOpen -> { query = ""; searchOpen = false }
             section == Section.Drive && !atRoot -> folder.value = drive.state.value[folder.value]?.parent ?: DriveState.ROOT
             else -> section = Section.Home
         }
     }
-    // The wash runs under the system bars (edge-to-edge); content keeps clear of them and of the keyboard.
-    BoxWithConstraints(Modifier.fillMaxSize().background(Tg.backdrop).windowInsetsPadding(WindowInsets.safeDrawing)) {
-        val wide = maxWidth >= Breakpoints.medium
-        val detailPane = maxWidth >= Breakpoints.detail
-        val pendingOps by drive.pending.collectAsState()
-        if (wide) {
-            Row(Modifier.fillMaxSize().padding(Tg.space.spaceInsetLg)) {
-                // Style 5: wide windows get the white sidebar with named sections; tablets keep the round rail.
-                if (detailPane) Sidebar(section, activeTransfers, transferItems.filter { it.active }) { section = it; query = "" }
-                else Rail(section, activeTransfers) { section = it; query = "" }
-                Spacer(Modifier.width(Tg.space.spaceInsetLg))
-                Column(Modifier.weight(1f).fillMaxHeight()) {
-                    Row(Modifier.fillMaxWidth().padding(bottom = Tg.space.spaceStackLg), verticalAlignment = Alignment.CenterVertically) {
-                        // The pill takes up to its max width; the rest is free space, so the status pill ends flush with the panel.
-                        Box(Modifier.weight(1f)) {
-                            SearchPill(
-                                query, { query = it }, stringResource(Res.string.common_search_drive),
-                                Modifier.widthIn(max = Tg.space.space96 * 5).fillMaxWidth(), focus = searchFocus,
-                                trailing = if (query.isNotEmpty()) { { TgIconButton(Lucide.X, stringResource(Res.string.common_clear_search), { query = "" }) } } else null,
-                            )
-                        }
-                        Spacer(Modifier.width(Tg.space.spaceInlineMd))
-                        SyncStatus(pendingOps)
-                    }
-                    // Media is theatre mood (DESIGN.md): its panel goes dark while the wash stays.
-                    val panel: @Composable () -> Unit = {
-                        FloatingPanel(Modifier.weight(1f).fillMaxWidth()) {
-                            Box(Modifier.fillMaxSize().padding(top = Tg.space.spaceInsetLg)) { content() }
-                        }
-                    }
-                    when {
-                        // Style 5: beside the sidebar, Home's white cards sit straight on the wash (D-035).
-                        section == Section.Home && query.isBlank() && detailPane ->
-                            Box(Modifier.weight(1f).fillMaxWidth()) { CompositionLocalProvider(LocalWideLayout provides true) { content() } }
-                        // Drive lays out its own two panels: the list and the open item (D-022).
-                        section == Section.Drive && query.isBlank() && detailPane ->
-                            Box(Modifier.weight(1f).fillMaxWidth()) { CompositionLocalProvider(LocalWideLayout provides true) { content() } }
-                        section == Section.Media && query.isBlank() -> TheatreTheme { panel() }
-                        else -> panel()
-                    }
-                }
-            }
-        } else {
-            Column(Modifier.fillMaxSize()) {
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = Tg.space.spaceInsetLg, vertical = Tg.space.spaceInsetSm),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    if (searchOpen) {
-                        SearchPill(query, { query = it }, stringResource(Res.string.common_search_drive), Modifier.weight(1f), focus = searchFocus)
-                        Spacer(Modifier.width(Tg.space.spaceInlineSm))
-                        TgIconButton(Lucide.X, stringResource(Res.string.common_close_search), { searchOpen = false; query = "" })
-                    } else {
-                        // The page itself carries the title; the bar carries the brand (no duplicate titles).
-                        Text(stringResource(Res.string.app_name), style = Tg.type.titleLg, color = Tg.colors.textPrimary)
-                        Spacer(Modifier.width(Tg.space.spaceInlineSm))
-                        val syncLabel = syncText(pendingOps)
-                        SyncDot(pendingOps, Modifier.semantics { contentDescription = syncLabel })
-                        Spacer(Modifier.weight(1f))
-                        TgIconButton(Lucide.Search, stringResource(Res.string.common_search), { searchOpen = true })
-                        TransfersButton(activeTransfers) { section = Section.Transfers }
-                        TgIconButton(Lucide.Settings, stringResource(Res.string.nav_settings), { section = Section.Settings })
-                    }
-                }
-                val panel: @Composable () -> Unit = {
-                    FloatingPanel(Modifier.weight(1f).fillMaxWidth().padding(horizontal = Tg.space.spaceInsetSm)) {
-                        Box(Modifier.fillMaxSize().padding(top = Tg.space.spaceInsetSm)) { content() }
-                    }
-                }
-                if (section == Section.Media && query.isBlank()) TheatreTheme { panel() } else panel()
-                FloatingTabBar(section, Modifier.padding(horizontal = Tg.space.spaceInsetLg, vertical = Tg.space.spaceInsetSm)) {
-                    section = it; query = ""; searchOpen = false
-                }
-            }
-        }
-        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = if (wide) Tg.space.spaceInsetXl else Tg.space.space96))
-    }
-}
-
-@Composable
-private fun TransfersButton(active: Int, onClick: () -> Unit) {
-    Box {
-        TgIconButton(
-            Lucide.ArrowUpDown,
-            if (active > 0) stringResource(Res.string.nav_transfers_active, stringResource(Res.string.nav_transfers), formatCount(active)) else stringResource(Res.string.nav_transfers),
-            onClick,
+    // The Space look (D-037): the wallpaper and Home under everything, sections as windows over them, the dock on top.
+    CompositionLocalProvider(LocalAppPlatform provides platform) {
+    BoxWithConstraints(
+        Modifier.fillMaxSize().background(Tg.colors.surfaceBackdrop).onPreviewKeyEvent { e ->
+            // Esc closes the preview window first, then the window under it.
+            if (e.type != KeyEventType.KeyDown || e.key != Key.Escape) false
+            else if (ctx.viewing.value != null) { ctx.viewing.value = null; true }
+            else if (windowOpen) { closeWindow(); true } else false
+        },
+    ) {
+        val phone = maxWidth < Breakpoints.medium
+        // Space's motion (D-038): under an open window Home zooms out to 0.965, blurs 10 dp and dims,
+        // over 0.45 s on Space's curve. With reduced motion only the dim fades.
+        val reduced = com.teragram.ui.platform.prefersReducedMotion()
+        val behind by androidx.compose.animation.core.animateFloatAsState(
+            if (windowOpen) 1f else 0f, com.teragram.ui.theme.spaceTween(DsMotion.durationWindowMs), label = "home",
         )
-        if (active > 0) Box(Modifier.align(Alignment.TopEnd).offset(x = Tg.space.space2, y = -Tg.space.space2)) {
-            CappedText {
-                Text(
-                    badgeCount(active), style = Tg.type.labelSm.copy(fontFeatureSettings = "tnum"), color = Tg.colors.textOnAccent,
-                    modifier = Modifier.clip(RoundedCornerShape(Tg.space.radiusFull)).background(Tg.colors.bgActionPrimary).padding(horizontal = Tg.space.space4),
+        // The wallpaper stays put; only Home's content moves (Space's .wallpaper is fixed).
+        val wallpaper = rememberWallpaperPicture(app, settings.wallpaper)
+        val photoWallpaper = settings.wallpaper == com.teragram.core.app.CUSTOM_WALLPAPER
+        // Home's glass cards draw the part of the wallpaper behind them, blurred (D-066).
+        val backdrop = remember(wallpaper, photoWallpaper) { Backdrop(wallpaper, photoWallpaper) }
+        WallpaperPicture(
+            wallpaper, photoWallpaper,
+            Modifier.fillMaxSize().onGloballyPositioned { backdrop.coords = it },
+        )
+        Box(
+            Modifier.fillMaxSize()
+                .graphicsLayer {
+                    val s = if (reduced) 1f else 1f - (1f - HOME_DIM_SCALE) * behind
+                    scaleX = s; scaleY = s
+                    // brightness(0.6) at 90% opacity: the content fades toward the wallpaper.
+                    alpha = 1f - (1f - HOME_DIM_ALPHA) * behind
+                }
+                .then(if (!reduced && behind > 0f) Modifier.blur((Tg.space.space8 + Tg.space.space2) * behind) else Modifier)
+                .windowInsetsPadding(WindowInsets.safeDrawing),
+        ) {
+            if (!(windowOpen && phone && behind >= 1f)) CompositionLocalProvider(LocalBackdrop provides backdrop) { HomeScreen(ctx) { searchOpen = true } }
+        }
+        // The window layer fades in over 0.3 s; the window rises 26 dp (40 on phones) from 0.975 scale.
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val rise = with(density) { (if (phone) Tg.space.space40 else Tg.space.space24 + Tg.space.space2).roundToPx() }
+        val fall = with(density) { (Tg.space.space16 + Tg.space.space2).roundToPx() }
+        AnimatedVisibility(
+            windowOpen,
+            enter = fadeIn(com.teragram.ui.theme.spaceTween(DsMotion.durationLayerMs)),
+            exit = fadeOut(com.teragram.ui.theme.spaceTween(DsMotion.durationLayerMs)),
+        ) {
+            Box(
+                Modifier.fillMaxSize().background(Tg.colors.surfaceWindowDim).windowInsetsPadding(WindowInsets.safeDrawing)
+                    .then(
+                        if (phone) Modifier
+                        else Modifier.padding(start = Tg.space.space24 + Tg.space.space4, top = Tg.space.space24 + Tg.space.space4, end = Tg.space.space24 + Tg.space.space4, bottom = Tg.space.space96 + Tg.space.space4),
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                SpaceWindow(
+                    fullScreen = phone, onClose = closeWindow,
+                    modifier = Modifier
+                        .animateEnterExit(
+                            enter = if (reduced) androidx.compose.animation.EnterTransition.None
+                            else androidx.compose.animation.slideInVertically(com.teragram.ui.theme.spaceTween(DsMotion.durationWindowMs)) { rise } +
+                                scaleIn(com.teragram.ui.theme.spaceTween(DsMotion.durationWindowMs), initialScale = DsMotion.scaleEnter),
+                            exit = if (reduced) androidx.compose.animation.ExitTransition.None
+                            else androidx.compose.animation.slideOutVertically(com.teragram.ui.theme.spaceTween(DsMotion.durationLayerMs)) { fall } +
+                                androidx.compose.animation.scaleOut(com.teragram.ui.theme.spaceTween(DsMotion.durationLayerMs), targetScale = WINDOW_EXIT_SCALE),
+                        )
+                        .widthIn(max = Tg.space.sizeWindowMaxWidth).heightIn(max = Tg.space.sizeWindowMaxHeight).fillMaxSize(),
+                    content = windowContent,
                 )
             }
         }
-    }
-}
-
-/** The rail (reference): round icon-only buttons, the open section filled near-black. */
-@Composable
-private fun Rail(current: Section, activeTransfers: Int, onSelect: (Section) -> Unit) {
-    val appName = stringResource(Res.string.app_name)
-    Column(
-        Modifier.fillMaxHeight().padding(vertical = Tg.space.spaceInsetXs),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Tg.space.spaceStackMd),
-    ) {
-        // The mark: the brand stays quiet (brandPresence 30), a plain cloud in a white circle.
-        Box(
-            Modifier.size(Tg.space.sizeTargetMin).softShadow(Tg.space.sizeElevationCard, CircleShape).clip(CircleShape)
-                .background(Tg.colors.surfaceRaised).semantics { heading(); contentDescription = appName },
-            contentAlignment = Alignment.Center,
-        ) { Icon(Lucide.Cloud, null, tint = Tg.colors.iconDefault, modifier = Modifier.size(Tg.space.sizeIconMd)) }
-        Spacer(Modifier.weight(1f))
-        listOf(Section.Home, Section.Drive, Section.Media, Section.Photos, Section.Transfers).forEach { s ->
-            val count = if (s == Section.Transfers && activeTransfers > 0) activeTransfers else 0
-            Box {
-                val label = stringResource(s.label)
-                CircleButton(s.icon, if (count > 0) stringResource(Res.string.nav_transfers_active, label, formatCount(count)) else label, { onSelect(s) }, selected = s == current, role = Role.Tab)
-                if (count > 0) CountBadge(count, Modifier.align(Alignment.TopEnd).offset(x = Tg.space.space6, y = -Tg.space.space6))
-            }
+        // On phones the dock slides down out of the way while a window is open (Space: translate 140%).
+        androidx.compose.animation.AnimatedVisibility(
+            !(phone && windowOpen),
+            Modifier.align(Alignment.BottomCenter),
+            enter = fadeIn(com.teragram.ui.theme.spaceTween(DsMotion.durationWindowMs)) +
+                (if (reduced) androidx.compose.animation.EnterTransition.None else androidx.compose.animation.slideInVertically(com.teragram.ui.theme.spaceTween(DsMotion.durationWindowMs)) { it * 7 / 5 }),
+            exit = fadeOut(com.teragram.ui.theme.spaceTween(DsMotion.durationWindowMs)) +
+                (if (reduced) androidx.compose.animation.ExitTransition.None else androidx.compose.animation.slideOutVertically(com.teragram.ui.theme.spaceTween(DsMotion.durationWindowMs)) { it * 7 / 5 }),
+        ) {
+            Dock(
+                current = section, activeTransfers = activeTransfers, compact = phone,
+                modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(bottom = Tg.space.spaceInsetLg),
+                onSearch = { searchOpen = true },
+                onSelect = { s -> if (s == section) closeWindow() else openSection(s) },
+            )
         }
-        Spacer(Modifier.weight(1f))
-        CircleButton(Section.Trash.icon, stringResource(Section.Trash.label), { onSelect(Section.Trash) }, selected = current == Section.Trash, role = Role.Tab)
-        CircleButton(Section.Settings.icon, stringResource(Section.Settings.label), { onSelect(Section.Settings) }, selected = current == Section.Settings, role = Role.Tab)
+        SearchPalette(ctx, searchOpen, query, { query = it }, searchFocus) { query = ""; searchOpen = false }
+        PreviewLayer(ctx, phone, reduced)
+        // On a desktop the toast sits in the bottom-right corner, out of the content's way (owner, 2026-12-15).
+        SnackbarHost(
+            snackbar,
+            Modifier.align(if (phone) Alignment.BottomCenter else Alignment.BottomEnd).windowInsetsPadding(WindowInsets.safeDrawing)
+                .padding(
+                    bottom = if (phone && windowOpen) Tg.space.spaceInsetMd else if (phone) Tg.space.space96 + Tg.space.space8 else Tg.space.spaceInsetLg,
+                    end = if (phone) Tg.space.space0 else Tg.space.spaceInsetLg,
+                )
+                .widthIn(max = Tg.space.sizeDialogMax),
+        ) { data ->
+            // Space's toast: a dark panel with a hairline, not Material's light inverse bar.
+            val shape = androidx.compose.foundation.shape.RoundedCornerShape(Tg.space.radius12)
+            androidx.compose.material3.Snackbar(
+                data,
+                modifier = Modifier.padding(horizontal = if (phone) Tg.space.spaceInsetMd else Tg.space.space0).softShadow(Tg.space.sizeElevationPanel, shape)
+                    .border(Tg.space.borderWidth1, Tg.colors.surfaceGlassLineStrong, shape),
+                shape = shape, containerColor = Tg.colors.surfaceOverlay, contentColor = Tg.colors.textPrimary,
+                actionColor = Tg.colors.textAccent, dismissActionContentColor = Tg.colors.iconDefault,
+            )
+        }
+    }
     }
 }
-
-/** The width of the style 5 sidebar. */
-private val SidebarWidth @Composable get() = Tg.space.space96 * 2 + Tg.space.space48
 
 /**
- * Style 5's sidebar: a white card on the wash with the app's mark and name, then every section by
- * name. The open one sits on a pale accent fill; Trash and Settings keep to the bottom.
+ * The preview window (owner, 2026-12-16): a file opens in its own window, the same size and place
+ * as the file manager, over whatever opened it; Maximize fills the app. Space or Esc closes it.
  */
 @Composable
-private fun Sidebar(current: Section, activeTransfers: Int, active: List<Transfer>, onSelect: (Section) -> Unit) {
-    val shape = RoundedCornerShape(Tg.space.radiusContainer)
-    val appName = stringResource(Res.string.app_name)
-    Column(
-        Modifier.width(SidebarWidth).fillMaxHeight().softShadow(Tg.space.sizeElevationCard, shape).clip(shape)
-            .background(Tg.colors.surfaceRaised).selectableGroup().padding(Tg.space.spaceInsetMd),
-        verticalArrangement = Arrangement.spacedBy(Tg.space.spaceStackXs),
+private fun PreviewLayer(ctx: ScreenContext, phone: Boolean, reduced: Boolean) {
+    val viewing by ctx.viewing
+    var maximized by rememberSaveable { mutableStateOf(false) }
+    var last by remember { mutableStateOf<Viewing?>(null) }
+    if (viewing != null) last = viewing
+    val close = { ctx.viewing.value = null }
+    AnimatedVisibility(
+        viewing != null,
+        enter = fadeIn(com.teragram.ui.theme.spaceTween(DsMotion.durationLayerMs)) +
+            (if (reduced) androidx.compose.animation.EnterTransition.None else scaleIn(com.teragram.ui.theme.spaceTween(DsMotion.durationWindowMs), initialScale = DsMotion.scaleEnter)),
+        exit = fadeOut(com.teragram.ui.theme.spaceTween(DsMotion.durationLayerMs)),
     ) {
-        Row(
-            Modifier.padding(start = Tg.space.spaceInsetSm, top = Tg.space.spaceInsetSm, bottom = Tg.space.spaceStackXl).semantics(mergeDescendants = true) { heading() },
-            verticalAlignment = Alignment.CenterVertically,
+        val v = last ?: return@AnimatedVisibility
+        val full = phone || maximized
+        val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+        androidx.compose.runtime.LaunchedEffect(v.node.id) { runCatching { focus.requestFocus() } }
+        Box(
+            Modifier.fillMaxSize().background(Tg.colors.surfaceWindowDim)
+                // A click beside the window closes it, as a lightbox does; nothing under it is reached.
+                .clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null, onClick = close)
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .then(
+                    if (full) Modifier
+                    else Modifier.padding(start = Tg.space.space24 + Tg.space.space4, top = Tg.space.space24 + Tg.space.space4, end = Tg.space.space24 + Tg.space.space4, bottom = Tg.space.space96 + Tg.space.space4),
+                )
+                .focusRequester(focus).focusable()
+                // Space closes it again, as Quick Look does; typed spaces never reach here (text fields keep them).
+                .onKeyEvent { e -> (e.type == KeyEventType.KeyDown && e.key == Key.Spacebar).also { if (it) close() } },
+            contentAlignment = Alignment.Center,
         ) {
-            Box(Modifier.size(Tg.space.sizeControlMd).clip(RoundedCornerShape(Tg.space.radiusNested)).background(Tg.colors.bgAccentBold), contentAlignment = Alignment.Center) {
-                Icon(Lucide.Cloud, null, tint = Tg.colors.iconOnAccent, modifier = Modifier.size(Tg.space.sizeIconMd))
+            SpaceWindow(
+                fullScreen = full, onClose = close, showClose = false,
+                modifier = (if (full) Modifier else Modifier.widthIn(max = Tg.space.sizeWindowMaxWidth).heightIn(max = Tg.space.sizeWindowMaxHeight))
+                    .fillMaxSize().clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) {},
+            ) {
+                val chrome = com.teragram.ui.screens.ViewerChrome(
+                    maximized = maximized,
+                    onMaximize = if (phone) null else ({ maximized = !maximized }),
+                    // At the app's top-left corner a Mac's window buttons sit over the title (D-045).
+                    titleStart = if (full && ctx.platform.isDesktop && IS_MAC) Tg.space.space80 else Tg.space.space0,
+                )
+                com.teragram.ui.screens.PreviewWindowContent(ctx, v, chrome, close)
             }
-            Spacer(Modifier.width(Tg.space.spaceInlineMd))
-            Text(appName, style = Tg.type.titleMd, color = Tg.colors.textPrimary, maxLines = 1)
         }
-        listOf(Section.Home, Section.Drive, Section.Media, Section.Photos, Section.Transfers).forEach { s ->
-            SidebarItem(s, s == current, if (s == Section.Transfers) activeTransfers else 0) { onSelect(s) }
-        }
-        Spacer(Modifier.weight(1f))
-        // What's moving right now, as in the mock-up; the whole card opens Transfers.
-        if (active.isNotEmpty()) Column(
-            Modifier.fillMaxWidth().padding(bottom = Tg.space.spaceStackMd).clip(RoundedCornerShape(Tg.space.radiusContainer - Tg.space.spaceInsetMd))
-                .background(Tg.colors.bgAccentSubtle).clickable(role = Role.Button) { onSelect(Section.Transfers) }.padding(Tg.space.spaceInsetLg),
-            verticalArrangement = Arrangement.spacedBy(Tg.space.spaceStackSm),
-        ) {
-            TransferLine(active.first())
-            if (active.size > 1) Text(
-                pluralStringResource(Res.plurals.home_more_transfers, active.size - 1, formatCount(active.size - 1)),
-                style = Tg.type.bodySm, color = Tg.colors.textSecondary,
-            )
-        }
-        SidebarItem(Section.Trash, current == Section.Trash, 0) { onSelect(Section.Trash) }
-        SidebarItem(Section.Settings, current == Section.Settings, 0) { onSelect(Section.Settings) }
     }
 }
 
-@Composable
-private fun SidebarItem(s: Section, selected: Boolean, count: Int, onClick: () -> Unit) {
-    val interaction = remember { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredAsState()
-    val label = stringResource(s.label)
-    val spoken = if (count > 0) stringResource(Res.string.nav_transfers_active, label, formatCount(count)) else label
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = Tg.space.sizeTargetMin).clip(RoundedCornerShape(Tg.space.radiusNested))
-            .background(
-                when {
-                    selected -> Tg.colors.bgAccentSubtle
-                    hovered -> Tg.colors.bgNeutralSubtle
-                    else -> Color.Transparent
-                },
-            )
-            .selectable(selected, interactionSource = interaction, indication = ripple(), role = Role.Tab, onClick = onClick)
-            .semantics { if (count > 0) contentDescription = spoken }
-            .padding(horizontal = Tg.space.spaceInsetMd),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(s.icon, null, tint = if (selected) Tg.colors.iconAccent else Tg.colors.iconSubtle, modifier = Modifier.size(Tg.space.sizeIconMd))
-        Spacer(Modifier.width(Tg.space.spaceInlineMd))
-        Text(
-            label, style = Tg.type.titleSm, color = if (selected) Tg.colors.textAccent else Tg.colors.textSecondary,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-        )
-        if (count > 0) CountBadge(count)
-    }
-}
+private val IS_MAC = System.getProperty("os.name").orEmpty().startsWith("Mac")
 
-@Composable
-private fun CountBadge(count: Int, modifier: Modifier = Modifier) = CappedText {
-    Text(
-        badgeCount(count), style = Tg.type.labelSm.copy(fontFeatureSettings = "tnum"), color = Tg.colors.textOnAccent,
-        modifier = modifier.clip(RoundedCornerShape(Tg.space.radiusFull)).background(Tg.colors.bgActionPrimary)
-            .padding(horizontal = Tg.space.space6, vertical = Tg.space.space0),
-    )
-}
+/** Space zooms Home out to 96.5% behind a window, and a closing window shrinks to 98%. */
+private const val HOME_DIM_SCALE = 0.965f // od-ignore: Space's .home transform under a window, no scale token
+private const val HOME_DIM_ALPHA = 0.54f // od-ignore: Space's brightness(0.6) with opacity 0.9 on Home under a window
+private const val WINDOW_EXIT_SCALE = 0.98f // od-ignore: Space's .window exit scale, no scale token
 
-/** Teragram's signature detail: a quiet live dot saying whether every change has reached Telegram. */
-@Composable
-private fun SyncStatus(pending: Int) {
-    val shape = RoundedCornerShape(Tg.space.radiusFull)
-    Row(
-        Modifier.heightIn(min = Tg.space.sizeControlLg).softShadow(Tg.space.sizeElevationCard, shape).clip(shape)
-            .background(Tg.colors.surfaceRaised).padding(horizontal = Tg.space.spaceInsetLg),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        SyncDot(pending)
-        Spacer(Modifier.width(Tg.space.spaceInlineSm))
-        Text(
-            syncText(pending), style = Tg.type.labelLg.copy(fontFeatureSettings = "tnum"), color = Tg.colors.textSecondary, maxLines = 1,
-        )
-    }
-}
+class Viewing(val node: Node, val photos: List<Node>)
 
-@Composable
-private fun SyncDot(pending: Int, modifier: Modifier = Modifier) {
-    // Text-strength colours: the dot must reach 3:1 on its own (WCAG 1.4.11); the amber fill was 1.9:1.
-    Box(modifier.size(Tg.space.space8).clip(CircleShape).background(if (pending == 0) Tg.colors.textSuccess else Tg.colors.textWarning))
-}
-
-@Composable
-private fun syncText(pending: Int): String = when (pending) {
-    0 -> stringResource(Res.string.sync_saved)
-    1 -> stringResource(Res.string.sync_waiting_one)
-    else -> stringResource(Res.string.sync_waiting_many, formatCount(pending))
-}
+/** Cut files move on Paste; copied ones get a second entry over the same stored parts (D-058). */
+class FileClipboard(val ids: List<String>, val cut: Boolean)
 
 /** "1,234": counts read at a glance (break-ui). */
 fun formatCount(n: Int): String = java.text.NumberFormat.getIntegerInstance().format(n)
-
-/** Badges stay small enough to leave their icon readable; the full count is in the label. */
-@Composable
-private fun badgeCount(n: Int): String = if (n > 99) stringResource(Res.string.common_too_many) else n.toString()
-
-/**
- * Badge text grows with the system font only up to 130%: at 200% it swallowed the icon it marks.
- * The full count is always in the button's spoken label.
- */
-@Composable
-private fun CappedText(content: @Composable () -> Unit) {
-    val d = LocalDensity.current
-    CompositionLocalProvider(LocalDensity provides Density(d.density, minOf(d.fontScale, BADGE_MAX_FONT_SCALE)), content = content)
-}
-
-private const val BADGE_MAX_FONT_SCALE = 1.3f
-
-/**
- * The phone's tabs as a floating footer (D-034): a white pill lifted off the backdrop wash, like the
- * desktop rail's buttons. The open tab is a near-black pill with its icon and name; the others show
- * their icon, and their name is what a screen reader says. Switching is instant (calm motion, D-020).
- */
-@Composable
-private fun FloatingTabBar(section: Section, modifier: Modifier = Modifier, onSelect: (Section) -> Unit) {
-    val shape = RoundedCornerShape(Tg.space.radiusFull)
-    Row(
-        modifier.fillMaxWidth().softShadow(Tg.space.sizeElevationCard, shape).clip(shape).background(Tg.colors.surfaceRaised)
-            .selectableGroup().padding(Tg.space.spaceInsetSm),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        listOf(Section.Home, Section.Drive, Section.Media, Section.Photos).forEach { s ->
-            val selected = section == s
-            val label = stringResource(s.label)
-            Row(
-                Modifier.heightIn(min = Tg.space.sizeControlLg).widthIn(min = Tg.space.sizeControlLg).clip(shape)
-                    .background(if (selected) Tg.colors.bgActionPrimary else Color.Transparent)
-                    .selectable(selected, role = Role.Tab) { onSelect(s) }
-                    .semantics { if (!selected) contentDescription = label }
-                    .padding(horizontal = if (selected) Tg.space.spaceInsetMd else Tg.space.space0),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(s.icon, null, tint = if (selected) Tg.colors.iconOnAccent else Tg.colors.iconSubtle, modifier = Modifier.size(Tg.space.sizeIconMd))
-                if (selected) {
-                    Spacer(Modifier.width(Tg.space.spaceInlineSm))
-                    Text(label, style = Tg.type.labelLg, color = Tg.colors.textOnAccent, maxLines = 1)
-                }
-            }
-        }
-    }
-}

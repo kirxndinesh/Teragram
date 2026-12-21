@@ -86,6 +86,7 @@ class DesktopAppPlatform(
 ) : AppPlatform {
     override val isDesktop = true
     private val mac = System.getProperty("os.name").lowercase().contains("mac")
+    override val canHideFromDock get() = mac
 
     override fun pickFiles(onPicked: (files: List<File>, deleteAfterUpload: Boolean) -> Unit) {
         val title = runBlocking { getString(Res.string.desktop_dialog_upload_files) }
@@ -124,9 +125,15 @@ class DesktopAppPlatform(
         runCatching { Desktop.getDesktop().open(transfers.downloadsDir().apply { mkdirs() }) }
     }
 
+    override fun revealNetworkDrive(address: com.teragram.core.dav.DriveAddress) {
+        Thread({ if (NetworkDriveMount.mount(address) != null) NetworkDriveMount.reveal(address.url) }, "teragram-reveal-drive").apply { isDaemon = true }.start()
+    }
+
     override fun openLink(url: String) {
         if (url.startsWith("https://")) runCatching { Desktop.getDesktop().browse(URI(url)) }
     }
 
     override fun openPdf(path: String) = DesktopPdf.open(path)
+
+    override fun systemPicture(path: String, maxPx: Int) = SystemPicture.make(path, maxPx)
 }

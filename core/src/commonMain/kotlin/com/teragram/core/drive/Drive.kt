@@ -32,6 +32,14 @@ data class Node(
      */
     @kotlinx.serialization.Transient
     val key: String = "",
+    /** Folders only: the Telegram channel behind this folder, or 0 (D-040). */
+    val chat: Long = 0,
+    /** Folders only: uploads into this folder go to [chat]. */
+    val post: Boolean = false,
+    /** Folders only: this folder's videos show in the Media library. */
+    val library: Boolean = false,
+    /** Display rotation for photos, clockwise degrees (D-044). */
+    val rotation: Int = 0,
 ) {
     val encrypted: Boolean get() = key.isNotEmpty()
 }
@@ -144,6 +152,44 @@ data class DriveState(
         return false
     }
 
+    /** The nearest folder (from [id] up) that is backed by a Telegram channel, or null (D-040). */
+    fun channelFolder(id: String): Node? {
+        var cur = nodes[id]
+        var guard = 0
+        while (cur != null && guard++ < MAX_DEPTH) {
+            if (cur.vault != null) return null
+            if (cur.chat != 0L) return cur
+            cur = cur.parent?.let(nodes::get)
+        }
+        return null
+    }
+
+    /** Where an upload into [folderId] goes: a channel's chat ID, or 0 for the Storage channel. */
+    fun uploadChat(folderId: String): Long =
+        if (vaultOf(folderId) != null) 0 else channelFolder(folderId)?.takeIf { it.post }?.chat ?: 0
+
+    /** True when [id] is in (or is) a folder whose videos show in the Media library. */
+    fun inLibrary(id: String): Boolean {
+        var cur = nodes[id]
+        var guard = 0
+        while (cur != null && guard++ < MAX_DEPTH) {
+            if (cur.vault != null) return false
+            if (cur.folder && cur.library) return true
+            cur = cur.parent?.let(nodes::get)
+        }
+        return false
+    }
+
+    /**
+     * Each channel the Drive shows as a folder, with that folder (not in the Trash). If two folders
+     * name the same channel (linked on two devices at once), the one with the smallest ID wins.
+     */
+    fun boundChats(): Map<Long, String> =
+        nodes.values.filter { it.folder && it.chat != 0L && !isTrashed(it.id) }
+            .sortedBy { it.id }
+            .groupBy { it.chat }
+            .mapValues { it.value.first().id }
+
     fun apply(logged: LoggedOp): DriveState {
         if (logged.messageId <= lastOpId) return this // already applied (replay is idempotent)
         return applyOp(logged.op).copy(lastOpId = logged.messageId)
@@ -162,7 +208,18 @@ data class DriveState(
         // A plain op can't reach inside a Vault: there, only sealed ops (opened with the key) may act.
         if (!keepKey && plainCrossesIntoVault(op)) return this
         return when (op) {
-            is Op.CreateFolder -> if (existing != null) this else put(Node(op.id, true, parentOrRecovered(op.parent), cleanName(op.name)))
+            is Op.CreateFolder -> if (existing != null) this else {
+                // Channel folders live outside Vaults: a Vault's files never go to a plain channel.
+                val bound = op.chat != 0L && vaultOf(op.parent) == null
+                put(
+                    Node(
+                        op.id, true, parentOrRecovered(op.parent), cleanName(op.name),
+                        chat = if (bound) op.chat else 0, post = bound && op.post, library = op.lib,
+                    ),
+                )
+            }
+            is Op.Library -> existing?.takeIf { it.folder && it.id != ROOT }?.let { put(it.copy(library = op.on)) } ?: this
+            is Op.Rotate -> existing?.takeIf { !it.folder }?.let { put(it.copy(rotation = Math.floorMod(op.degrees / 90 * 90, 360))) } ?: this
             is Op.CreateFile -> if (existing != null) this else put(
                 Node(
                     id = op.id, folder = false, parent = parentOrRecovered(op.parent), name = cleanName(op.name),
@@ -194,7 +251,7 @@ data class DriveState(
             is Op.Batch -> this // handled above
             // Only a plain, empty folder outside any Vault can become one; an existing Vault may replace its slots.
             is Op.VaultCreate -> when {
-                existing == null || !existing.folder || op.id == RECOVERED -> this
+                existing == null || !existing.folder || op.id == RECOVERED || existing.chat != 0L -> this
                 existing.vault != null -> put(
                     existing.copy(
                         vault = VaultSlots(

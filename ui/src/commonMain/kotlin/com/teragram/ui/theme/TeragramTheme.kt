@@ -17,13 +17,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
-import org.jetbrains.compose.resources.Font
-import com.teragram.ui.res.Res
-import com.teragram.ui.res.host_grotesk_bold
-import com.teragram.ui.res.host_grotesk_light
-import com.teragram.ui.res.host_grotesk_medium
-import com.teragram.ui.res.host_grotesk_regular
-import com.teragram.ui.res.host_grotesk_semibold
+import androidx.compose.ui.text.TextStyle
+import com.teragram.ui.platform.systemUiFontFamily
 import ds.tokens.DsColors
 import ds.tokens.DsDarkColors
 import ds.tokens.DsLightColors
@@ -32,54 +27,42 @@ import ds.tokens.DsType
 import ds.tokens.LocalDsColors
 
 /**
- * The type scale from the tokens, set in Host Grotesk, the only family (owner's typography rules).
- * The font file ships with the app (composeResources/font, SIL OFL 1.1); it is never fetched online.
+ * The type scale from the tokens, set in the system font as Space does (D-038).
+ * The Compose export keeps sizes and weights but drops line height and tracking, so each style
+ * gets Space's own here; the values are recorded in opendesigner/decisions.md.
  */
-class TgType internal constructor(family: FontFamily) {
-    val bodyLg = DsType.bodyLg.copy(fontFamily = family, fontFeatureSettings = TABULAR, lineHeight = DsType.bodyLg.fontSize * BODY_LINE_HEIGHT)
-    val bodyMd = DsType.bodyMd.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val bodySm = DsType.bodySm.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val codeMd = DsType.codeMd.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val codeSm = DsType.codeSm.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val displayLg = DsType.displayLg.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val displayMd = DsType.displayMd.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val headlineMd = DsType.headlineMd.copy(fontFamily = family, fontFeatureSettings = TABULAR, letterSpacing = HEADING_TRACKING_EM.em)
-    val headlineSm = DsType.headlineSm.copy(fontFamily = family, fontFeatureSettings = TABULAR, letterSpacing = HEADING_TRACKING_EM.em)
-    val labelCta = DsType.labelCta.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val labelLg = DsType.labelLg.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val labelMd = DsType.labelMd.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val labelSm = DsType.labelSm.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val numericLg = DsType.numericLg.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val numericMd = DsType.numericMd.copy(fontFamily = family, fontFeatureSettings = TABULAR)
-    val titleLg = DsType.titleLg.copy(fontFamily = family, fontFeatureSettings = TABULAR, letterSpacing = HEADING_TRACKING_EM.em)
-    val titleMd = DsType.titleMd.copy(fontFamily = family, fontFeatureSettings = TABULAR, letterSpacing = HEADING_TRACKING_EM.em)
-    val titleSm = DsType.titleSm.copy(fontFamily = family, fontFeatureSettings = TABULAR)
+class TgType internal constructor(private val family: FontFamily) {
+    private fun TextStyle.space(lineHeight: Float, trackingEm: Float = 0f) =
+        copy(fontFamily = family, fontFeatureSettings = TABULAR, lineHeight = fontSize * lineHeight, letterSpacing = trackingEm.em)
+
+    val displayLg = DsType.displayLg.space(1.05f, -0.03f) // od-ignore: Space's type, export drops line height
+    val displayMd = DsType.displayMd.space(1.05f, -0.03f) // od-ignore: Space's greeting, export drops tracking
+    val headlineMd = DsType.headlineMd.space(1.05f, -0.03f) // od-ignore: Space's phone greeting, export drops tracking
+    val headlineSm = DsType.headlineSm.space(1.1f, -0.02f) // od-ignore: Space's widget figure, export drops tracking
+    val titleLg = DsType.titleLg.space(1.3f, -0.02f) // od-ignore: Space's sidebar title, export drops tracking
+    val titleMd = DsType.titleMd.space(1.3f, -0.015f) // od-ignore: Space's window head, export drops tracking
+    val titleSm = DsType.titleSm.space(1.4f) // od-ignore: Space's type, export drops line height
+    val bodyLg = DsType.bodyLg.space(1.45f) // od-ignore: Space's type, export drops line height
+    val bodyMd = DsType.bodyMd.space(1.45f) // od-ignore: Space's type, export drops line height
+    val bodySm = DsType.bodySm.space(1.3f) // od-ignore: Space's type, export drops line height
+    val labelCta = DsType.labelCta.space(1.3f) // od-ignore: Space's type, export drops line height
+    val labelLg = DsType.labelLg.space(1.4f) // od-ignore: Space's type, export drops line height
+    val labelMd = DsType.labelMd.space(1.3f) // od-ignore: Space's type, export drops line height
+    val labelSm = DsType.labelSm.space(1.3f) // od-ignore: Space's type, export drops line height
+    val numericLg = DsType.numericLg.space(1.2f) // od-ignore: Space's type, export drops line height
+    val numericMd = DsType.numericMd.space(1.3f) // od-ignore: Space's type, export drops line height
+    val codeMd = DsType.codeMd.space(1.45f) // od-ignore: Space's type, export drops line height
+    val codeSm = DsType.codeSm.space(1.2f, 0.03f) // od-ignore: Space's type, export drops line height
 }
 
-/**
- * Headings track -0.02em (owner's typography rules; display styles already do). The engine's Compose
- * export drops tracking overrides on text styles (reported with engine.py feedback), so it is applied here.
- */
-private const val HEADING_TRACKING_EM = -0.02f // od-ignore: owner's typography rule, the export drops it
-
-/** Figures line up in columns and don't jitter as they count (owner's rules: tabular-nums, never monospace). */
+/** Figures line up in columns and don't jitter as they count (Space: font-variant-numeric: tabular-nums). */
 private const val TABULAR = "tnum"
 
-/** Body text: 17px at 1.5 line height (owner's typography rules); the export keeps the engine's 24px. */
-private const val BODY_LINE_HEIGHT = 1.5f // od-ignore: owner's typography rule, the export drops it
-
-/** Host Grotesk, the five static weights Google Fonts serves. */
-@Composable
-private fun hostGrotesk(): FontFamily = FontFamily(
-    // One static file per weight: the desktop renderer ignores a variable font's weight axis.
-    Font(Res.font.host_grotesk_light, FontWeight.Light),
-    Font(Res.font.host_grotesk_regular, FontWeight.Normal),
-    Font(Res.font.host_grotesk_medium, FontWeight.Medium),
-    Font(Res.font.host_grotesk_semibold, FontWeight.SemiBold),
-    Font(Res.font.host_grotesk_bold, FontWeight.Bold),
-)
-
-internal val LocalTgType = staticCompositionLocalOf<TgType> { error("TgType is provided by TeragramTheme") }
+/**
+ * Windows of their own (the player, the PDF viewer) sit outside TeragramTheme, so the type falls back to
+ * the same system font instead of failing.
+ */
+internal val LocalTgType = staticCompositionLocalOf { TgType(systemUiFontFamily()) }
 
 /** Light, dark, or follow the device (APP-1). */
 enum class Appearance { System, Light, Dark }
@@ -97,7 +80,7 @@ fun TeragramTheme(appearance: Appearance = Appearance.System, content: @Composab
         Appearance.Dark -> true
     }
     val ds = if (dark) DsDarkColors else DsLightColors
-    val family = hostGrotesk()
+    val family = remember { systemUiFontFamily() }
     val type = remember(family) { TgType(family) }
     CompositionLocalProvider(LocalDsColors provides ds, LocalDark provides dark, LocalTgType provides type) {
         MaterialTheme(

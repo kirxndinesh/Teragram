@@ -26,6 +26,9 @@
 
     <!-- Desktop notification when the window closes with transfers still running. -->
     <string name="notify_still_working_title">Teragram is still working</string>
+    <!-- D-050: shown once, the first time the Drive appears in Finder. -->
+    <string name="notify_drive_in_finder_title">Teragram is in Finder</string>
+    <string name="notify_drive_in_finder_body">Find the Teragram folder in your home folder. Drag it into Finder’s sidebar to keep it one click away.</string>
     <plurals name="notify_still_working_body">
         <item quantity="one">%1$s transfer continues in the background. Quit from the tray icon.</item>
         <item quantity="other">%1$s transfers continue in the background. Quit from the tray icon.</item>
@@ -61,6 +64,7 @@
     <string name="player_title_episode">%1$s, S%2$s E%3$s</string>
     <string name="player_loading">Loading from Telegram…</string>
     <string name="player_error">This video couldn’t be played. Try downloading it and opening it in another player.</string>
+    <string name="player_back">Back</string>
     <string name="player_play">Play</string>
     <string name="player_pause">Pause</string>
     <string name="player_back_10">Back 10 seconds</string>

@@ -35,6 +35,8 @@ data class DsColors(
     val bgInfoBoldPressed: Color,
     val bgInfoSubtle: Color,
     val bgInverse: Color,
+    val bgItemAlt: Color,
+    val bgItemHover: Color,
     val bgNeutralSubtle: Color,
     val bgNeutralSubtleHover: Color,
     val bgNeutralSubtlePressed: Color,
@@ -59,6 +61,16 @@ data class DsColors(
     val borderWarning: Color,
     val iconAccent: Color,
     val iconDefault: Color,
+    val iconKindArchive: Color,
+    val iconKindAudio: Color,
+    val iconKindCode: Color,
+    val iconKindDoc: Color,
+    val iconKindImage: Color,
+    val iconKindPdf: Color,
+    val iconKindSheet: Color,
+    val iconKindSlides: Color,
+    val iconKindText: Color,
+    val iconKindVideo: Color,
     val iconOnAccent: Color,
     val iconSubtle: Color,
     val overlayScrim: Color,
@@ -68,8 +80,13 @@ data class DsColors(
     val surfaceBackdrop: Color,
     val surfaceBackdropWarm: Color,
     val surfaceBase: Color,
+    val surfaceDocFold: Color,
+    val surfaceDocPage: Color,
+    val surfaceDock: Color,
+    val surfaceFolderBack: Color,
     val surfaceFolderBlue: Color,
     val surfaceFolderBlueDeep: Color,
+    val surfaceFolderFront: Color,
     val surfaceFolderLilac: Color,
     val surfaceFolderLilacDeep: Color,
     val surfaceFolderMint: Color,
@@ -78,10 +95,31 @@ data class DsColors(
     val surfaceFolderPeachDeep: Color,
     val surfaceFolderSand: Color,
     val surfaceFolderSandDeep: Color,
+    val surfaceGlass: Color,
+    val surfaceGlassFallback: Color,
+    val surfaceGlassHover: Color,
+    val surfaceGlassLine: Color,
+    val surfaceGlassLineStrong: Color,
+    val surfaceGlassStrong: Color,
     val surfaceNav: Color,
     val surfaceOverlay: Color,
     val surfaceRaised: Color,
     val surfaceSunken: Color,
+    val surfaceToneFiles: Color,
+    val surfaceToneFilesDeep: Color,
+    val surfaceToneGlass: Color,
+    val surfaceToneHome: Color,
+    val surfaceToneHomeDeep: Color,
+    val surfaceToneIcon: Color,
+    val surfaceToneMedia: Color,
+    val surfaceToneMediaDeep: Color,
+    val surfaceTonePhotos: Color,
+    val surfaceTonePhotosDeep: Color,
+    val surfaceToneSettings: Color,
+    val surfaceToneSettingsDeep: Color,
+    val surfaceToneUsage: Color,
+    val surfaceToneUsageDeep: Color,
+    val surfaceWindowDim: Color,
     val textAccent: Color,
     val textDanger: Color,
     val textDisabled: Color,
@@ -124,6 +162,8 @@ val DsLightColors = DsColors(
     bgInfoBoldPressed = Color(0xFF006799),
     bgInfoSubtle = Color(0xFFD9EFFF),
     bgInverse = Color(0xFF222428),
+    bgItemAlt = Color(0x05FFFFFF),
+    bgItemHover = Color(0x0BFFFFFF),
     bgNeutralSubtle = Color(0xFFE8ECF3),
     bgNeutralSubtleHover = Color(0xFFDEE3EC),
     bgNeutralSubtlePressed = Color(0xFFD5DBE6),
@@ -148,6 +188,16 @@ val DsLightColors = DsColors(
     borderWarning = Color(0xFFAA7F2C),
     iconAccent = Color(0xFF1F4FBB),
     iconDefault = Color(0xFF505765),
+    iconKindArchive = Color(0xFFC9954A),
+    iconKindAudio = Color(0xFFA66BFF),
+    iconKindCode = Color(0xFF3FA7D6),
+    iconKindDoc = Color(0xFF4F8CFF),
+    iconKindImage = Color(0xFF3FBF7F),
+    iconKindPdf = Color(0xFFEF4B3F),
+    iconKindSheet = Color(0xFF2FA86A),
+    iconKindSlides = Color(0xFFF08C2E),
+    iconKindText = Color(0xFF8A94A6),
+    iconKindVideo = Color(0xFFE0566C),
     iconOnAccent = Color(0xFFFFFFFF),
     iconSubtle = Color(0xFF5C6474),
     overlayScrim = Color(0x73222428),
@@ -157,8 +207,13 @@ val DsLightColors = DsColors(
     surfaceBackdrop = Color(0xFFEEF2F8),
     surfaceBackdropWarm = Color(0xFFEEF2F8),
     surfaceBase = Color(0xFFFCFDFF),
+    surfaceDocFold = Color(0xFFD5CFC9),
+    surfaceDocPage = Color(0xFFF3EFEB),
+    surfaceDock = Color(0x801E171C),
+    surfaceFolderBack = Color(0xFFCF6B2C),
     surfaceFolderBlue = Color(0xFF7FA8F5),
     surfaceFolderBlueDeep = Color(0xFF3E73E8),
+    surfaceFolderFront = Color(0xFFFF9C4F),
     surfaceFolderLilac = Color(0xFFB09BF2),
     surfaceFolderLilacDeep = Color(0xFF7A5BE0),
     surfaceFolderMint = Color(0xFF7ED3A8),
@@ -167,10 +222,31 @@ val DsLightColors = DsColors(
     surfaceFolderPeachDeep = Color(0xFFE0694F),
     surfaceFolderSand = Color(0xFFF5C877),
     surfaceFolderSandDeep = Color(0xFFE39A2E),
+    surfaceGlass = Color(0xA3161114),
+    surfaceGlassFallback = Color(0xFF1A1518),
+    surfaceGlassHover = Color(0xB8221B1F),
+    surfaceGlassLine = Color(0x17FFFFFF),
+    surfaceGlassLineStrong = Color(0x29FFFFFF),
+    surfaceGlassStrong = Color(0xC7161115),
     surfaceNav = Color(0xFFF1F4FA),
     surfaceOverlay = Color(0xFFFFFFFF),
     surfaceRaised = Color(0xFFFFFFFF),
     surfaceSunken = Color(0xFFF1F4FA),
+    surfaceToneFiles = Color(0xFFFF9A4D),
+    surfaceToneFilesDeep = Color(0xFFF0762B),
+    surfaceToneGlass = Color(0x24FFFFFF),
+    surfaceToneHome = Color(0xFF6A9DFF),
+    surfaceToneHomeDeep = Color(0xFF4472E3),
+    surfaceToneIcon = Color(0xFFFFFFFF),
+    surfaceToneMedia = Color(0xFFFF8FB8),
+    surfaceToneMediaDeep = Color(0xFF9B5CFF),
+    surfaceTonePhotos = Color(0xFFD57AE6),
+    surfaceTonePhotosDeep = Color(0xFFAD4FC6),
+    surfaceToneSettings = Color(0xFF9EA2AC),
+    surfaceToneSettingsDeep = Color(0xFF6A6E79),
+    surfaceToneUsage = Color(0xFF3CCF96),
+    surfaceToneUsageDeep = Color(0xFF1BA574),
+    surfaceWindowDim = Color(0x2E000000),
     textAccent = Color(0xFF1F4FBB),
     textDanger = Color(0xFFA82321),
     textDisabled = Color(0xFF7F8796),
@@ -192,62 +268,79 @@ val DsLightColors = DsColors(
 )
 
 val DsDarkColors = DsColors(
-    bgAccentBold = Color(0xFF2F6BEF),
-    bgAccentBoldHover = Color(0xFF2559D6),
-    bgAccentBoldPressed = Color(0xFF1F4BB8),
-    bgAccentSubtle = Color(0xFF2B2B2B),
-    bgAccentSubtleHover = Color(0xFF313131),
-    bgAccentSubtlePressed = Color(0xFF383838),
-    bgActionPrimary = Color(0xFF2F6BEF),
-    bgActionPrimaryHover = Color(0xFF2559D6),
-    bgActionPrimaryPressed = Color(0xFF1F4BB8),
-    bgBrand = Color(0xFF2F6BEF),
-    bgDangerBold = Color(0xFFED6D62),
-    bgDangerBoldHover = Color(0xFFFD7B6F),
-    bgDangerBoldPressed = Color(0xFFFF8C80),
-    bgDangerSubtle = Color(0xFF49302D),
-    bgDisabled = Color(0xFF242424),
-    bgField = Color(0xFF1F1F1F),
-    bgInfoBold = Color(0xFF009DE6),
-    bgInfoBoldHover = Color(0xFF00ABFB),
-    bgInfoBoldPressed = Color(0xFF3CB6FF),
-    bgInfoSubtle = Color(0xFF173A50),
-    bgInverse = Color(0xFFFEFEFE),
-    bgNeutralSubtle = Color(0xFF2A2A2A),
-    bgNeutralSubtleHover = Color(0xFF313131),
-    bgNeutralSubtlePressed = Color(0xFF383838),
-    bgSuccessBold = Color(0xFF07AB4F),
-    bgSuccessBoldHover = Color(0xFF29B95D),
-    bgSuccessBoldPressed = Color(0xFF39C467),
-    bgSuccessSubtle = Color(0xFF263B2A),
-    bgWarningBold = Color(0xFFE6B55D),
-    bgWarningBoldHover = Color(0xFFF7C56E),
-    bgWarningBoldPressed = Color(0xFFFFD388),
-    bgWarningSubtle = Color(0xFF3E3526),
-    borderAccent = Color(0xFF4F6DB0),
-    borderDanger = Color(0xFFE07167),
-    borderDefault = Color(0xFF919191),
-    borderFocus = Color(0xFFA9C3FF),
-    borderInfo = Color(0xFF009AE1),
-    borderInput = Color(0xFF919191),
-    borderSeparator = Color(0xFF2A2A2A),
-    borderStrong = Color(0xFF919191),
-    borderSubtle = Color(0xFF2E2E2E),
-    borderSuccess = Color(0xFF32A657),
-    borderWarning = Color(0xFFB48B40),
-    iconAccent = Color(0xFFA9C3FF),
-    iconDefault = Color(0xFFBDBDBD),
-    iconOnAccent = Color(0xFFFFFFFF),
-    iconSubtle = Color(0xFFA8A8A8),
-    overlayScrim = Color(0x99000000),
+    bgAccentBold = Color(0xFFFF8A3D),
+    bgAccentBoldHover = Color(0xFFFFA466),
+    bgAccentBoldPressed = Color(0xFFE66F22),
+    bgAccentSubtle = Color(0xFF3A241A),
+    bgAccentSubtleHover = Color(0xFF482B1C),
+    bgAccentSubtlePressed = Color(0xFF56321F),
+    bgActionPrimary = Color(0xFFFF8A3D),
+    bgActionPrimaryHover = Color(0xFFFFA466),
+    bgActionPrimaryPressed = Color(0xFFE66F22),
+    bgBrand = Color(0xFFFF8A3D),
+    bgDangerBold = Color(0xFFFF6464),
+    bgDangerBoldHover = Color(0xFFFF7A7A),
+    bgDangerBoldPressed = Color(0xFFE85454),
+    bgDangerSubtle = Color(0xFF3A1C1E),
+    bgDisabled = Color(0xFF1C181B),
+    bgField = Color(0xFF221E21),
+    bgInfoBold = Color(0xFF6AA8FF),
+    bgInfoBoldHover = Color(0xFF80B6FF),
+    bgInfoBoldPressed = Color(0xFF5594EA),
+    bgInfoSubtle = Color(0xFF1D2638),
+    bgInverse = Color(0xFFF6F1EC),
+    bgItemAlt = Color(0x05FFFFFF),
+    bgItemHover = Color(0x0BFFFFFF),
+    bgNeutralSubtle = Color(0xFF221E21),
+    bgNeutralSubtleHover = Color(0xFF2E2A2D),
+    bgNeutralSubtlePressed = Color(0xFF3A3639),
+    bgSuccessBold = Color(0xFF3FD18B),
+    bgSuccessBoldHover = Color(0xFF52D898),
+    bgSuccessBoldPressed = Color(0xFF33B878),
+    bgSuccessSubtle = Color(0xFF173327),
+    bgWarningBold = Color(0xFFFFB547),
+    bgWarningBoldHover = Color(0xFFFFC066),
+    bgWarningBoldPressed = Color(0xFFEAA233),
+    bgWarningSubtle = Color(0xFF3A2B18),
+    borderAccent = Color(0xFF894D28),
+    borderDanger = Color(0xFFC85A5C),
+    borderDefault = Color(0xFF3C3739),
+    borderFocus = Color(0xFFFF8A3D),
+    borderInfo = Color(0xFF3D5F8F),
+    borderInput = Color(0xFF777274),
+    borderSeparator = Color(0xFF2C272A),
+    borderStrong = Color(0xFF777274),
+    borderSubtle = Color(0xFF2C272A),
+    borderSuccess = Color(0xFF2B7A55),
+    borderWarning = Color(0xFF8A6327),
+    iconAccent = Color(0xFFFF8A3D),
+    iconDefault = Color(0xFFB8B3B0),
+    iconKindArchive = Color(0xFFC9954A),
+    iconKindAudio = Color(0xFFA66BFF),
+    iconKindCode = Color(0xFF3FA7D6),
+    iconKindDoc = Color(0xFF4F8CFF),
+    iconKindImage = Color(0xFF3FBF7F),
+    iconKindPdf = Color(0xFFEF4B3F),
+    iconKindSheet = Color(0xFF2FA86A),
+    iconKindSlides = Color(0xFFF08C2E),
+    iconKindText = Color(0xFF8A94A6),
+    iconKindVideo = Color(0xFFE0566C),
+    iconOnAccent = Color(0xFF1D0E04),
+    iconSubtle = Color(0xFF8B8684),
+    overlayScrim = Color(0x73000000),
     shadowAmbient = Color(0x2E000000),
     shadowKey = Color(0x37000000),
     shadowRing = Color(0x1FFEFEFF),
-    surfaceBackdrop = Color(0xFF161616),
-    surfaceBackdropWarm = Color(0xFF161616),
-    surfaceBase = Color(0xFF181818),
+    surfaceBackdrop = Color(0xFF0D0A0C),
+    surfaceBackdropWarm = Color(0xFF0D0A0C),
+    surfaceBase = Color(0xEB141013),
+    surfaceDocFold = Color(0xFFD5CFC9),
+    surfaceDocPage = Color(0xFFF3EFEB),
+    surfaceDock = Color(0x801E171C),
+    surfaceFolderBack = Color(0xFFCF6B2C),
     surfaceFolderBlue = Color(0xFF6E93E6),
     surfaceFolderBlueDeep = Color(0xFF3B6AD6),
+    surfaceFolderFront = Color(0xFFFF9C4F),
     surfaceFolderLilac = Color(0xFF937CDB),
     surfaceFolderLilacDeep = Color(0xFF6B50C8),
     surfaceFolderMint = Color(0xFF5CB98C),
@@ -256,28 +349,49 @@ val DsDarkColors = DsColors(
     surfaceFolderPeachDeep = Color(0xFFC45C45),
     surfaceFolderSand = Color(0xFFDDAE5C),
     surfaceFolderSandDeep = Color(0xFFC98827),
-    surfaceNav = Color(0xFF141414),
-    surfaceOverlay = Color(0xFF242424),
-    surfaceRaised = Color(0xFF212121),
-    surfaceSunken = Color(0xFF141414),
-    textAccent = Color(0xFFA9C3FF),
-    textDanger = Color(0xFFFFA89E),
-    textDisabled = Color(0xFF919191),
-    textInfo = Color(0xFF73C6FF),
-    textInverse = Color(0xFF141414),
-    textLink = Color(0xFFA9C3FF),
-    textOnAccent = Color(0xFFFFFFFF),
-    textOnAction = Color(0xFFFFFFFF),
-    textOnBrand = Color(0xFFFFFFFF),
-    textOnDanger = Color(0xFF141414),
-    textOnInfo = Color(0xFF141414),
-    textOnSuccess = Color(0xFF141414),
-    textOnWarning = Color(0xFF141414),
-    textPrimary = Color(0xFFFEFEFE),
-    textSecondary = Color(0xFFBDBDBD),
-    textSuccess = Color(0xFF5CD57D),
-    textTertiary = Color(0xFFBDBDBD),
-    textWarning = Color(0xFFFECF7F),
+    surfaceGlass = Color(0xA3161114),
+    surfaceGlassFallback = Color(0xFF1A1518),
+    surfaceGlassHover = Color(0xB8221B1F),
+    surfaceGlassLine = Color(0x17FFFFFF),
+    surfaceGlassLineStrong = Color(0x29FFFFFF),
+    surfaceGlassStrong = Color(0xC7161115),
+    surfaceNav = Color(0xFF181416),
+    surfaceOverlay = Color(0xFF241E22),
+    surfaceRaised = Color(0xFF1C181B),
+    surfaceSunken = Color(0xFF0F0C0E),
+    surfaceToneFiles = Color(0xFFFF9A4D),
+    surfaceToneFilesDeep = Color(0xFFF0762B),
+    surfaceToneGlass = Color(0x24FFFFFF),
+    surfaceToneHome = Color(0xFF6A9DFF),
+    surfaceToneHomeDeep = Color(0xFF4472E3),
+    surfaceToneIcon = Color(0xFFFFFFFF),
+    surfaceToneMedia = Color(0xFFFF8FB8),
+    surfaceToneMediaDeep = Color(0xFF9B5CFF),
+    surfaceTonePhotos = Color(0xFFD57AE6),
+    surfaceTonePhotosDeep = Color(0xFFAD4FC6),
+    surfaceToneSettings = Color(0xFF9EA2AC),
+    surfaceToneSettingsDeep = Color(0xFF6A6E79),
+    surfaceToneUsage = Color(0xFF3CCF96),
+    surfaceToneUsageDeep = Color(0xFF1BA574),
+    surfaceWindowDim = Color(0x2E000000),
+    textAccent = Color(0xFFFF9A55),
+    textDanger = Color(0xFFFF8A8A),
+    textDisabled = Color(0xFF6B6765),
+    textInfo = Color(0xFF6AA8FF),
+    textInverse = Color(0xFF141013),
+    textLink = Color(0xFFFFB35C),
+    textOnAccent = Color(0xFF1D0E04),
+    textOnAction = Color(0xFF1D0E04),
+    textOnBrand = Color(0xFF1D0E04),
+    textOnDanger = Color(0xFF2A0505),
+    textOnInfo = Color(0xFF04142A),
+    textOnSuccess = Color(0xFF06210F),
+    textOnWarning = Color(0xFF2A1A02),
+    textPrimary = Color(0xFFF6F1EC),
+    textSecondary = Color(0xFFB8B3B0),
+    textSuccess = Color(0xFF3FD18B),
+    textTertiary = Color(0xFF8B8684),
+    textWarning = Color(0xFFFFB547),
 )
 
 val LocalDsColors = staticCompositionLocalOf { DsLightColors }
@@ -292,6 +406,7 @@ object DsSpace {
     val focusRingOffset = 2.dp
     val focusRingWidth = 2.dp
     val radius0 = 0.dp
+    val radius10 = 10.dp
     val radius12 = 12.dp
     val radius16 = 16.dp
     val radius2 = 2.dp
@@ -302,35 +417,72 @@ object DsSpace {
     val radius4 = 4.dp
     val radius6 = 6.dp
     val radius8 = 8.dp
-    val radiusContainer = 28.dp
-    val radiusControl = 999.dp
-    val radiusControlSm = 999.dp
+    val radiusContainer = 16.dp
+    val radiusControl = 10.dp
+    val radiusControlSm = 8.dp
     val radiusDetail = 4.dp
-    val radiusFocus = 999.dp
+    val radiusFocus = 12.dp
     val radiusFull = 999.dp
-    val radiusNested = 12.dp
-    val radiusOverlay = 32.dp
+    val radiusNested = 10.dp
+    val radiusOverlay = 24.dp
     val radiusPerson = 999.dp
+    val sizeAppIcon = 66.dp
+    val sizeAppIconPhone = 60.dp
+    val sizeAppTile = 96.dp
     val sizeBreakpointDetail = 1100.dp
     val sizeBreakpointExpanded = 840.dp
     val sizeBreakpointMedium = 600.dp
+    val sizeContentMax = 1040.dp
     val sizeControlCta = 48.dp
     val sizeControlLg = 48.dp
-    val sizeControlMd = 40.dp
+    val sizeControlMd = 36.dp
     val sizeControlSm = 32.dp
+    val sizeDialogMax = 440.dp
     val sizeElevationCard = 6.dp
     val sizeElevationPanel = 24.dp
+    val sizeFilesColDate = 170.dp
+    val sizeFilesColKind = 110.dp
+    val sizeFilesColSize = 90.dp
+    val sizeFilesIconHeight = 64.dp
+    val sizeFilesIconWidth = 70.dp
+    val sizeFilesSearch = 210.dp
+    val sizeFilesThumbHeight = 76.dp
+    val sizeFilesThumbWidth = 92.dp
+    val sizeFilesTile = 124.dp
+    val sizeFilesTilePhone = 100.dp
     val sizeIconDefault = 20.dp
     val sizeIconLg = 24.dp
     val sizeIconMd = 20.dp
     val sizeIconSm = 16.dp
+    val sizeMenuMin = 210.dp
+    val sizePhotosCell = 132.dp
+    val sizePhotosCellPhone = 88.dp
+    val sizeRowFile = 46.dp
+    val sizeRowFileHead = 38.dp
     val sizeRowLg = 56.dp
     val sizeRowMd = 48.dp
     val sizeRowSm = 44.dp
     val sizeRowTwoLine = 72.dp
+    val sizeSearchPalette = 620.dp
+    val sizeSearchPill = 420.dp
+    val sizeSettingsBody = 760.dp
+    val sizeSidebarFiles = 228.dp
+    val sizeSidebarSettings = 250.dp
     val sizeTargetMin = 44.dp
     val sizeTargetPointer = 24.dp
     val sizeTargetTouch = 48.dp
+    val sizeTextWidgetFigure = 22.dp
+    val sizeTextWidgetHero = 36.dp
+    val sizeTextWidgetLabel = 12.dp
+    val sizeTextWidgetTotal = 16.dp
+    val sizeTextWidgetUnit = 18.dp
+    val sizeWallpaperSwatch = 136.dp
+    val sizeWidgetHeight = 146.dp
+    val sizeWidgetMin = 178.dp
+    val sizeWindowHead = 60.dp
+    val sizeWindowMaxHeight = 880.dp
+    val sizeWindowMaxWidth = 1240.dp
+    val sizeWordmark = 24.dp
     val space0 = 0.dp
     val space12 = 12.dp
     val space16 = 16.dp
@@ -365,52 +517,58 @@ object DsSpace {
     val spaceTargetGap = 12.dp
 }
 
-// text: Host Grotesk. Add its font files to res/font and replace FontFamily.Default with FontFamily(Font(R.font.<file>)).
+// text: the system font (Roboto on most devices).
 val DsTextFamily: FontFamily = FontFamily.Default
 
 object DsType {
-    val bodyLg = TextStyle(fontFamily = DsTextFamily, fontSize = 17.sp, lineHeight = 24.sp, fontWeight = FontWeight(300), letterSpacing = 0.em)
-    val bodyMd = TextStyle(fontFamily = DsTextFamily, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight(300), letterSpacing = 0.em)
-    val bodySm = TextStyle(fontFamily = DsTextFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight(300), letterSpacing = 0.02.em)
-    val codeMd = TextStyle(fontFamily = DsTextFamily, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight(300), letterSpacing = 0.em)
-    val codeSm = TextStyle(fontFamily = DsTextFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight(300), letterSpacing = 0.02.em)
+    val bodyLg = TextStyle(fontFamily = DsTextFamily, fontSize = 15.sp, lineHeight = 24.sp, fontWeight = FontWeight(400), letterSpacing = 0.em)
+    val bodyMd = TextStyle(fontFamily = DsTextFamily, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight(400), letterSpacing = 0.em)
+    val bodySm = TextStyle(fontFamily = DsTextFamily, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight(400), letterSpacing = 0.02.em)
+    val codeMd = TextStyle(fontFamily = DsTextFamily, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight(400), letterSpacing = 0.em)
+    val codeSm = TextStyle(fontFamily = DsTextFamily, fontSize = 10.sp, lineHeight = 16.sp, fontWeight = FontWeight(600), letterSpacing = 0.02.em)
     val displayLg = TextStyle(fontFamily = DsTextFamily, fontSize = 96.sp, lineHeight = 108.sp, fontWeight = FontWeight(600), letterSpacing = -0.02.em)
-    val displayMd = TextStyle(fontFamily = DsTextFamily, fontSize = 48.sp, lineHeight = 52.sp, fontWeight = FontWeight(600), letterSpacing = -0.02.em)
-    val headlineMd = TextStyle(fontFamily = DsTextFamily, fontSize = 35.sp, lineHeight = 44.sp, fontWeight = FontWeight(600), letterSpacing = -0.01.em)
-    val headlineSm = TextStyle(fontFamily = DsTextFamily, fontSize = 29.sp, lineHeight = 36.sp, fontWeight = FontWeight(600), letterSpacing = 0.em)
-    val labelCta = TextStyle(fontFamily = DsTextFamily, fontSize = 17.sp, lineHeight = 24.sp, fontWeight = FontWeight(300), letterSpacing = 0.em)
-    val labelLg = TextStyle(fontFamily = DsTextFamily, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight(300), letterSpacing = 0.em)
-    val labelMd = TextStyle(fontFamily = DsTextFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight(300), letterSpacing = 0.02.em)
-    val labelSm = TextStyle(fontFamily = DsTextFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight(300), letterSpacing = 0.06.em)
+    val displayMd = TextStyle(fontFamily = DsTextFamily, fontSize = 54.sp, lineHeight = 52.sp, fontWeight = FontWeight(400), letterSpacing = -0.02.em)
+    val headlineMd = TextStyle(fontFamily = DsTextFamily, fontSize = 33.sp, lineHeight = 44.sp, fontWeight = FontWeight(400), letterSpacing = -0.01.em)
+    val headlineSm = TextStyle(fontFamily = DsTextFamily, fontSize = 27.sp, lineHeight = 36.sp, fontWeight = FontWeight(600), letterSpacing = 0.em)
+    val labelCta = TextStyle(fontFamily = DsTextFamily, fontSize = 14.sp, lineHeight = 24.sp, fontWeight = FontWeight(600), letterSpacing = 0.em)
+    val labelLg = TextStyle(fontFamily = DsTextFamily, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight(500), letterSpacing = 0.em)
+    val labelMd = TextStyle(fontFamily = DsTextFamily, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight(500), letterSpacing = 0.02.em)
+    val labelSm = TextStyle(fontFamily = DsTextFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight(400), letterSpacing = 0.06.em)
     val numericLg = TextStyle(fontFamily = DsTextFamily, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight(600), letterSpacing = 0.em)
-    val numericMd = TextStyle(fontFamily = DsTextFamily, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight(300), letterSpacing = 0.em)
-    val titleLg = TextStyle(fontFamily = DsTextFamily, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight(600), letterSpacing = 0.em)
-    val titleMd = TextStyle(fontFamily = DsTextFamily, fontSize = 17.sp, lineHeight = 24.sp, fontWeight = FontWeight(600), letterSpacing = 0.em)
-    val titleSm = TextStyle(fontFamily = DsTextFamily, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight(600), letterSpacing = 0.em)
+    val numericMd = TextStyle(fontFamily = DsTextFamily, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight(400), letterSpacing = 0.em)
+    val titleLg = TextStyle(fontFamily = DsTextFamily, fontSize = 21.sp, lineHeight = 28.sp, fontWeight = FontWeight(600), letterSpacing = 0.em)
+    val titleMd = TextStyle(fontFamily = DsTextFamily, fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight(600), letterSpacing = 0.em)
+    val titleSm = TextStyle(fontFamily = DsTextFamily, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight(600), letterSpacing = 0.em)
 }
 
 object DsMotion {
+    const val slideshowDurationMs = 5000
     const val toastDurationMs = 4000
     const val durationDrawerMs = 500
     const val durationExtraMs = 600
     const val durationInstantMs = 0
+    const val durationLayerMs = 300
     const val durationLongMs = 250
     const val durationLongExitMs = 200
     const val durationMediumMs = 200
     const val durationMediumExitMs = 160
+    const val durationMenuMs = 140
     const val durationMicroMs = 100
     const val durationModalMs = 250
     const val durationReducedFadeMs = 200
     const val durationRevealMs = 600
+    const val durationRiseMs = 450
+    const val durationRiseStepMs = 40
     const val durationShortMs = 150
     const val durationStaggerMs = 50
     const val durationToastMs = 400
     const val durationTooltipMs = 125
+    const val durationWindowMs = 450
     const val gestureDecelerationRate = 0.998f
     const val gestureDismissVelocity = 0.11f
     const val gestureDragLockAfterScrollMs = 100
     const val gestureRubberbandConstant = 0.55f
-    const val scaleEnter = 0.95f
+    const val scaleEnter = 0.975f
     const val scaleEnterModal = 0.96f
     const val scaleEnterTooltip = 0.97f
     const val scalePress = 0.97f

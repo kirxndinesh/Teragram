@@ -46,10 +46,16 @@ data class MediaLibrary(
         fun isFinished(n: Node): Boolean =
             n.durationMs > 0 && n.positionMs >= minOf(n.durationMs - 120_000, (n.durationMs * 0.95).toLong())
 
+        /** Photos outside the folders the user hid from Photos in Settings (D-044). */
+        fun shownPhotos(state: DriveState, photos: List<Node>, hidden: Collection<String>): List<Node> =
+            if (hidden.isEmpty()) photos else photos.filter { p -> hidden.none { state.isAncestorOrSelf(it, p.id) } }
+
         fun from(state: DriveState): MediaLibrary {
             val live = state.nodes.values.filter { !it.folder && it.id != DriveState.ROOT && !state.isTrashed(it.id) }
-            val videos = live.filter { FileKinds.of(it.name, it.mime) == FileKind.Video }
-            val photos = live.filter { FileKinds.of(it.name, it.mime) == FileKind.Image }.sortedByDescending { it.addedAt }
+            // Only folders in the library (the Movies channel and channels added to it, D-040).
+            val videos = live.filter { FileKinds.of(it.name, it.mime) == FileKind.Video && state.inLibrary(it.id) }
+            val photos = live.filter { FileKinds.of(it.name, it.mime) == FileKind.Image && FileKinds.previewable(it.name, it.mime) }
+                .sortedByDescending { it.addedAt }
             val parsed = videos.associateWith { EpisodeParser.parse(it.name) }
             val shows = parsed.entries.filter { it.value != null }
                 .groupBy { it.value!!.show.lowercase() }

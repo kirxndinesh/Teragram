@@ -1,5 +1,6 @@
 package com.teragram.desktop
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.ImageComposeScene
@@ -42,8 +43,8 @@ fun demoMain() = application {
     val drive = remember { DemoDrive() }
     val transfers = remember { DemoTransfers() }
     Window(onCloseRequest = ::exitApplication, title = "Teragram (demo data)", state = rememberWindowState(size = DpSize(1180.dp, 760.dp))) {
-        val appearance = when (app.settings.value.appearance) { "light" -> Appearance.Light; "dark" -> Appearance.Dark; else -> Appearance.System }
-        TeragramTheme(appearance) { Shell(app, drive, transfers, DemoPlatform(true)) }
+        // Dark only, as Space (D-037).
+        TeragramTheme(Appearance.Dark) { Shell(app, drive, transfers, DemoPlatform(true)) }
     }
 }
 
@@ -52,8 +53,8 @@ object DemoMain {
 }
 
 /**
- * `./gradlew :app-desktop:screens` — renders every screen with sample data to PNGs, in light and
- * dark, at desktop and phone sizes, for design review (RULES.md §5: unslop, break-ui, review).
+ * `./gradlew :app-desktop:screens` — renders every screen with sample data to PNGs, in the dark
+ * Space look (D-037), at desktop and phone sizes, for design review (RULES.md §5: unslop, break-ui, review).
  */
 object RenderScreens {
     private data class Size(val name: String, val widthDp: Int, val heightDp: Int, val desktop: Boolean)
@@ -62,7 +63,7 @@ object RenderScreens {
     fun main(args: Array<String>) {
         val out = File(args.firstOrNull() ?: "build/screens").apply { mkdirs() }
         val sizes = listOf(Size("desktop", 1280, 800, true), Size("narrow", 960, 600, true), Size("tablet", 768, 1024, false), Size("phone", 412, 915, false))
-        val themes = listOf(Appearance.Light to "light", Appearance.Dark to "dark")
+        val themes = listOf(Appearance.Dark to "dark")
         for (size in sizes) for ((appearance, theme) in themes) {
             for (section in listOf(Section.Home, Section.Drive, Section.Media, Section.Photos, Section.Transfers, Section.Trash, Section.Settings)) {
                 render(File(out, "${size.name}-$theme-${section.name.lowercase()}.png"), size, appearance) {
@@ -71,6 +72,9 @@ object RenderScreens {
             }
             render(File(out, "${size.name}-$theme-drive-docs.png"), size, appearance) {
                 Shell(DemoApp(), DemoDrive(), DemoTransfers(), DemoPlatform(size.desktop), initialSection = Section.Drive, initialFolder = "docs")
+            }
+            render(File(out, "${size.name}-$theme-search.png"), size, appearance) {
+                Shell(DemoApp(), DemoDrive(), DemoTransfers(), DemoPlatform(size.desktop), initialSection = Section.Home, initialSearch = "a")
             }
             render(File(out, "${size.name}-$theme-drive-empty.png"), size, appearance) {
                 Shell(DemoApp(), DemoDrive(DriveState()), DemoTransfers(emptyList()), DemoPlatform(size.desktop), initialSection = Section.Drive)
@@ -90,6 +94,10 @@ object RenderScreens {
             render(File(out, "${size.name}-$theme-vault-open.png"), size, appearance) {
                 Shell(DemoApp(), DemoDrive(vaultOpen = true), DemoTransfers(), DemoPlatform(size.desktop), initialSection = Section.Drive, initialFolder = "vault", initialFocus = "v2")
             }
+            // The photo viewer on the middle of three photos, so both arrows show (owner, 2026-12-16).
+            render(File(out, "${size.name}-$theme-photo-viewer.png"), size, appearance) {
+                Shell(DemoApp(), DemoDrive(), DemoTransfers(), DemoPlatform(size.desktop), initialSection = Section.Drive, initialFolder = "trip", initialPreview = listOf("p1", "p2", "p3"))
+            }
             render(File(out, "${size.name}-$theme-drive-detail-long.png"), size, appearance) {
                 Shell(DemoApp(), DemoDrive(), DemoTransfers(), DemoPlatform(size.desktop), initialSection = Section.Drive, initialFolder = "docs", initialFocus = "d3")
             }
@@ -102,9 +110,17 @@ object RenderScreens {
             render(File(out, "phone-tall-$theme-home.png"), Size("phonetall", 412, 1700, false), appearance) {
                 Shell(DemoApp(), DemoDrive(), DemoTransfers(), DemoPlatform(false), initialSection = Section.Home)
             }
-            render(File(out, "tall-$theme-settings.png"), Size("tall", 1280, 3300, true), appearance) {
-                Shell(DemoApp(updateAvailable = true), DemoDrive(), DemoTransfers(), DemoPlatform(true), initialSection = Section.Settings)
+            // D-047: Settings shows one category at a time; render the busier ones.
+            for (page in listOf("Playback", "Storage", "Import", "Updates", "About")) {
+                com.teragram.ui.screens.SettingsLink.open = page
+                render(File(out, "desktop-$theme-settings-${page.lowercase()}.png"), Size("desktop", 1280, 800, true), appearance) {
+                    Shell(DemoApp(updateAvailable = true), DemoDrive(), DemoTransfers(), DemoPlatform(true), initialSection = Section.Settings)
+                }
             }
+        }
+        // The Mac menu bar icon (D-051) at its real size, 22 pt at 2x, black as macOS receives it.
+        render(File(out, "menubar-icon.png"), Size("menubar", 22, 22, true), Appearance.Dark) {
+            androidx.compose.foundation.Image(MenuBarMark(), null, androidx.compose.ui.Modifier.fillMaxSize())
         }
         // break-ui for Home: worst-case names and sizes, an empty Drive, and a Drive with one of everything.
         val homeData = listOf("worst" to { DemoData.worstState() }, "empty" to { DriveState() }, "one" to { DemoData.oneState() })
@@ -116,19 +132,35 @@ object RenderScreens {
                 Shell(DemoApp(), DemoDrive(state()), DemoTransfers(emptyList()), DemoPlatform(false), initialSection = Section.Home)
             }
         }
-        render(File(out, "narrow-light-home-worst.png"), sizes.first { it.name == "narrow" }, Appearance.Light) {
+        render(File(out, "desktop-dark-media-worst.png"), sizes.first { it.name == "desktop" }, Appearance.Dark) {
+            Shell(DemoApp(), DemoDrive(DemoData.worstState(), videoFrames = false), DemoTransfers(emptyList()), DemoPlatform(true), initialSection = Section.Media)
+        }
+        // D-040: the Movies channel still empty, and the channel picker.
+        render(File(out, "desktop-dark-media-library-empty.png"), sizes.first { it.name == "desktop" }, Appearance.Dark) {
+            Shell(DemoApp(), DemoDrive(DemoData.oneState().apply(com.teragram.core.drive.LoggedOp(900, com.teragram.core.drive.Op.CreateFolder("mv", "root", "Movies", chat = -1001, post = true, lib = true)))), DemoTransfers(emptyList()), DemoPlatform(true), initialSection = Section.Media)
+        }
+        render(File(out, "desktop-dark-import-folders.png"), sizes.first { it.name == "desktop" }, Appearance.Dark) {
+            Shell(DemoApp(), DemoDrive(), DemoTransfers(emptyList()), DemoPlatform(true), initialSection = Section.Media, initialLinkChannel = true, linkMultiple = true)
+        }
+        render(File(out, "desktop-dark-delete-folder.png"), sizes.first { it.name == "desktop" }, Appearance.Dark) {
+            Shell(DemoApp(), DemoDrive(), DemoTransfers(emptyList()), DemoPlatform(true), initialSection = Section.Drive, initialDelete = "films" to false)
+        }
+        for (size in listOf("desktop", "phone")) render(File(out, "$size-dark-media-link.png"), sizes.first { it.name == size }, Appearance.Dark) {
+            Shell(DemoApp(), DemoDrive(), DemoTransfers(emptyList()), DemoPlatform(size == "desktop"), initialSection = Section.Media, initialLinkChannel = true)
+        }
+        render(File(out, "narrow-dark-home-worst.png"), sizes.first { it.name == "narrow" }, Appearance.Dark) {
             Shell(DemoApp(), DemoDrive(DemoData.worstState()), DemoTransfers(emptyList()), DemoPlatform(true), initialSection = Section.Home)
         }
-        render(File(out, "phone-light-text200-home-worst.png"), sizes.first { it.name == "phone" }, Appearance.Light, fontScale = 2f) {
+        render(File(out, "phone-dark-text200-home-worst.png"), sizes.first { it.name == "phone" }, Appearance.Dark, fontScale = 2f) {
             Shell(DemoApp(), DemoDrive(DemoData.worstState()), DemoTransfers(emptyList()), DemoPlatform(false), initialSection = Section.Home)
         }
         // Largest text (WCAG 1.4.4): the system font size at 200% on a phone and a narrow desktop window.
         for (size in sizes.filter { it.name != "desktop" }) for (section in listOf(Section.Home, Section.Drive, Section.Settings)) {
-            render(File(out, "${size.name}-light-text200-${section.name.lowercase()}.png"), size, Appearance.Light, fontScale = 2f) {
+            render(File(out, "${size.name}-dark-text200-${section.name.lowercase()}.png"), size, Appearance.Dark, fontScale = 2f) {
                 Shell(DemoApp(), DemoDrive(), DemoTransfers(), DemoPlatform(size.desktop), initialSection = section)
             }
         }
-        render(File(out, "narrow-light-text200-detail.png"), sizes.first { it.name == "desktop" }, Appearance.Light, fontScale = 2f) {
+        render(File(out, "narrow-dark-text200-detail.png"), sizes.first { it.name == "desktop" }, Appearance.Dark, fontScale = 2f) {
             Shell(DemoApp(), DemoDrive(), DemoTransfers(), DemoPlatform(true), initialSection = Section.Drive, initialFolder = "films", initialFocus = "f1")
         }
         println("Rendered ${out.listFiles()?.size ?: 0} screens to ${out.absolutePath}")

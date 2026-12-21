@@ -94,6 +94,9 @@ teragram/
 | Op | A text message in the Index channel | Every metadata change |
 | Snapshot | A document message in the Index channel, pinned | Periodically |
 | Linked file | An existing message in a Source chat, referenced by `(chatId, messageId)` | Import |
+| Folder channel | Private broadcast channel `Name [TG]`, About = `teragram:folder:v1`; a top-level folder's `mkdir` op carries its chat ID (D-040) | New top-level folder |
+| Movies channel | Private broadcast channel `Movies [TG]`, About = `teragram:movies:v1`, bound to the Movies folder, which feeds Media (D-040) | First run |
+| Linked channel | Any channel the user is in, bound to a folder; its posts are linked files (D-040) | Link a channel |
 
 Discovery on a new device: search the user's channels for the About markers; if more than one candidate exists, pick the one with the newest pinned snapshot and offer the others.
 
@@ -222,6 +225,7 @@ Player (Media3 / mpv / Loopback HTTP)
 | Secure storage | Android Keystore | Keychain | DPAPI / Credential Manager |
 | File in | SAF picker, share target, drag & drop on tablets | Open panel, drag & drop, Finder "Open with" | Open dialog, drag & drop |
 | File out | MediaStore Downloads / SAF | Save panel, Downloads | Save dialog, Downloads |
+| Drive in the file manager (D-050) | Not yet (DocumentsProvider) | WebDAV on 127.0.0.1 (Basic auth, per-run password) mounted through NetFS at `~/Teragram`, nobrowse; copies go through `drive-inbox/`, one upload at a time | Not yet (same server; Map network drive) |
 | Player | Media3 | mpv | mpv |
 | Updates | In-app check against GitHub Releases | Updater (Conveyor or own) | Same |
 | App identity | `com.teragram.drive` | bundle `com.teragram.drive` | `Teragram` + upgrade code |
