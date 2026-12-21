@@ -303,6 +303,14 @@ Each decision has a number, a status and its reasons.
 - Tablets and desktops keep the rail (D-0056).
 - **Confirmed 2026-12-14:** asked whether to show every tab's name, the owner said "Keep icon-only".
 
+## D-068 · A download website in site/, light, after the owner's reference (2026-12-21)
+- **Owner:** "Create a website design with download buttons for all 3 patforms. Include the app feaures and details inside the webpage." (with a reference screenshot of a light finance-app landing page).
+- **Layout from the reference:** a white page; a big two-line headline left with the product in a phone frame right; black pill download buttons; a strip of short facts; three pastel cards with round white icon badges; alternating rows of screenshot and copy. Then "Also inside", one section per platform, a download card per platform with install notes, questions and a footer.
+- **Not taken from the reference:** its star ratings and review-site logos. Teragram has no reviews, so the strip states three facts instead.
+- **System:** every value comes from `opendesigner/build/css/tokens.css` in its light theme (the app itself stays dark, D-037); pastel cards use the folder tints; buttons use `bg.inverse` and turn the brand blue on hover. One media query (600 px, the medium breakpoint) hides the section links on phones, because media queries can't read custom properties.
+- **Pictures:** renders of the app on demo data (`./gradlew :app-desktop:screens`), so no real account data appears.
+- **Downloads** point at the GitHub pre-release `v1.0.0-beta.1` on kirxndinesh/Teragram. The site links the tokens by relative path, so it is served from the repository root (for example GitHub Pages) at `/site/`.
+
 ## D-067 · Teragram can live in the menu bar without a Dock icon (2026-12-17)
 - **Owner:** "Add an option to hide teragram from the dock so that it could only show in the top menu bar".
 - **Setting:** Settings › Appearance › Menu bar › "Hide from the Dock", off by default, Mac only (`AppPlatform.canHideFromDock`). It takes effect at once, without a restart.

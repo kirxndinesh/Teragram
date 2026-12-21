@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teragram: your files, kept in your own Telegram</title>
+  <meta name="description" content="A cloud drive with real folders, instant search and videos that play while they download. Your files stay in your own Telegram account. For macOS, Windows and Android.">
+  <meta property="og:title" content="Teragram: your files, kept in your own Telegram">
+  <meta property="og:description" content="Real folders, instant search and videos that play while they download. For macOS, Windows and Android.">
+  <meta property="og:image" content="img/desktop-dark-home.jpg">
+  <link rel="icon" href="img/teragram-icon.png">
+  <link rel="stylesheet" href="../opendesigner/build/css/tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <!-- Lucide icons (ISC licence), drawn at 24 units -->
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-images" viewBox="0 0 24 24"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.3-1.3a2.4 2.4 0 0 0-3.4 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></symbol>
+    <symbol id="i-arrows" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    <!-- Platform marks: an apple, a four-pane window and a robot head, drawn for this page -->
+    <symbol id="p-mac" viewBox="0 0 24 24"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></symbol>
+    <symbol id="p-win" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
+    <symbol id="p-android" viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0Z"/><path d="m7 7.5-1.8-3M17 7.5l1.8-3"/><path d="M9 14h.01M15 14h.01"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top" aria-label="Teragram home">
+        <img src="img/teragram-icon.png" alt="" width="32" height="32">
+        <span>Teragram</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#platforms">Platforms</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-row">
+        <div class="hero-copy">
+          <p class="badge">Version 1.0 beta 1, free</p>
+          <h1>Your files, kept in your own Telegram.</h1>
+          <p class="lead">A cloud drive with real folders, instant search and videos that play while they download. Nothing to rent: everything lives in your Telegram account.</p>
+          <div class="stores" aria-label="Downloads">
+            <a class="store" href="https://github.com/kirxndinesh/Teragram/releases/download/v1.0.0-beta.1/Teragram-1.0.0-beta.1-macos.dmg">
+              <svg class="store-mark" aria-hidden="true"><use href="#p-mac"/></svg>
+              <span><small>Download for</small>macOS</span>
+            </a>
+            <a class="store" href="https://github.com/kirxndinesh/Teragram/releases/download/v1.0.0-beta.1/Teragram-1.0.0-beta.1-windows.msi">
+              <svg class="store-mark" aria-hidden="true"><use href="#p-win"/></svg>
+              <span><small>Download for</small>Windows</span>
+            </a>
+            <a class="store" href="https://github.com/kirxndinesh/Teragram/releases/download/v1.0.0-beta.1/Teragram-1.0.0-beta.1-android.apk">
+              <svg class="store-mark" aria-hidden="true"><use href="#p-android"/></svg>
+              <span><small>Download for</small>Android</span>
+            </a>
+          </div>
+          <p class="fine">macOS 13 or later on Apple silicon, Windows 10 or 11, Android 8 or later. <a href="#download">Install notes</a></p>
+        </div>
+        <div class="hero-art">
+          <div class="halo" aria-hidden="true"></div>
+          <figure class="phone">
+            <img src="img/phone-dark-home.jpg" width="720" height="1600" alt="Teragram's Home on a phone: total storage by kind, a photo card, a film to continue and Telegram syncing two files.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facts strip -->
+    <section class="wrap" aria-label="In short">
+      <ul class="facts">
+        <li>
+          <strong>Your account</strong>
+          <span>Files go to private channels in your own Telegram, not to our servers.</span>
+        </li>
+        <li>
+          <strong>Byte for byte</strong>
+          <span>Photos and videos come back exactly as you sent them, never compressed.</span>
+        </li>
+        <li>
+          <strong>Three platforms</strong>
+          <span>One drive on your Mac, your Windows PC and your Android phone.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Feature cards -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title" class="section-title">Everything a drive should do, on storage you already have.</h2>
+        <div class="cards">
+          <article class="card card-sand">
+            <span class="card-icon"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <h3>Plays while it downloads</h3>
+            <p>Films start in seconds and seek anywhere, even to the part that hasn't arrived yet.</p>
+          </article>
+          <article class="card card-lilac">
+            <span class="card-icon"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <h3>Real folders</h3>
+            <p>Nested folders, drag and drop, starred files and a Trash you can restore from.</p>
+          </article>
+          <article class="card card-peach">
+            <span class="card-icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <h3>A Vault for private files</h3>
+            <p>Files in the Vault are encrypted on your device before they leave it, names included.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature rows -->
+    <section class="section rows" aria-label="A closer look">
+      <div class="wrap">
+        <article class="row">
+          <figure class="shot">
+            <img src="img/desktop-dark-drive.jpg" width="1600" height="1000" loading="lazy" alt="The Drive window with folders and files in a grid, with thumbnails for photos, videos and documents.">
+          </figure>
+          <div class="row-copy">
+            <h2>A drive that feels like a drive</h2>
+            <p>Browse folders in a grid or a list, sort them any way you like and find any file as you type.</p>
+            <ul class="ticks">
+              <li>Search everything with ⌘K or Ctrl+K</li>
+              <li>Previews for PDFs, photos and HEIC, and thumbnails for PSD, AI and SVG</li>
+              <li>Files too big for one message are split and joined again for you</li>
+              <li>Uploads pick up where they stopped, after sleep or a lost connection</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row row-flip">
+          <figure class="shot">
+            <img src="img/desktop-dark-media.jpg" width="1600" height="1000" loading="lazy" alt="The Media library: a large film at the top, rows of posters for films and shows below.">
+          </figure>
+          <div class="row-copy">
+            <h2>Your films and shows, with posters</h2>
+            <p>Every video in your drive gathers in one library, sorted into films and shows with seasons.</p>
+            <ul class="ticks">
+              <li>Continue watching, on every device</li>
+              <li>The next episode starts by itself</li>
+              <li>Plays MKV, MP4, MOV and more, with audio and subtitle tracks</li>
+              <li>Posters from TMDB; you can turn them off</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row">
+          <figure class="shot">
+            <img src="img/desktop-dark-photos.jpg" width="1600" height="1000" loading="lazy" alt="Photos: pictures from across the drive in a timeline grouped by month.">
+          </figure>
+          <div class="row-copy">
+            <h2>Every photo in one timeline</h2>
+            <p>Pictures from the folders you choose, by month, with a full-screen viewer you can move through with the arrow keys.</p>
+            <ul class="ticks">
+              <li>Originals are kept, never compressed</li>
+              <li>Pick a photo or a slideshow for your Home screen</li>
+              <li>Keep folders out of Photos with one switch</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- More features -->
+    <section class="section" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title" class="section-title">Also inside</h2>
+        <ul class="more">
+          <li><svg aria-hidden="true"><use href="#i-sync"/></svg><div><h3>Folder backup</h3><p>Watch a folder on your computer and back up new and changed files.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-offline"/></svg><div><h3>Offline files</h3><p>Keep files and folders on a device so they open without a connection.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-import"/></svg><div><h3>Import from Telegram</h3><p>Bring in files already in Saved Messages without uploading them again.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-arrows"/></svg><div><h3>Transfers you can trust</h3><p>A queue with progress you can pause, and a retry never makes a duplicate.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-gauge"/></svg><div><h3>You set the cache</h3><p>Choose how much space Teragram may use on each device for streaming.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-search"/></svg><div><h3>Forgiving search</h3><p>Finds names in any word order and copes with small typos.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Platforms -->
+    <section class="section" id="platforms" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <h2 id="platforms-title" class="section-title">At home on each platform</h2>
+        <figure class="shot shot-wide">
+          <img src="img/desktop-dark-home.jpg" width="1600" height="1000" loading="lazy" alt="Teragram's Home on a computer: a greeting, a search field, cards for storage, photos, a film and Telegram sync, folder shortcuts and a dock of sections.">
+        </figure>
+        <div class="platforms">
+          <article>
+            <h3><svg aria-hidden="true"><use href="#p-mac"/></svg>macOS</h3>
+            <p>Your Drive appears in Finder as a folder, while the app runs. Keep Teragram in the menu bar alone if you like, without a Dock icon.</p>
+          </article>
+          <article>
+            <h3><svg aria-hidden="true"><use href="#p-win"/></svg>Windows</h3>
+            <p>Drag files in from File Explorer, keep transfers running from the system tray and use the same shortcuts as on a Mac, with Ctrl.</p>
+          </article>
+          <article>
+            <h3><svg aria-hidden="true"><use href="#p-android"/></svg>Android</h3>
+            <p>Uploads keep going in the background with a progress notification, and you decide whether to use mobile data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <h2 id="download-title" class="section-title">Download Teragram</h2>
+        <p class="section-lead">Free, version 1.0 beta 1. Sign in with your Telegram account; your phone number and codes go only to Telegram.</p>
+        <div class="downloads">
+          <article class="dl">
+            <svg class="dl-mark" aria-hidden="true"><use href="#p-mac"/></svg>
+            <h3>macOS</h3>
+            <p class="dl-meta">Apple silicon, macOS 13 or later. Disk image.</p>
+            <a class="btn btn-primary" href="https://github.com/kirxndinesh/Teragram/releases/download/v1.0.0-beta.1/Teragram-1.0.0-beta.1-macos.dmg">Download for macOS</a>
+            <p class="dl-note">This beta isn't signed by Apple yet. If macOS won't open it, go to System Settings, Privacy &amp; Security, and choose Open Anyway.</p>
+          </article>
+          <article class="dl">
+            <svg class="dl-mark" aria-hidden="true"><use href="#p-win"/></svg>
+            <h3>Windows</h3>
+            <p class="dl-meta">Windows 10 or 11, 64-bit. Installer.</p>
+            <a class="btn btn-primary" href="https://github.com/kirxndinesh/Teragram/releases/download/v1.0.0-beta.1/Teragram-1.0.0-beta.1-windows.msi">Download for Windows</a>
+            <p class="dl-note">If SmartScreen stops the installer, choose More info, then Run anyway.</p>
+          </article>
+          <article class="dl">
+            <svg class="dl-mark" aria-hidden="true"><use href="#p-android"/></svg>
+            <h3>Android</h3>
+            <p class="dl-meta">Android 8 or later. APK.</p>
+            <a class="btn btn-primary" href="https://github.com/kirxndinesh/Teragram/releases/download/v1.0.0-beta.1/Teragram-1.0.0-beta.1-android.apk">Download for Android</a>
+            <p class="dl-note">Open the file on your phone and allow installs from your browser when Android asks.</p>
+          </article>
+        </div>
+        <p class="fine center"><a href="https://github.com/kirxndinesh/Teragram/releases/tag/v1.0.0-beta.1">All files and release notes on GitHub</a></p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <h2 id="faq-title" class="section-title">Questions</h2>
+        <details>
+          <summary>Where are my files stored?</summary>
+          <p>In two private channels that Teragram makes in your own Telegram account: one holds the files, the other keeps the list of folders. Only you can see them, and they're there in any Telegram app too.</p>
+        </details>
+        <details>
+          <summary>Does it cost anything?</summary>
+          <p>Teragram is free. It stores files in your Telegram account, so there's no storage plan to buy from us.</p>
+        </details>
+        <details>
+          <summary>Can Telegram see my files?</summary>
+          <p>Files sit in your private channels, the way Saved Messages does. For files you want sealed, use a Vault: they're encrypted on your device with your passphrase before upload, and their names are hidden too.</p>
+        </details>
+        <details>
+          <summary>Could I lose a file?</summary>
+          <p>Teragram only deletes Telegram messages when you empty its Trash or delete something permanently. Files are checked by their fingerprint after every download, so what comes back is exactly what went up.</p>
+        </details>
+        <details>
+          <summary>Is this the same as the first Teragram?</summary>
+          <p>No, it's a new app built from scratch. It can import the files from the first version's channels without uploading them again.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <a class="brand" href="#top"><img src="img/teragram-icon.png" alt="" width="24" height="24"><span>Teragram</span></a>
+      <p>Made by Kiran Dinesh. Teragram isn't affiliated with Telegram. Film posters and details come from TMDB.</p>
+      <a href="https://github.com/kirxndinesh/Teragram">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
