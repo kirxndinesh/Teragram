@@ -52,7 +52,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-26
             package: packageDmg
             artifact: app-desktop/build/compose/binaries/main/dmg/*.dmg
           - os: windows-latest
