@@ -350,9 +350,16 @@ class TransferQueue(
             }
         }
         try {
-            return files.awaitSent(pending.tempMessageId) ?: throw TransferError(UserText("core_part_failed", listOf("$n"), "Upload of part $n failed. Retry to continue."))
+            val failed = UserText("core_part_failed", listOf("$n"), "Upload of part $n failed. Retry to continue.")
+            val id = files.awaitSent(pending.chatId, pending.tempMessageId) ?: throw TransferError(failed)
+            // Look at the message itself before recording it, and before the source may be deleted (D-071).
+            if (files.media(pending.chatId, id)?.isPart(t.nodeId, n, length) != true) {
+                com.teragram.core.log.AppLog.warn("transfer", "Upload ${t.id}: part $n isn't in the message Telegram confirmed")
+                throw TransferError(failed)
+            }
+            return id
         } catch (e: CancellationException) {
-            withContext(NonCancellable) { files.cancelSend(target(t), pending.tempMessageId) }
+            withContext(NonCancellable) { files.cancelSend(pending.chatId, pending.tempMessageId) }
             throw e
         } finally {
             progress.cancel()
@@ -397,6 +404,7 @@ class TransferQueue(
         val fileIds = ArrayList<Int>()
         var before = 0L
         for (part in t.parts) {
+            if (files.pointsElsewhere(part)) throw TransferError(UserText("core_points_elsewhere", listOf(t.name), "${t.name} can't be downloaded: its record points to a different file in Telegram."))
             val media = files.media(part) ?: throw TransferError(UserText("core_part_missing", listOf("${part.n}", t.name), "Part ${part.n} of ${t.name} isn't available in Telegram."))
             fileIds += media.fileId
             files.startDownload(media.fileId)

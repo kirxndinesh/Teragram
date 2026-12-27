@@ -303,6 +303,13 @@ Each decision has a number, a status and its reasons.
 - Tablets and desktops keep the rail (D-0056).
 - **Confirmed 2026-12-14:** asked whether to show every tab's name, the owner said "Keep icon-only".
 
+## D-071 · A file's record may only point at its own message (2026-12-27)
+- **What happened:** one file couldn't be downloaded ("wrong size"). Its record pointed at another file's message, and its own upload was in none of the Teragram channels. The two were uploaded seconds apart into a new folder channel.
+- **Cause:** finished sends were looked up by TDLib's temporary message ID alone, and never cleared. Those IDs are numbered per chat, so one channel's finished send could be taken for another's. The upload then counted as done before Telegram had it. That this is what hit the file is inferred from the code and the records; the send itself was not logged.
+- **Fix:** outcomes are kept by chat and temporary ID, and used once (`SendOutcomes`). After each send the message is read back: node ID, part number and size must match before it is recorded and before the source may be deleted. The Recycle Bin copy (D-042), which deletes a channel after forwarding, used the same lookup and gets the same fix.
+- **Reading:** a Teragram message whose size isn't the record's is refused, so another file is never shown, played or downloaded under this name, and the message says why instead of "Try again".
+- **Check:** `driveDoctor -Plinks=<file>` lists every stored message (IDs and sizes only) to compare with the Drive's records. On the owner's account, 803 of 804 links in the scanned channels were right.
+
 ## D-070 · Skip fonts with a blank name on a Mac (2026-12-27)
 - **What happened:** after the owner's Mac moved to macOS 27.4, every launch failed with an error a few seconds in. One installed font has a blank family name. Java (21 and 27) reads the first letter of each family's name, fails on the blank one and is left with no fonts, so building the window's menus crashes.
 - **Fix:** before AWT starts, the app leaves blank-named families out of the list `NSFontManager` gives this process (`MacFonts`). The font file isn't touched, and no other app is affected.

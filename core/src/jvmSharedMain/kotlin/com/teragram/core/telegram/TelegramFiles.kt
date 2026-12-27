@@ -1,5 +1,6 @@
 package com.teragram.core.telegram
 
+import com.teragram.core.drive.CaptionTag
 import com.teragram.core.drive.PartRef
 import com.teragram.core.stream.FileState
 import dev.g000sha256.tdl.TdlResult
@@ -19,11 +20,8 @@ import dev.g000sha256.tdl.dto.SearchMessagesFilter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
 
 /** The file inside a message, as Teragram needs it. */
@@ -43,7 +41,14 @@ data class MessageMedia(
     /** A real thumbnail file to download, when there is one. */
     val thumbnailFileId: Int? = null,
     val caption: String = "",
-)
+) {
+    /** Whether this is part [n] of [nodeId], [length] bytes long, going by Teragram's own caption. */
+    fun isPart(nodeId: String, n: Int, length: Long): Boolean =
+        CaptionTag.parse(caption)?.let { it.fileId == nodeId && it.part == n } == true && size == length
+
+    /** A Teragram message whose size isn't [part]'s: the record points at another file's message (D-071). */
+    fun contradicts(part: PartRef): Boolean = size != part.size && CaptionTag.parse(caption) != null
+}
 
 /** A document message on its way: the temporary message and the file being uploaded. */
 data class PendingSend(val chatId: Long, val tempMessageId: Long, val uploadFileId: Int)
@@ -56,21 +61,16 @@ class TelegramFiles(private val session: TelegramSession, scope: CoroutineScope)
     private val td get() = session.td
     private val fileIds = ConcurrentHashMap<Pair<Long, Long>, MessageMedia>()
 
-    // Every send outcome by temporary message id (real id, or 0 when it failed). Recorded from the
-    // moment this object exists, because a confirmation can arrive before sendMessage returns.
-    private val outcomes = ConcurrentHashMap<Long, Long>()
-    private val outcomeTick = MutableStateFlow(0L)
+    // Recorded from the moment this object exists, because a confirmation can arrive before sendMessage returns.
+    private val outcomes = SendOutcomes()
 
     init {
         val client = td
         scope.launch(start = CoroutineStart.UNDISPATCHED) {
             merge(
-                client.messageSendSucceededUpdates.let { f -> kotlinx.coroutines.flow.flow { f.collect { emit(it.oldMessageId to it.message.id) } } },
-                client.messageSendFailedUpdates.let { f -> kotlinx.coroutines.flow.flow { f.collect { emit(it.oldMessageId to 0L) } } },
-            ).collect { (old, real) ->
-                outcomes[old] = real
-                outcomeTick.value++
-            }
+                client.messageSendSucceededUpdates.let { f -> kotlinx.coroutines.flow.flow { f.collect { emit(Triple(it.message.chatId, it.oldMessageId, it.message.id)) } } },
+                client.messageSendFailedUpdates.let { f -> kotlinx.coroutines.flow.flow { f.collect { emit(Triple(it.message.chatId, it.oldMessageId, null)) } } },
+            ).collect { (chat, old, real) -> outcomes.record(chat, old, real) }
         }
     }
 
@@ -91,7 +91,11 @@ class TelegramFiles(private val session: TelegramSession, scope: CoroutineScope)
         return mediaOf(m)?.also { fileIds[chatId to messageId] = it }
     }
 
-    suspend fun media(part: PartRef): MessageMedia? = media(part.chat, part.msg)
+    /** The file behind [part], or null when it is gone or the message holds another file (see [pointsElsewhere]). */
+    suspend fun media(part: PartRef): MessageMedia? = media(part.chat, part.msg)?.takeUnless { it.contradicts(part) }
+
+    /** Whether [part]'s message exists but belongs to another file (D-071). */
+    suspend fun pointsElsewhere(part: PartRef): Boolean = media(part.chat, part.msg)?.contradicts(part) == true
 
     fun mediaOf(m: Message): MessageMedia? {
         val date = m.date * 1000L
@@ -169,20 +173,18 @@ class TelegramFiles(private val session: TelegramSession, scope: CoroutineScope)
         )
         val m = (r as? TdlResult.Success)?.result ?: return null
         val fileId = (m.content as? MessageDocument)?.document?.document?.id ?: return null
-        if (m.sendingState == null) outcomes[m.id] = m.id
+        if (m.sendingState == null) outcomes.record(chatId, m.id, m.id)
         return PendingSend(chatId, m.id, fileId)
     }
 
     /** Waits until a send finishes: the real message id, or null if it failed or timed out. */
-    suspend fun awaitSent(tempMessageId: Long, timeoutMs: Long = 6 * 60 * 60 * 1000L): Long? =
-        withTimeoutOrNull(timeoutMs) {
-            outcomeTick.first { outcomes.containsKey(tempMessageId) }
-            outcomes[tempMessageId]?.takeIf { it != 0L }
-        }
+    suspend fun awaitSent(chatId: Long, tempMessageId: Long, timeoutMs: Long = 6 * 60 * 60 * 1000L): Long? =
+        outcomes.await(chatId, tempMessageId, timeoutMs)
 
     /** Cancels a send in progress (deleting the pending message stops its upload). */
     suspend fun cancelSend(chatId: Long, tempMessageId: Long) {
         td.deleteMessages(chatId = chatId, messageIds = longArrayOf(tempMessageId), revoke = true)
+        outcomes.forget(chatId, tempMessageId)
     }
 
     /**
@@ -217,7 +219,7 @@ class TelegramFiles(private val session: TelegramSession, scope: CoroutineScope)
             if (sent.size != batch.size || sent.any { it == null }) return false
             for (m in sent.filterNotNull()) {
                 if (m.sendingState == null) continue
-                awaitSent(m.id, timeoutMs = 30 * 60_000L) ?: return false
+                awaitSent(toChat, m.id, timeoutMs = 30 * 60_000L) ?: return false
             }
             onBatch(batch)
         }

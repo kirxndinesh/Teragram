@@ -648,7 +648,7 @@ class DriveService(
         tmp.writeOwnerOnly(Wire.encodeSnapshot(confirmed).toByteArray())
         try {
             val pending = files.sendDocument(location.indexChatId, tmp.absolutePath, "$SNAPSHOT_TAG${confirmed.lastOpId}") ?: return
-            val id = files.awaitSent(pending.tempMessageId, timeoutMs = 10 * 60_000) ?: return
+            val id = files.awaitSent(pending.chatId, pending.tempMessageId, timeoutMs = 10 * 60_000) ?: return
             session.td.pinChatMessage(chatId = location.indexChatId, messageId = id, disableNotification = true, onlyForSelf = false)
             opsBase = -s.opsSinceSnapshot
             location = location.copy(remoteSnapshotOpId = confirmed.lastOpId, opsSinceRemoteSnapshot = 0)

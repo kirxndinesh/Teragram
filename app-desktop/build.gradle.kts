@@ -100,5 +100,7 @@ compose.desktop {
 tasks.register<JavaExec>("driveDoctor") {
     group = "verification"
     mainClass.set("com.teragram.desktop.tools.DriveDoctorKt")
+    providers.gradleProperty("part").orNull?.let { args(it) }
+    providers.gradleProperty("links").orNull?.let { args("links", it) }
     classpath = sourceSets["main"].runtimeClasspath
 }

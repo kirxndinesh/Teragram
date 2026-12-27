@@ -18,6 +18,7 @@
     <string name="core_offline_mismatch">The offline copy doesn’t match the original. Remove offline copies and try again.</string>
     <string name="core_part_missing">Part %1$s of %2$s isn’t available in Telegram.</string>
     <string name="core_download_unfinished">Download of %1$s didn’t finish.</string>
+    <string name="core_points_elsewhere">%1$s can’t be downloaded: its record points to a different file in Telegram.</string>
     <string name="core_wrong_size">The downloaded file is the wrong size. Try again.</string>
     <string name="core_mismatch">The downloaded file doesn’t match the original. Try again.</string>
     <string name="core_vault_file_damaged">This Vault file is damaged.</string>
