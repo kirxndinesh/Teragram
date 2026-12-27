@@ -303,6 +303,11 @@ Each decision has a number, a status and its reasons.
 - Tablets and desktops keep the rail (D-0056).
 - **Confirmed 2026-12-14:** asked whether to show every tab's name, the owner said "Keep icon-only".
 
+## D-070 · Skip fonts with a blank name on a Mac (2026-12-27)
+- **What happened:** after the owner's Mac moved to macOS 27.4, every launch failed with an error a few seconds in. One installed font has a blank family name. Java (21 and 27) reads the first letter of each family's name, fails on the blank one and is left with no fonts, so building the window's menus crashes.
+- **Fix:** before AWT starts, the app leaves blank-named families out of the list `NSFontManager` gives this process (`MacFonts`). The font file isn't touched, and no other app is affected.
+- **Why not a newer Java:** Java 27.0.1 fails the same way.
+
 ## D-069 · Find the Drive the account really uses, not the first channel with the marker (2026-12-21)
 - **What happened:** the owner signed out and in again, and the Drive showed one empty Movies folder; the phone showed nothing either. The account held two "Teragram Index" channels (and two Storage and Movies channels): the real one with 1,725 changes, and an empty duplicate, probably made by a setup on a device whose lookup couldn't see the first Drive. The lookup took the first channel carrying the marker, which after a fresh sign-in was the empty one. Nothing in Telegram was lost or changed: the file channels were untouched.
 - **Lookup:** looks through every chat in the main list and the archive (TDLib knows only the chats it has loaded, and a fresh sign-in has loaded none), and when more than one channel carries a marker, takes the one with the most messages. "Set up my Drive" uses the same lookup, so it no longer makes a duplicate when a Drive exists.

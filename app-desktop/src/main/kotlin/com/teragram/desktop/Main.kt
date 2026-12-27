@@ -61,6 +61,8 @@ import java.io.File
 val APP_VERSION: String get() = com.teragram.core.telegram.TeragramVersion.NAME
 
 fun main() {
+    // D-070: first of all, before anything loads AWT and its fonts.
+    if (System.getProperty("os.name").lowercase().contains("mac")) MacFonts.skipNamelessFonts()
     // App data is keyed by the new identity so it never touches Teragram v1's data (D-009).
     val dataDir = File(AppDirsFactory.getInstance().getUserDataDir("com.teragram.drive", null, "Teragram")).restrictToOwner()
     var core: TeragramCore? = null

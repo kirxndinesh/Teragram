@@ -49,7 +49,10 @@ fun demoMain() = application {
 }
 
 object DemoMain {
-    @JvmStatic fun main(args: Array<String>) = demoMain()
+    @JvmStatic fun main(args: Array<String>) {
+        if (System.getProperty("os.name").lowercase().contains("mac")) MacFonts.skipNamelessFonts()
+        demoMain()
+    }
 }
 
 /**
